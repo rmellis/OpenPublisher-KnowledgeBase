@@ -1644,4 +1644,34 @@
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/fun-puzzles/bingo-and-raffle-ticket-studio/</loc>
+    <lastmod>2026-12-01T12:55:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/master-themes/master-page-edit-mode-headers-footers-and-font-schemes/</loc>
+    <lastmod>2026-12-01T12:55:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/templates/multi-page-templates-and-the-open-gazette/</loc>
+    <lastmod>2026-12-01T12:55:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/layout-tools/alignment-distribution-and-compact-context-menus/</loc>
+    <lastmod>2026-12-01T12:55:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/graphics/system-clipboard-picture-copy-and-round-trip-paste/</loc>
+    <lastmod>2026-12-01T12:55:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
 </urlset>

@@ -1504,6 +1504,114 @@ footer[role="contentinfo"] {
 	<li><strong>A3 Large-Format &amp; Multi-Layer Reliability (v5.19.11):</strong> Resolved a print-loop element scope error when assembling multi-megabyte high-resolution photographs alongside full-sheet floral borders without predefined picture frames, enabling rapid 300 DPI output even on complex A3 memorial and poster layouts.</li>
 </ul>
 
+<hr style="border: 0; border-top: 1px solid #d2eae4; margin: 32px 0;" />
+<h3 class="western"><span style="color: #007670;">Active Page Backgrounds &amp; Decorative Page Border Print Pipeline (v5.24.17 &amp; v5.24.21)</span></h3>
+<!-- Interactive Visual Feature Carousel -->
+<div class="op-feature-slider" id="print-borders-bg-slider" style="margin: 25px 0 35px 0; background: #f7faf9; border: 1px solid #bce5df; border-radius: 10px; padding: 18px; box-shadow: 0 4px 15px rgba(0,118,112,0.06);">
+	<div style="position: relative; overflow: hidden; border-radius: 8px; background: #ffffff; border: 1px solid #d2eae4; min-height: 280px; display: flex; align-items: center; justify-content: center; padding: 10px;">
+		<div class="op-slide" data-index="0" data-caption="Unified editor, print spooler, 300 DPI direct print, HTML export, and per-half Booklet decorative border pipeline (v5.24.21)" style="display: block; width: 100%; text-align: center;">
+			<img src="../../../assets/banners/op-PrintSafePageBordersAndUnifiedRendering.webp" alt="Print Engine Page Border Serialization Fix and Booklet Half-Page Borders in OpenPublisher v5.24.21" style="max-width: 100%; height: auto; max-height: 480px; object-fit: contain; margin: 0 auto; display: block; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
+		</div>
+		<div class="op-slide" data-index="1" data-caption="Resilient shorthand background preservation preventing Page 1 solid/gradient paper colors from printing white (v5.24.17)" style="display: none; width: 100%; text-align: center;">
+			<img src="../../../assets/banners/op-PrintBackgroundFixAndResilientSerialization.webp" alt="Print Background Preservation on Page 1 and Active Pages in OpenPublisher v5.24.17" style="max-width: 100%; height: auto; max-height: 480px; object-fit: contain; margin: 0 auto; display: block; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
+		</div>
+		<button type="button" class="op-slider-prev" aria-label="Previous Feature" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); background: rgba(0,118,112,0.85); color: #ffffff; border: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 15px; transition: background 0.2s, transform 0.2s; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+			<i class="fas fa-chevron-left"></i>
+		</button>
+		<button type="button" class="op-slider-next" aria-label="Next Feature" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: rgba(0,118,112,0.85); color: #ffffff; border: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 15px; transition: background 0.2s, transform 0.2s; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+			<i class="fas fa-chevron-right"></i>
+		</button>
+		<div class="op-slider-dots" style="position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; z-index: 10;">
+			<button type="button" class="op-dot" data-index="0" aria-label="Slide 1" style="width: 10px; height: 10px; border-radius: 50%; border: none; background: #007670; cursor: pointer; padding: 0; transition: all 0.2s;"></button>
+			<button type="button" class="op-dot" data-index="1" aria-label="Slide 2" style="width: 10px; height: 10px; border-radius: 50%; border: none; background: rgba(0,118,112,0.3); cursor: pointer; padding: 0; transition: all 0.2s;"></button>
+		</div>
+	</div>
+	<div class="op-slider-caption" style="text-align: center; margin: 12px 0 16px 0; font-size: 13.5px; font-weight: 600; color: #007670; min-height: 20px;">
+		Unified editor, print spooler, 300 DPI direct print, HTML export, and per-half Booklet decorative border pipeline (v5.24.21)
+	</div>
+	<div style="margin-top: 10px;">
+		<div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #007670; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+			<span><i class="fas fa-layer-group" style="color: #007670; margin-right: 6px;"></i>Click Any Feature to View:</span>
+			<span style="font-size: 11px; font-weight: normal; color: #666;"><i class="fas fa-sync-alt" style="margin-right: 4px;"></i>Auto-cycles every 5s (hover to pause)</span>
+		</div>
+		<div class="op-slider-thumbs" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+			<div class="op-thumb" data-index="0" style="cursor: pointer; border: 2px solid #007670; border-radius: 6px; overflow: hidden; background: #ffffff; opacity: 1; transition: all 0.2s ease; box-shadow: 0 3px 8px rgba(0,118,112,0.25); padding: 4px;">
+				<img src="../../../assets/banners/op-PrintSafePageBordersAndUnifiedRendering.webp" alt="Print Engine Page Border Serialization Fix and Booklet Half-Page Borders in OpenPublisher v5.24.21" style="width: 100%; height: 60px; object-fit: cover; border-radius: 4px; display: block;" />
+				<div style="font-size: 11.5px; font-weight: 700; color: #007670; text-align: center; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px;">
+					v5.24.21: Print-Safe Borders
+				</div>
+			</div>
+			<div class="op-thumb" data-index="1" style="cursor: pointer; border: 2px solid #d2eae4; border-radius: 6px; overflow: hidden; background: #ffffff; opacity: 0.7; transition: all 0.2s ease; box-shadow: none; padding: 4px;">
+				<img src="../../../assets/banners/op-PrintBackgroundFixAndResilientSerialization.webp" alt="Print Background Preservation on Page 1 and Active Pages in OpenPublisher v5.24.17" style="width: 100%; height: 60px; object-fit: cover; border-radius: 4px; display: block;" />
+				<div style="font-size: 11.5px; font-weight: 700; color: #4a5568; text-align: center; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px;">
+					v5.24.17: Page 1 Backgrounds
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+(function() {
+	var container = document.getElementById('print-borders-bg-slider');
+	if (!container) return;
+	var slides = container.querySelectorAll('.op-slide');
+	var thumbs = container.querySelectorAll('.op-thumb');
+	var dots = container.querySelectorAll('.op-dot');
+	var caption = container.querySelector('.op-slider-caption');
+	var prevBtn = container.querySelector('.op-slider-prev');
+	var nextBtn = container.querySelector('.op-slider-next');
+	var currentIndex = 0;
+	var total = slides.length;
+	var timer = null;
+
+	function showSlide(index) {
+		if (index < 0) index = total - 1;
+		if (index >= total) index = 0;
+		currentIndex = index;
+		slides.forEach(function(s, i) { s.style.display = (i === currentIndex) ? 'block' : 'none'; });
+		dots.forEach(function(d, i) {
+			d.style.background = (i === currentIndex) ? '#007670' : 'rgba(0,118,112,0.3)';
+			d.style.transform = (i === currentIndex) ? 'scale(1.2)' : 'scale(1)';
+		});
+		thumbs.forEach(function(t, i) {
+			var label = t.querySelector('div');
+			if (i === currentIndex) {
+				t.style.opacity = '1';
+				t.style.borderColor = '#007670';
+				t.style.boxShadow = '0 3px 8px rgba(0,118,112,0.25)';
+				if (label) label.style.color = '#007670';
+			} else {
+				t.style.opacity = '0.7';
+				t.style.borderColor = '#d2eae4';
+				t.style.boxShadow = 'none';
+				if (label) label.style.color = '#4a5568';
+			}
+		});
+		if (caption && slides[currentIndex]) caption.innerHTML = slides[currentIndex].getAttribute('data-caption') || '';
+	}
+	function nextSlide() { showSlide(currentIndex + 1); }
+	function prevSlide() { showSlide(currentIndex - 1); }
+	function startAuto() { stopAuto(); timer = setInterval(nextSlide, 5000); }
+	function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
+	if (prevBtn) prevBtn.addEventListener('click', function(e) { e.preventDefault(); prevSlide(); startAuto(); });
+	if (nextBtn) nextBtn.addEventListener('click', function(e) { e.preventDefault(); nextSlide(); startAuto(); });
+	thumbs.forEach(function(th, idx) {
+		th.addEventListener('click', function() { showSlide(idx); startAuto(); });
+		th.addEventListener('mouseenter', function() { if (idx !== currentIndex) th.style.opacity = '0.95'; });
+		th.addEventListener('mouseleave', function() { if (idx !== currentIndex) th.style.opacity = '0.7'; });
+	});
+	dots.forEach(function(dt, idx) { dt.addEventListener('click', function() { showSlide(idx); startAuto(); }); });
+	container.addEventListener('mouseenter', stopAuto);
+	container.addEventListener('mouseleave', startAuto);
+	showSlide(0);
+	startAuto();
+})();
+</script>
+<ul style="line-height: 1.7; padding-left: 20px;">
+	<li><strong>Page 1 &amp; Active-Page Background Preservation (v5.24.17):</strong> Resolved a CSSOM serialization issue so printing immediately after opening a colored template (such as parchment-cream menus or tinted brochures) preserves every solid color, gradient, and texture on Page 1 as well as subsequent pages.</li>
+	<li><strong>Unified Print-Safe Page Borders &amp; Exact Color Output (v5.24.21):</strong> Decorative page borders (including <code>fancy-antique</code>, <code>fancy-deco</code>, <code>fancy-cert</code>, and Master-inherited borders) now use real inset DOM border layers paired with <code>print-color-adjust: exact</code>, ensuring crisp strokes across Chromium Print Preview, direct 300 DPI printing, HTML exports, and individual Booklet Print halves.</li>
+</ul>
+
 </div>
 
 	
@@ -1556,6 +1664,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/codebreaker-cipher-grid-generator/index.html' class='bpress-nav-item-title'>Codebreaker (Cipher Grid) Generator</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/cryptogram-and-secret-cipher-frames/index.html' class='bpress-nav-item-title'>Cryptogram &amp; Secret Cipher Frames</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/connect-the-dots-path-tool/index.html' class='bpress-nav-item-title'>Connect-the-Dots Path Tool &amp; Puzzle Builder</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/bingo-and-raffle-ticket-studio/index.html' class='bpress-nav-item-title'>Bingo &amp; Raffle Ticket Generator Studio (Fun Tab)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-bullhorn'></span><span class="bpress-nav-item-title">Marketing &amp; Promotional Tools</span></span><ul class='children'>
@@ -1613,6 +1722,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/floating-colors-style-toolbar-symmetry-zoom-scaling/index.html' class='bpress-nav-item-title'>Symmetrical Floating Colors &amp; Style Toolbar, Zoom Scaling &amp; Object Selection</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/numerical-object-positioning-and-sizing-dimensions/index.html' class='bpress-nav-item-title'>Numerical Object Positioning &amp; Sizing (Dimensions Dialog &amp; Acrylic Sidebar)</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/deterministic-layer-ordering-z-index-normalization/index.html' class='bpress-nav-item-title'>Deterministic Layer Ordering (Bring Forward / Send Backward &amp; Z-Index Sync)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/alignment-distribution-and-compact-context-menus/index.html' class='bpress-nav-item-title'>Alignment &amp; Distribution Menu and Compact Context Menus</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-files'></span><span class="bpress-nav-item-title">Master Pages &amp; Themes</span></span><ul class='children'>
@@ -1627,6 +1737,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/auto-reset-hue-shift-modular-theme-studio/index.html' class='bpress-nav-item-title'>Auto-Reset Hue Shift &amp; Modular Theme Studio Engine</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/per-page-individual-themes-multipage-customization/index.html' class='bpress-nav-item-title'>Per-Page Individual Themes &amp; Multi-Page Customization Persistence</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/document-watermark-engine-security-stamps/index.html' class='bpress-nav-item-title'>Document Watermark Engine, Scale Slider &amp; Per-Page Stamps</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/master-page-edit-mode-headers-footers-and-font-schemes/index.html' class='bpress-nav-item-title'>Master Page Edit Mode, Locked Headers &amp; Footers, Page Numbers &amp; Font Schemes</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section open active'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-download'></span><span class="bpress-nav-item-title">Export &amp; Sharing</span></span><ul class='children'>
@@ -1722,6 +1833,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/image-crop-print-fidelity-live-editor-rounded-corners/index.html' class='bpress-nav-item-title'>Image Crop Print Fidelity &amp; Live Editor Rounded Corners</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/image-drag-through-mirroring-preview-fidelity/index.html' class='bpress-nav-item-title'>Image Drag-Through Mirroring &amp; Preview Fidelity</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/picture-frame-border-engine-framing-modal/index.html' class='bpress-nav-item-title'>Picture Frame &amp; Border Engine (Framing Modal, Custom Styles &amp; Shadows)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/system-clipboard-picture-copy-and-round-trip-paste/index.html' class='bpress-nav-item-title'>System Clipboard Picture Copy &amp; Round-Trip Paste</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-gear'></span><span class="bpress-nav-item-title">Document Info &amp; App Settings</span></span><ul class='children'>
@@ -1816,6 +1928,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../templates/export-template-package-modal-zip-packaging/index.html' class='bpress-nav-item-title'>Export Template Package Modal, Metadata Embedding &amp; ZIP Packaging</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../templates/commercial-marketing-creative-template-suite/index.html' class='bpress-nav-item-title'>Commercial Marketing &amp; Creative Template Suite (Expanded Designs &amp; Lazy Loading)</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../templates/static-direct-template-links-deep-routing/index.html' class='bpress-nav-item-title'>Static Direct Template Links &amp; Deep-Link Sharing</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../templates/multi-page-templates-and-the-open-gazette/index.html' class='bpress-nav-item-title'>Multi-Page Master Templates &amp; The Open Gazette (8-Page Newspaper)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-expand'></span><span class="bpress-nav-item-title">Symbols</span></span><ul class='children'>

@@ -1410,6 +1410,14 @@ footer[role="contentinfo"] {
 </ul>
 <h3 class="western"><span style="color: #007670;">Background Rendering in Booklet Mode<img loading="lazy" decoding="async" class="alignright wp-image-1548" src="../../../wp-content/uploads/2026/08/BookletPrintingInBackground.webp" alt="Background Rendering in Booklet Mode" width="150" height="120" srcset="../../../wp-content/uploads/2026/08/BookletPrintingInBackground.webp 555w, ../../../wp-content/uploads/2026/08/BookletPrintingInBackground-300x240.webp 300w" sizes="auto, (max-width: 150px) 100vw, 150px"></span></h3>
 <p class="western">Page backgrounds applied via <strong>Format Background</strong> or the <strong>Theme Studio</strong> render correctly in booklet mode. Gradients are physically converted to DOM layers to bypass browser <span style="font-family: Courier New, monospace;">backgroundColor</span> limitations, ensuring your backgrounds print faithfully on every spread.</p>
+
+<div style="background: #f4fbfb; border-left: 4px solid #007670; border-radius: 6px; padding: 14px 18px; margin-top: 22px;">
+	<strong style="color: #007670;">Master Page, Page Number &amp; Half-Page Border Fidelity (v5.24.14 &amp; v5.24.21):</strong>
+	<ul style="margin: 8px 0 0 0; padding-left: 20px; line-height: 1.65; font-size: 13.5px;">
+		<li><strong>Automatic Master Page Exclusion:</strong> Multi-page publications with a Master Page automatically exclude the Master template slot from imposed Booklet Print sheets in both Single-Page and Spreads Mode.</li>
+		<li><strong>Independent Left/Right Halves:</strong> Facing booklet halves resolve independent page numbers (such as <code>Page 8 of 8</code> paired beside <code>Page 1 of 8</code>), honor per-half first-page header/footer suppression, and draw decorative page borders inside each <code>794px</code> booklet half without stretching across the spine fold or leaking onto blank padding halves.</li>
+	</ul>
+</div>
 </div>
 	</div>
 
@@ -1463,6 +1471,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/codebreaker-cipher-grid-generator/index.html' class='bpress-nav-item-title'>Codebreaker (Cipher Grid) Generator</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/cryptogram-and-secret-cipher-frames/index.html' class='bpress-nav-item-title'>Cryptogram &amp; Secret Cipher Frames</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/connect-the-dots-path-tool/index.html' class='bpress-nav-item-title'>Connect-the-Dots Path Tool &amp; Puzzle Builder</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/bingo-and-raffle-ticket-studio/index.html' class='bpress-nav-item-title'>Bingo &amp; Raffle Ticket Generator Studio (Fun Tab)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-bullhorn'></span><span class="bpress-nav-item-title">Marketing &amp; Promotional Tools</span></span><ul class='children'>
@@ -1520,6 +1529,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/floating-colors-style-toolbar-symmetry-zoom-scaling/index.html' class='bpress-nav-item-title'>Symmetrical Floating Colors &amp; Style Toolbar, Zoom Scaling &amp; Object Selection</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/numerical-object-positioning-and-sizing-dimensions/index.html' class='bpress-nav-item-title'>Numerical Object Positioning &amp; Sizing (Dimensions Dialog &amp; Acrylic Sidebar)</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/deterministic-layer-ordering-z-index-normalization/index.html' class='bpress-nav-item-title'>Deterministic Layer Ordering (Bring Forward / Send Backward &amp; Z-Index Sync)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/alignment-distribution-and-compact-context-menus/index.html' class='bpress-nav-item-title'>Alignment &amp; Distribution Menu and Compact Context Menus</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-files'></span><span class="bpress-nav-item-title">Master Pages &amp; Themes</span></span><ul class='children'>
@@ -1534,6 +1544,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/auto-reset-hue-shift-modular-theme-studio/index.html' class='bpress-nav-item-title'>Auto-Reset Hue Shift &amp; Modular Theme Studio Engine</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/per-page-individual-themes-multipage-customization/index.html' class='bpress-nav-item-title'>Per-Page Individual Themes &amp; Multi-Page Customization Persistence</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/document-watermark-engine-security-stamps/index.html' class='bpress-nav-item-title'>Document Watermark Engine, Scale Slider &amp; Per-Page Stamps</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/master-page-edit-mode-headers-footers-and-font-schemes/index.html' class='bpress-nav-item-title'>Master Page Edit Mode, Locked Headers &amp; Footers, Page Numbers &amp; Font Schemes</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section open active'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-download'></span><span class="bpress-nav-item-title">Export &amp; Sharing</span></span><ul class='children'>
@@ -1629,6 +1640,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/image-crop-print-fidelity-live-editor-rounded-corners/index.html' class='bpress-nav-item-title'>Image Crop Print Fidelity &amp; Live Editor Rounded Corners</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/image-drag-through-mirroring-preview-fidelity/index.html' class='bpress-nav-item-title'>Image Drag-Through Mirroring &amp; Preview Fidelity</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/picture-frame-border-engine-framing-modal/index.html' class='bpress-nav-item-title'>Picture Frame &amp; Border Engine (Framing Modal, Custom Styles &amp; Shadows)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/system-clipboard-picture-copy-and-round-trip-paste/index.html' class='bpress-nav-item-title'>System Clipboard Picture Copy &amp; Round-Trip Paste</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-gear'></span><span class="bpress-nav-item-title">Document Info &amp; App Settings</span></span><ul class='children'>
@@ -1723,6 +1735,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../templates/export-template-package-modal-zip-packaging/index.html' class='bpress-nav-item-title'>Export Template Package Modal, Metadata Embedding &amp; ZIP Packaging</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../templates/commercial-marketing-creative-template-suite/index.html' class='bpress-nav-item-title'>Commercial Marketing &amp; Creative Template Suite (Expanded Designs &amp; Lazy Loading)</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../templates/static-direct-template-links-deep-routing/index.html' class='bpress-nav-item-title'>Static Direct Template Links &amp; Deep-Link Sharing</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../templates/multi-page-templates-and-the-open-gazette/index.html' class='bpress-nav-item-title'>Multi-Page Master Templates &amp; The Open Gazette (8-Page Newspaper)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-expand'></span><span class="bpress-nav-item-title">Symbols</span></span><ul class='children'>
