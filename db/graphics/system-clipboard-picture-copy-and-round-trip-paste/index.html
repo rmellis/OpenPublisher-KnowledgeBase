@@ -1389,19 +1389,19 @@ footer[role="contentinfo"] {
 
 <h3 class="western"><span style="color: #007670;">How Cross-App Copy &amp; Round-Trip Paste Works</span></h3>
 <ol style="line-height: 1.8; padding-left: 20px;">
-	<li><strong>Copy Any Picture to the OS Clipboard:</strong> Select any single image on the canvas and press <kbd>Ctrl + C</kbd>, click <strong>Picture Tools &gt; Copy</strong>, click <strong>Home &gt; Copy</strong>, or right-click &gt; <strong>Copy</strong>. OpenPublisher draws the image at full <code>naturalWidth x naturalHeight</code> resolution onto an offscreen canvas - automatically baking active <strong>Format Picture</strong> adjustments such as brightness, contrast, saturation, and hue filters - and exports a clean PNG to your system clipboard.</li>
-	<li><strong>Paste Into External Apps:</strong> Switch to MS Paint, Paint.NET, GIMP, Microsoft Word, Discord, or email and press <kbd>Ctrl + V</kbd> to drop the full-resolution PNG directly into that app.</li>
+	<li><strong>Copy Any Picture to Your Computer's Clipboard:</strong> Select any image on the page and press <kbd>Ctrl + C</kbd> (or click <strong>Picture Tools &gt; Copy</strong>, <strong>Home &gt; Copy</strong>, or right-click &gt; <strong>Copy</strong>). OpenPublisher automatically captures the photo at its full original resolution - including any <strong>Format Picture</strong> brightness, contrast, saturation, or hue adjustments - and saves a clean PNG straight to your clipboard.</li>
+	<li><strong>Paste Into External Apps:</strong> Switch over to MS Paint, Paint.NET, GIMP, Microsoft Word, Discord, or your email client and press <kbd>Ctrl + V</kbd> to drop the full-quality image right in.</li>
 	<li><strong>Smart Paste Back Into OpenPublisher:</strong>
 		<ul style="margin-top: 6px;">
-			<li><strong>Staying Inside OpenPublisher:</strong> If you copy and paste without leaving the OpenPublisher window, <kbd>Ctrl + V</kbd> uses OpenPublisher's internal clipboard so Picture Frames, drop shadows, rotation angles, borders, and text-wrap metadata stay 100% preserved.</li>
-			<li><strong>Returning After External Editing:</strong> Once you switch focus out of OpenPublisher (for example, to edit the copied PNG in Paint.NET and copy the updated image) and return, OpenPublisher automatically detects the window focus switch and routes <kbd>Ctrl + V</kbd> cleanly through the external image importer so your edited PNG lands straight back onto the canvas.</li>
+			<li><strong>Working Inside OpenPublisher:</strong> When you copy and paste within the same OpenPublisher session, <kbd>Ctrl + V</kbd> keeps all of your native layout extras intact, including Picture Frames, drop shadows, rotation angles, borders, and text wrapping.</li>
+			<li><strong>Returning From an External Editor:</strong> If you leave OpenPublisher to touch up an image in an app like Paint.NET, copy your finished edit, and switch back, OpenPublisher notices that you left the window and automatically pastes the newly edited image from your system clipboard.</li>
 		</ul>
 	</li>
 </ol>
 
-<h3 class="western"><span style="color: #007670;">Browser &amp; CORS Notes</span></h3>
+<h3 class="western"><span style="color: #007670;">Browser Compatibility &amp; Permissions</span></h3>
 <p>
-	The Async Clipboard PNG pipeline works natively across Chromium (Edge/Chrome/Brave/NW.js desktop), Safari, and Firefox (via automatic resolved-Blob fallback). Locally uploaded images, clipart, and same-origin assets copy cleanly; if your browser restricts clipboard permissions on a remote HTTP origin, OpenPublisher falls back gracefully without breaking internal canvas copy/paste.
+	Copying PNGs to the system clipboard works across Chromium browsers (Edge, Chrome, Brave, and the OpenPublisher desktop client), Safari, and Firefox. Photos you upload, built-in clipart, and workspace graphics copy cleanly; if a browser restricts clipboard access on a non-secure connection, OpenPublisher gracefully keeps internal copy and paste working normally.
 </p>
 
 <p style="margin-top: 30px;">

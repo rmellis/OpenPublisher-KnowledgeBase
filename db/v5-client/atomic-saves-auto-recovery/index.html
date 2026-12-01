@@ -1440,7 +1440,7 @@ footer[role="contentinfo"] {
 	<p style="font-size: 13.5px; color: #666; margin-top: 8px; font-style: italic;">Hardened Save button / Ctrl+S pipeline overwriting saved .opub files silently without repeat Save As prompts (v5.24.11)</p>
 </div>
 
-<p class="western">Starting in <strong>v5.24.11</strong>, the standalone desktop client protects its save animation hooks across bridge initialization so saving a newly created <code>.opub</code> file cleanly locks in your disk path immediately after Save #1. Pressing <kbd>Ctrl + S</kbd> or clicking the toolbar <strong>Save</strong> button for subsequent edits overwrites your file silently in place (preserving AES-GCM encryption and metadata) rather than reopening a repeat <strong>Save As</strong> dialog, while explicit <strong>Save As</strong>, <strong>New</strong>, Template loads, and file imports cleanly start a fresh target path.</p>
+<p class="western">Starting in <strong>v5.24.11</strong>, the standalone desktop client remembers your saved file path the moment you complete your first save. Clicking <strong>Save</strong> or pressing <kbd>Ctrl + S</kbd> for subsequent edits overwrites your <code>.opub</code> file silently in place (preserving password encryption and metadata) instead of prompting <strong>Save As</strong> a second time - while choosing <strong>Save As</strong>, creating a <strong>New</strong> document, opening a template, or importing a file cleanly starts a fresh destination.</p>
 </div>
 	</div>
 

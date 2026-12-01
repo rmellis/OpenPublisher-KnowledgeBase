@@ -1608,8 +1608,8 @@ footer[role="contentinfo"] {
 })();
 </script>
 <ul style="line-height: 1.7; padding-left: 20px;">
-	<li><strong>Page 1 &amp; Active-Page Background Preservation (v5.24.17):</strong> Resolved a CSSOM serialization issue so printing immediately after opening a colored template (such as parchment-cream menus or tinted brochures) preserves every solid color, gradient, and texture on Page 1 as well as subsequent pages.</li>
-	<li><strong>Unified Print-Safe Page Borders &amp; Exact Color Output (v5.24.21):</strong> Decorative page borders (including <code>fancy-antique</code>, <code>fancy-deco</code>, <code>fancy-cert</code>, and Master-inherited borders) now use real inset DOM border layers paired with <code>print-color-adjust: exact</code>, ensuring crisp strokes across Chromium Print Preview, direct 300 DPI printing, HTML exports, and individual Booklet Print halves.</li>
+	<li><strong>Page 1 &amp; Active-Page Background Preservation (v5.24.17):</strong> Fixed an issue where printing immediately after opening a colored publication or template (such as a warm parchment menu or tinted brochure) could drop Page 1's background color and print white while later pages kept their tint.</li>
+	<li><strong>Unified Print-Safe Page Borders &amp; Exact Color Output (v5.24.21):</strong> Decorative page borders (including antique double frames, Art Deco accents, certificate borders, and borders inherited from Master Pages) now render cleanly with true stroke colors across browser Print Preview, direct 300 DPI physical printing, HTML exports, and individual Booklet half-pages.</li>
 </ul>
 
 </div>
