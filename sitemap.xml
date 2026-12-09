@@ -1674,4 +1674,34 @@
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/graphics/animated-images-frame-scrubber/</loc>
+    <lastmod>2026-12-09T05:25:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/tables/per-side-cell-borders-and-borderless-tables/</loc>
+    <lastmod>2026-12-09T05:25:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/extra-tips/importing-classic-publisher-95-97-98-files/</loc>
+    <lastmod>2026-12-09T05:25:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/v5-client/desktop-maximize-button-helper/</loc>
+    <lastmod>2026-12-09T05:25:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/introduction/tablet-ipad-and-phone-touch-support/</loc>
+    <lastmod>2026-12-09T05:25:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
 </urlset>
