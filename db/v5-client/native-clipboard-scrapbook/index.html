@@ -1530,6 +1530,28 @@ footer[role="contentinfo"] {
 </ul>
 </div></details>
 
+<div id="opk-v52638-desktop-paste" style="margin-top: 24px; margin-bottom: 18px;">
+<h3 class="western"><span style="color: #007670;">Single-Press Copy &amp; Paste Reliability on Desktop (v5.26.38)</span></h3>
+<p>Pressing <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">C</kbd> then <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">V</kbd> inside the standalone Desktop app now places copied canvas elements (pictures, shapes, text boxes, groups, and multi-selections) onto your page <strong>exactly once</strong> with all crops and framing intact.</p>
+
+<div style="text-align: center; margin: 20px 0;">
+	<img src="../../../assets/banners/op-DesktopDoublePasteFixAndAutoClearFontSearch.webp" alt="Desktop single-press paste fix and auto-clearing font search in OpenPublisher v5.26.38" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); border: 1px solid #d2eae4;" />
+	<p style="font-size: 13.5px; color: #666; margin-top: 8px; font-style: italic;">Desktop single-paste coordination alongside auto-clearing font search in OpenPublisher v5.26.38.</p>
+</div>
+
+<p>Everything else works seamlessly alongside it: pressing <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">V</kbd> twice rapidly still cascades two deliberate copies as expected, Ribbon and Right-Click Paste remain unchanged, and pasting external bitmaps copied from apps like Paint.NET continues to work normally.</p>
+
+<details class="opk-tech">
+	<summary>Technical details <span>v5.26.38 NW.js clipboard coordination</span></summary>
+	<div class="opk-tech-body">
+		<ul>
+			<li><strong>Eliminated Dual Dispatch:</strong> Coordinates desktop wrapper bridge events (<code>isDesktopBridgeActive()</code>, <code>OP_PERFORM_CLIENT_PASTE</code>, and <code>OP_ELEMENT_COPIED</code>) so a single <code>Ctrl+V</code> keystroke never pastes both through the NW.js bridge and web clipboard listener simultaneously.</li>
+			<li><strong>Internal Marker Fidelity:</strong> Uses <code>openpublisher_internal_multi</code> and <code>writeInternalClipboardMarkerFallback()</code> so internal multi-element copies bypass the web-only listener while external system bitmap/text pastes continue flowing through cleanly.</li>
+		</ul>
+	</div>
+</details>
+</div>
+
 <div style="background: #f4fbfb; border-left: 4px solid #007670; border-radius: 6px; padding: 12px 16px; margin-top: 18px;">
 	<strong>Cross-App PNG Image Clipboard</strong> <span class="opk-ver">v5.26.3</span>: Need to copy a single picture out to MS Paint, Paint.NET, Word, or Discord and paste the edited image right back? See <a href="../../graphics/system-clipboard-picture-copy-and-round-trip-paste/" style="color: #007670; font-weight: 700;">Copying Pictures to Other Apps and Pasting Edits Back</a>.
 </div>
@@ -1645,6 +1667,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/numerical-object-positioning-and-sizing-dimensions/index.html' class='bpress-nav-item-title'>Setting Exact Object Position and Size With Numbers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/deterministic-layer-ordering-z-index-normalization/index.html' class='bpress-nav-item-title'>Move Items Forward or Backward One Layer at a Time</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/alignment-distribution-and-compact-context-menus/index.html' class='bpress-nav-item-title'>Alignment &amp; Distribution Menu and Compact Context Menus</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/3d-view-topology-inspector-auto-orbit/index.html' class='bpress-nav-item-title'>3D View (Topology Inspector), Smart Layers &amp; Smooth Auto-Orbit</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-files'></span><span class="bpress-nav-item-title">Master Pages &amp; Themes</span></span><ul class='children'>
@@ -1759,6 +1782,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/picture-frame-border-engine-framing-modal/index.html' class='bpress-nav-item-title'>Picture Frames, Borders and Drop Shadows</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/system-clipboard-picture-copy-and-round-trip-paste/index.html' class='bpress-nav-item-title'>Copying Pictures to Other Apps and Pasting Edits Back</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/animated-images-frame-scrubber/index.html' class='bpress-nav-item-title'>Freezing Animated Images &amp; Frame Picker (GIF, WebP &amp; APNG)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/proportional-image-placeholders-and-image-fit-modes/index.html' class='bpress-nav-item-title'>Proportional Image Placeholders, 3-Mode Image Fit (Fill, Fit &amp; Stretch) &amp; Photo Repositioning</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-gear'></span><span class="bpress-nav-item-title">Document Info &amp; App Settings</span></span><ul class='children'>
@@ -1772,6 +1796,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region, Arabic (RTL) Interface &amp; Multi-Language Support</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-star'></span><span class="bpress-nav-item-title">Shapes &amp; Drawing</span></span><ul class='children'>

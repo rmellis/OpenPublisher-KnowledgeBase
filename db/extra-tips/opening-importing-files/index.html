@@ -2005,6 +2005,24 @@ footer[role="contentinfo"] {
 </div>
 </details>
 
+<div id="opk-v52637-pub-shapes" style="margin: 22px 0;">
+<h3 class="western"><span style="color: #007670;">Expanded Microsoft Publisher (.PUB) Flowchart &amp; Diagram Shapes (v5.26.37)</span></h3>
+<p>OpenPublisher continues to recover even more native Microsoft Publisher AutoShapes cleanly as crisp editable SVG elements on import:</p>
+<ul>
+	<li><strong>Flowchart Connector:</strong> Imported cleanly as a scalable Ellipse.</li>
+	<li><strong>Flowchart Alternate Process:</strong> Reconstructed as a true Rounded Rectangle.</li>
+	<li><strong>Home Plate:</strong> Restored as an editable 5-point pentagon matching the original tip proportions.</li>
+	<li><strong>Block Arc:</strong> Recovered as a true curved ring/donut sector honoring start angle, end angle, and inner thickness.</li>
+	<li><strong>Left-Right-Up Arrow:</strong> Upgraded multi-directional diagram arrow honoring shaft width, arrowhead size, and depth adjustments from the original Publisher file.</li>
+</ul>
+<details class="opk-tech">
+	<summary>Technical details <span>v5.26.37 MS-ODRAW shape recovery (pub-shape-sidecar.js)</span></summary>
+	<div class="opk-tech-body">
+		<p>Adds and upgrades five MS-ODRAW shape geometries in <code>pub-shape-sidecar.js</code>: <code>msospt=120</code> (Flowchart Connector / Ellipse), <code>msospt=176</code> (Flowchart Alternate Process / Rounded Rectangle), <code>msospt=15</code> (Home Plate 5-point pentagon honoring tip adjust), <code>msospt=95</code> (Block Arc ring sector honoring start/end angles and inner radius), and upgraded <code>msospt=182</code> (Left-Right-Up Arrow honoring adjust handles).</p>
+	</div>
+</details>
+</div>
+
 <h3 class="western"><span style="color: #007670;">Other quick ways to bring files into your project</span></h3>
 <div class="opk-cols">
 <div class="opk-card">
@@ -2138,6 +2156,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/numerical-object-positioning-and-sizing-dimensions/index.html' class='bpress-nav-item-title'>Setting Exact Object Position and Size With Numbers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/deterministic-layer-ordering-z-index-normalization/index.html' class='bpress-nav-item-title'>Move Items Forward or Backward One Layer at a Time</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/alignment-distribution-and-compact-context-menus/index.html' class='bpress-nav-item-title'>Alignment &amp; Distribution Menu and Compact Context Menus</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/3d-view-topology-inspector-auto-orbit/index.html' class='bpress-nav-item-title'>3D View (Topology Inspector), Smart Layers &amp; Smooth Auto-Orbit</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-files'></span><span class="bpress-nav-item-title">Master Pages &amp; Themes</span></span><ul class='children'>
@@ -2252,6 +2271,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/picture-frame-border-engine-framing-modal/index.html' class='bpress-nav-item-title'>Picture Frames, Borders and Drop Shadows</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/system-clipboard-picture-copy-and-round-trip-paste/index.html' class='bpress-nav-item-title'>Copying Pictures to Other Apps and Pasting Edits Back</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/animated-images-frame-scrubber/index.html' class='bpress-nav-item-title'>Freezing Animated Images &amp; Frame Picker (GIF, WebP &amp; APNG)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/proportional-image-placeholders-and-image-fit-modes/index.html' class='bpress-nav-item-title'>Proportional Image Placeholders, 3-Mode Image Fit (Fill, Fit &amp; Stretch) &amp; Photo Repositioning</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-gear'></span><span class="bpress-nav-item-title">Document Info &amp; App Settings</span></span><ul class='children'>
@@ -2265,6 +2285,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region, Arabic (RTL) Interface &amp; Multi-Language Support</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-star'></span><span class="bpress-nav-item-title">Shapes &amp; Drawing</span></span><ul class='children'>

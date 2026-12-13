@@ -1776,6 +1776,23 @@ footer[role="contentinfo"] {
   </div>
 </details>
 
+<div id="opk-v52637-server-resilience" style="margin: 22px 0;">
+<h3 class="western"><span style="color: #007670;">Enhanced Screening &amp; Extended Large-File Timeouts (v5.26.35 &amp; v5.26.37)</span></h3>
+<ul>
+	<li><strong>Strengthened Malicious-Content Screening <span class="opk-ver">v5.26.35</span>:</strong> The public conversion backend received updated security screening rules to better filter abusive or malformed uploads before processing. For security reasons, specific screening patterns and monitors remain private on the public service (self-hosted instances manage their own rules).</li>
+	<li><strong>Longer Timeouts for Large .PUB Publications <span class="opk-ver">v5.26.37</span>:</strong> Multi-page publications packed with high-resolution graphics now get a full <strong>85 seconds</strong> during Stage 1 layout conversion (up from 60 seconds), reducing premature timeouts without slowing down quick imports.</li>
+</ul>
+<details class="opk-tech">
+	<summary>Technical details <span>v5.26.35 &amp; v5.26.37 server timeouts and diagnostics</span></summary>
+	<div class="opk-tech-body">
+		<ul>
+			<li><strong>Stage 1 Timeout Expansion (<code>server.js</code>):</strong> Raised default <code>LIBREOFFICE_PDF_TIMEOUT_MS</code> from <code>60000</code> (60s) to <code>85000</code> (85s) while keeping <code>ODG_SKIP_AFTER_ELAPSED_MS = 65000</code>.</li>
+			<li><strong>Grouped Diagnostics:</strong> <code>summarizeUnhandledMsospt()</code> aggregates unhandled legacy shape warnings per conversion job (e.g., <code>msospt=95 x3, msospt=120 x2</code>) instead of flooding server logs line by line.</li>
+		</ul>
+	</div>
+</details>
+</div>
+
 <p style="margin-top: 18px;"><em>See also:</em> <a href="../opening-importing-files/">Opening &amp; Importing Files (.pub Native Fidelity Guide)</a></p>
 </div>
 
@@ -1889,6 +1906,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/numerical-object-positioning-and-sizing-dimensions/index.html' class='bpress-nav-item-title'>Setting Exact Object Position and Size With Numbers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/deterministic-layer-ordering-z-index-normalization/index.html' class='bpress-nav-item-title'>Move Items Forward or Backward One Layer at a Time</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/alignment-distribution-and-compact-context-menus/index.html' class='bpress-nav-item-title'>Alignment &amp; Distribution Menu and Compact Context Menus</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/3d-view-topology-inspector-auto-orbit/index.html' class='bpress-nav-item-title'>3D View (Topology Inspector), Smart Layers &amp; Smooth Auto-Orbit</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-files'></span><span class="bpress-nav-item-title">Master Pages &amp; Themes</span></span><ul class='children'>
@@ -2003,6 +2021,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/picture-frame-border-engine-framing-modal/index.html' class='bpress-nav-item-title'>Picture Frames, Borders and Drop Shadows</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/system-clipboard-picture-copy-and-round-trip-paste/index.html' class='bpress-nav-item-title'>Copying Pictures to Other Apps and Pasting Edits Back</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/animated-images-frame-scrubber/index.html' class='bpress-nav-item-title'>Freezing Animated Images &amp; Frame Picker (GIF, WebP &amp; APNG)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/proportional-image-placeholders-and-image-fit-modes/index.html' class='bpress-nav-item-title'>Proportional Image Placeholders, 3-Mode Image Fit (Fill, Fit &amp; Stretch) &amp; Photo Repositioning</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-gear'></span><span class="bpress-nav-item-title">Document Info &amp; App Settings</span></span><ul class='children'>
@@ -2016,6 +2035,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region, Arabic (RTL) Interface &amp; Multi-Language Support</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-star'></span><span class="bpress-nav-item-title">Shapes &amp; Drawing</span></span><ul class='children'>

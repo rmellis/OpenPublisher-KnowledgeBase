@@ -1704,4 +1704,22 @@
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/info-settings/language-region-arabic-rtl-localization/</loc>
+    <lastmod>2026-12-13T21:55:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/layout-tools/3d-view-topology-inspector-auto-orbit/</loc>
+    <lastmod>2026-12-13T21:55:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/graphics/proportional-image-placeholders-and-image-fit-modes/</loc>
+    <lastmod>2026-12-13T21:55:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
 </urlset>

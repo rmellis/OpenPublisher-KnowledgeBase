@@ -1849,6 +1849,40 @@ footer[role="contentinfo"] {
 </ul>
 </div>
 </details>
+
+<div id="opk-v52636-print-overhaul" style="margin-top: 26px;">
+<h3 class="western"><span style="color: #007670;">384 DPI Lossless Printing, Reliable SVG Clip Art &amp; Smart 6 MB Guard (v5.26.33 - v5.26.36)</span></h3>
+<p>Recent updates make paper printouts and PDF exports noticeably crisper while keeping memory usage steady on photo-heavy booklets and multi-page spreads:</p>
+
+<div style="text-align: center; margin: 22px 0;">
+	<img src="../../../assets/banners/op-SvgPrintEngineFixAndSixMegabytePngSizeGuard.webp" alt="SVG print engine fix and 6 MB PNG size guard in OpenPublisher v5.26.36" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); border: 1px solid #d2eae4;" />
+	<p style="font-size: 13.5px; color: #666; margin-top: 8px; font-style: italic;">Lossless 384 DPI capture, fixed inline/Base64 SVG clipart rendering, and smart 6 MB per-page sizing (v5.26.33 &amp; v5.26.36).</p>
+</div>
+
+<ul>
+	<li><strong>Crisp 384 DPI Lossless PNG Printing <span class="opk-ver">v5.26.33</span>:</strong> Instead of compressing sharp typography with lossy JPEG artifacts, the print pipeline captures pages as crisp lossless PNGs at up to <strong>4x scaling (384 DPI)</strong>, backed by a doubled <strong>20 megapixel</strong> per-page budget so wide spreads remain ultra-sharp.</li>
+	<li><strong>Offline, Localhost &amp; Firewall Image Protection <span class="opk-ver">v5.26.33</span>:</strong> Templates, icons, and photos served from the same server or a local desktop build print directly without ever reaching out to an external proxy, making air-gapped and behind-firewall printing 100% self-contained.</li>
+	<li><strong>Reliable SVG Vectors &amp; Imported .PUB Clip Art <span class="opk-ver">v5.26.36</span>:</strong> Inline vector illustrations, badges, and imported Microsoft Publisher artwork now print reliably across browsers (including Firefox, where vector bakes previously failed on certain SVGs).</li>
+	<li><strong>Automatic 6 MB Size Guard &amp; Lower Print RAM <span class="opk-ver">v5.26.36</span>:</strong> While keeping lossless PNG as the default for razor-sharp text, any photo-rich page larger than <strong>6 MB</strong> automatically switches to high-quality (<code>0.95</code>) JPEG when smaller so files stay nimble and print spoolers stay responsive.</li>
+</ul>
+
+<div class="opk-tip">
+	<span class="opk-label">Firefox on Windows PDF Tip</span>
+	<p>When saving a PDF from Firefox on Windows, choose Firefox's built-in <strong>Save to PDF</strong> destination rather than <em>Microsoft Print to PDF</em> so hyperlinks and selectable text remain crisp.</p>
+</div>
+
+<details class="opk-tech">
+	<summary>Technical details <span>v5.26.33 - v5.26.36 print pipeline internals</span></summary>
+	<div class="opk-tech-body">
+		<ul>
+			<li><strong>384 DPI &amp; 20 MP Canvas Budget (<span class="opk-ver">v5.26.33</span>):</strong> Raises capture scale from <code>3x</code> (~288 DPI) to <code>4x</code> (384 DPI on 96 DPI layouts; <code>3176 x 4492</code> A4) and doubles the per-page clamp from 10 MP to <code>19,500,000</code> pixels while keeping the <code>14,000 px</code> max-edge guard.</li>
+			<li><strong>CORS Bypass Hardening (<span class="opk-ver">v5.26.33</span>):</strong> Hardens <code>shouldApplyCors(url)</code> so <code>window.location.origin</code>, <code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code>, and <code>[::1]</code> always return <code>false</code> rather than routing through <code>wsrv.nl</code>.</li>
+			<li><strong>SVG Pre-Bake Normalization (<span class="opk-ver">v5.26.36</span>):</strong> <code>normalizeSvgMarkupForPrint()</code> strips duplicate <code>width</code>/<code>height</code>/<code>preserveAspectRatio</code> attributes, ensures <code>xmlns="http://www.w3.org/2000/svg"</code>, synthesizes <code>viewBox</code>, decodes UTF-8 Base64 via <code>decodeSvgBase64Utf8()</code>, safely parses inline data URIs containing commas (<code>indexOf(',')</code>), and reads true CSS pixel geometry instead of treating <code>width: 100%</code> as <code>100px</code>.</li>
+			<li><strong>6 MB Guard &amp; Blob URL Memory Relief (<span class="opk-ver">v5.26.36</span>):</strong> Enforces <code>PRINT_PNG_MAX_BYTES = 6 * 1024 * 1024</code> with <code>0.95</code> JPEG fallback when smaller; encodes <code>.op-print-frame</code> images via <code>canvas.toBlob()</code> + <code>URL.createObjectURL()</code>, awaits image decode before triggering print, and revokes every blob URL on <code>afterprint</code>/cleanup.</li>
+		</ul>
+	</div>
+</details>
+</div>
 </div>
 
 	
@@ -1961,6 +1995,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/numerical-object-positioning-and-sizing-dimensions/index.html' class='bpress-nav-item-title'>Setting Exact Object Position and Size With Numbers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/deterministic-layer-ordering-z-index-normalization/index.html' class='bpress-nav-item-title'>Move Items Forward or Backward One Layer at a Time</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/alignment-distribution-and-compact-context-menus/index.html' class='bpress-nav-item-title'>Alignment &amp; Distribution Menu and Compact Context Menus</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/3d-view-topology-inspector-auto-orbit/index.html' class='bpress-nav-item-title'>3D View (Topology Inspector), Smart Layers &amp; Smooth Auto-Orbit</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-files'></span><span class="bpress-nav-item-title">Master Pages &amp; Themes</span></span><ul class='children'>
@@ -2075,6 +2110,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/picture-frame-border-engine-framing-modal/index.html' class='bpress-nav-item-title'>Picture Frames, Borders and Drop Shadows</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/system-clipboard-picture-copy-and-round-trip-paste/index.html' class='bpress-nav-item-title'>Copying Pictures to Other Apps and Pasting Edits Back</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/animated-images-frame-scrubber/index.html' class='bpress-nav-item-title'>Freezing Animated Images &amp; Frame Picker (GIF, WebP &amp; APNG)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/proportional-image-placeholders-and-image-fit-modes/index.html' class='bpress-nav-item-title'>Proportional Image Placeholders, 3-Mode Image Fit (Fill, Fit &amp; Stretch) &amp; Photo Repositioning</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-gear'></span><span class="bpress-nav-item-title">Document Info &amp; App Settings</span></span><ul class='children'>
@@ -2088,6 +2124,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region, Arabic (RTL) Interface &amp; Multi-Language Support</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-star'></span><span class="bpress-nav-item-title">Shapes &amp; Drawing</span></span><ul class='children'>
