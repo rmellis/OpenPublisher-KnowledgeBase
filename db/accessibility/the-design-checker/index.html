@@ -1517,6 +1517,16 @@ footer[role="contentinfo"] {
 <li>Low-Resolution Images flags any placed image scaled beyond its native pixel dimensions.</li>
 </ul>
 </div></details>
+<div id="opk-v5290-design-checker" style="margin-top: 24px;">
+<h3 class="western"><span style="color: #007670;">All-Page Preflight Sidebar Overhaul (v5.29.0)</span></h3>
+<p>In <b>v5.29.0</b>, the Design Checker moved from an active-page-only popup into a live docked <b>all-page preflight sidebar</b> right inside the redesigned <b>Review &rarr; Inspect</b> group:</p>
+<ul>
+  <li><b>Multi-Page Controls:</b> Includes <b>Re-scan</b>, one-click <b>Locate</b> (jumping cleanly to any page with a non-destructive outline pulse ring), <b>Ignore</b>, <b>Reset Ignored</b>, and severity summary badges.</li>
+  <li><b>Accurate Print DPI &amp; SVG Handling:</b> Automatically skips infinite-resolution SVG vectors, separates <b>Broken Images</b> from low-resolution print warnings, and computes true effective print DPI (<code>&lt; 100 DPI</code> Error, <code>100-149 DPI</code> Warning) factoring in document DPI and <code>object-fit: cover</code> crops.</li>
+  <li><b>Smart Overflow &amp; Overhang Detection:</b> Checks text overflow across text boxes (ignoring intentional linked text-box chains), Parametric AutoShape text, and table cells, and separates off-page <b>Scratch Area</b> items from clipped overhangs without false-flagging Master Pages, Page Borders, or Theme Backgrounds.</li>
+</ul>
+<p>See the full tour in <a href="../review-tab-writing-analyzer-and-preflight-suite/">Review Tab Redesign, Unified Writing Analyzer &amp; Preflight Suite</a>.</p>
+</div>
 </div>
 
 	
@@ -1723,6 +1733,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../visual-grammar-engine-contextual-proofing/index.html' class='bpress-nav-item-title'>Checking Grammar with Green Underlines</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../browser-native-spellcheck-suppression-firefox/index.html' class='bpress-nav-item-title'>Fixing Double Spellcheck Underlines in Firefox</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../offline-dictionary-spellchecker-overhaul/index.html' class='bpress-nav-item-title'>Offline Spellchecker and Built-In Dictionary</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../review-tab-writing-analyzer-and-preflight-suite/index.html' class='bpress-nav-item-title'>Review Tab Redesign, Unified Writing Analyzer &amp; Preflight Suite</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-image'></span><span class="bpress-nav-item-title">Images &amp; Graphics</span></span><ul class='children'>
@@ -1774,6 +1785,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/authentic-smart-arrows-expansion-interactivity/index.html' class='bpress-nav-item-title'>Smart Arrows Gallery and Resize Controls</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/smart-arrow-color-picker-tip-handle-precision/index.html' class='bpress-nav-item-title'>Fixing Arrow Color Pickers and Tip Handle Dragging</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/customizing-shapes-text-format-properties-window/index.html' class='bpress-nav-item-title'>Customizing Shapes and Text with the Format Properties Window</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/parametric-autoshapes-smart-connectors-and-touch-drawing/index.html' class='bpress-nav-item-title'>Parametric AutoShapes, Yellow Diamond Handles, Smart Connectors &amp; Touch Shape Drawing</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-lightbulb'></span><span class="bpress-nav-item-title">Additional Features &amp; Tips</span></span><ul class='children'>

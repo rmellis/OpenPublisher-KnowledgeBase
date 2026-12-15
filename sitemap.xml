@@ -1722,4 +1722,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/shapes-drawing/parametric-autoshapes-smart-connectors-and-touch-drawing/</loc>
+    <lastmod>2026-12-15T10:15:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/accessibility/review-tab-writing-analyzer-and-preflight-suite/</loc>
+    <lastmod>2026-12-15T10:15:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
 </urlset>

@@ -1529,6 +1529,28 @@ footer[role="contentinfo"] {
 </ul>
 </div>
 </details>
+<div id="opk-v5290-a11y-checker" style="margin-top: 24px;">
+<h3 class="western"><span style="color: #007670;">WCAG 2.1 Accurate Contrast, In-Place "Fixed" Cards &amp; Per-Card Undo (v5.29.0)</span></h3>
+<p>OpenPublisher <b>v5.29.0</b> upgrades the Accessibility Checker with live computed contrast checking over themes, gradients, and SVG shapes, plus transparent in-place fixes you can reverse with one click:</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0;">
+  <figure style="margin:0;text-align:center;">
+    <img src="../../../assets/screenshots/op-AccessibilityCheckerBeforeFix.png" alt="Accessibility Checker flagging Low Color Contrast 4.13:1 before Fix" style="max-width:100%;height:auto;border-radius:8px;border:1px solid #d2eae4;box-shadow:0 3px 10px rgba(0,0,0,0.08);" />
+    <figcaption style="font-size:12.5px;color:#5b6b69;margin-top:6px;">Before: Flags 4.13:1 contrast with Locate, Fix, and Ignore.</figcaption>
+  </figure>
+  <figure style="margin:0;text-align:center;">
+    <img src="../../../assets/screenshots/op-AccessibilityCheckerAfterFix.png" alt="Accessibility Checker green Fixed card showing 13.9:1 contrast and Undo button" style="max-width:100%;height:auto;border-radius:8px;border:1px solid #d2eae4;box-shadow:0 3px 10px rgba(0,0,0,0.08);" />
+    <figcaption style="font-size:12.5px;color:#5b6b69;margin-top:6px;">After: Turns green in place (#006699 to #000000, 13.9:1) with Undo.</figcaption>
+  </figure>
+</div>
+
+<ul>
+  <li><b>In-Place Green "Fixed" Cards &amp; Per-Card Undo:</b> Clicking <b>Fix</b> jumps to the item's page, pulses it cleanly without disturbing rotations or shadows, shows exact before/after colors and contrast ratio, and lets you revert individual changes via <b>Undo</b>.</li>
+  <li><b>Real Computed &amp; SVG Shape Backgrounds:</b> Resolves <code>var(--...)</code> theme tokens, gradients, underlying inline <code>&lt;svg&gt;</code> shapes, and <code>.pub</code>-imported SVG backgrounds against WCAG 2.1 thresholds (<code>4.5:1</code> normal text, <code>3.0:1</code> large text), automatically selecting black (<code>#000000</code>) or white (<code>#ffffff</code>) for highest legibility.</li>
+  <li><b>Visual Reading Order &amp; SVG Alt Text:</b> Evaluates headings top-to-bottom visually and lets you add <b>Alt Text</b> to SVG shapes and charts in addition to images.</li>
+</ul>
+<p>Explore the full v5.29.0 update in <a href="../review-tab-writing-analyzer-and-preflight-suite/">Review Tab Redesign, Unified Writing Analyzer &amp; Preflight Suite</a>.</p>
+</div>
 </div>
 
 	
@@ -1735,6 +1757,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../visual-grammar-engine-contextual-proofing/index.html' class='bpress-nav-item-title'>Checking Grammar with Green Underlines</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../browser-native-spellcheck-suppression-firefox/index.html' class='bpress-nav-item-title'>Fixing Double Spellcheck Underlines in Firefox</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../offline-dictionary-spellchecker-overhaul/index.html' class='bpress-nav-item-title'>Offline Spellchecker and Built-In Dictionary</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../review-tab-writing-analyzer-and-preflight-suite/index.html' class='bpress-nav-item-title'>Review Tab Redesign, Unified Writing Analyzer &amp; Preflight Suite</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-image'></span><span class="bpress-nav-item-title">Images &amp; Graphics</span></span><ul class='children'>
@@ -1786,6 +1809,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/authentic-smart-arrows-expansion-interactivity/index.html' class='bpress-nav-item-title'>Smart Arrows Gallery and Resize Controls</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/smart-arrow-color-picker-tip-handle-precision/index.html' class='bpress-nav-item-title'>Fixing Arrow Color Pickers and Tip Handle Dragging</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/customizing-shapes-text-format-properties-window/index.html' class='bpress-nav-item-title'>Customizing Shapes and Text with the Format Properties Window</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/parametric-autoshapes-smart-connectors-and-touch-drawing/index.html' class='bpress-nav-item-title'>Parametric AutoShapes, Yellow Diamond Handles, Smart Connectors &amp; Touch Shape Drawing</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-lightbulb'></span><span class="bpress-nav-item-title">Additional Features &amp; Tips</span></span><ul class='children'>
