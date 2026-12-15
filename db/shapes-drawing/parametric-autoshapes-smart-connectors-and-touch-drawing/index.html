@@ -1607,7 +1607,7 @@ footer[role="contentinfo"] {
 </div>
 
 <h3>Try Parametric AutoShapes &amp; Smart Connectors Live</h3>
-<p>Pick a shape below, drag the <b>Yellow Diamond Adjustment</b> slider to sculpt its geometry live, move the target box to watch the <b>Smart Connector</b> stay snapped and reroute automatically, and test arrowhead styles:</p>
+<p>Pick a shape below, <b>drag the yellow diamond right on the shape</b> (or slide the bar; double-click the diamond to reset), and <b>drag the Connected Node</b> (or click Move) to watch the <b>Smart Connector</b> stay snapped and reroute automatically:</p>
 
 <div id="opk-autoshape-demo" style="margin:20px 0 26px;background:#f7fbfa;border:1px solid #bce5df;border-radius:10px;padding:18px;box-shadow:0 4px 14px rgba(0,118,112,0.06);">
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
@@ -1619,7 +1619,7 @@ footer[role="contentinfo"] {
     </div>
   </div>
   <div style="background:#fff;border:1px solid #cde7e2;border-radius:8px;padding:12px;margin-bottom:12px;">
-    <svg id="opk-as-svg" viewBox="0 0 560 200" style="width:100%;height:auto;max-height:210px;display:block;">
+    <svg id="opk-as-svg" viewBox="0 0 560 200" style="width:100%;height:auto;max-height:210px;display:block;user-select:none;-webkit-user-select:none;touch-action:none;">
       <defs>
         <pattern id="opk-as-grid" width="20" height="20" patternUnits="userSpaceOnUse">
           <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#eef5f4" stroke-width="1"/>
@@ -1628,24 +1628,29 @@ footer[role="contentinfo"] {
       <rect width="560" height="200" fill="url(#opk-as-grid)"/>
       <!-- Main adjustable AutoShape -->
       <path id="opk-as-main" d="" fill="#d8f3ee" stroke="#007670" stroke-width="3.5" stroke-linejoin="round"/>
-      <text id="opk-as-label" x="145" y="104" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#005b57">Safe Inner Text</text>
+      <text id="opk-as-label" x="145" y="104" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#005b57" style="pointer-events:none;">Safe Inner Text</text>
       <!-- 8 snap dots on shape 1 -->
-      <g id="opk-as-anchors" fill="#00a896" opacity="0.85">
+      <g id="opk-as-anchors" fill="#00a896" opacity="0.85" style="pointer-events:none;">
         <circle cx="55" cy="40" r="3.5"/><circle cx="145" cy="40" r="3.5"/><circle cx="235" cy="40" r="3.5"/>
         <circle cx="55" cy="100" r="3.5"/><circle cx="235" cy="100" r="4.5" stroke="#fff" stroke-width="1.5"/>
         <circle cx="55" cy="160" r="3.5"/><circle cx="145" cy="160" r="3.5"/><circle cx="235" cy="160" r="3.5"/>
       </g>
-      <!-- Yellow Diamond handle -->
-      <polygon id="opk-as-diamond" points="0,-7 7,0 0,7 -7,0" fill="#facc15" stroke="#92400e" stroke-width="2" transform="translate(85,40)"/>
       <!-- Smart Connector path + end marker -->
-      <path id="opk-as-conn" d="M 235 100 C 300 100, 315 100, 380 100" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
-      <g id="opk-as-head" fill="#0f766e" stroke="#0f766e" stroke-width="2"></g>
-      <!-- Movable Target Shape -->
-      <g id="opk-as-target" transform="translate(385,62)">
+      <path id="opk-as-conn" d="M 235 100 C 300 100, 315 100, 380 100" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" style="pointer-events:none;"/>
+      <g id="opk-as-head" fill="#0f766e" stroke="#0f766e" stroke-width="2" style="pointer-events:none;"></g>
+      <!-- Draggable Target Shape -->
+      <g id="opk-as-target" transform="translate(385,62)" style="cursor:grab;touch-action:none;">
+        <title>Drag to move Connected Node</title>
         <rect width="128" height="76" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
-        <text x="64" y="34" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#92400e">Connected Node</text>
-        <text x="64" y="52" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10.5" fill="#b45309">Stays glued!</text>
-        <circle cx="0" cy="38" r="4.5" fill="#00a896" stroke="#fff" stroke-width="1.5"/>
+        <text x="64" y="34" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#92400e" style="pointer-events:none;">Connected Node</text>
+        <text x="64" y="52" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10.5" fill="#b45309" style="pointer-events:none;">Drag me around!</text>
+        <circle cx="0" cy="38" r="4.5" fill="#00a896" stroke="#fff" stroke-width="1.5" style="pointer-events:none;"/>
+      </g>
+      <!-- Draggable Yellow Diamond handle (on top with generous touch hit zone) -->
+      <g id="opk-as-diamond" transform="translate(85,40)" style="cursor:grab;touch-action:none;">
+        <title>Drag yellow diamond to sculpt shape (double-click to reset)</title>
+        <circle r="18" fill="transparent"/>
+        <polygon id="opk-as-diamond-poly" points="0,-7.5 7.5,0 0,7.5 -7.5,0" fill="#facc15" stroke="#92400e" stroke-width="2"/>
       </g>
     </svg>
   </div>
@@ -1665,11 +1670,14 @@ footer[role="contentinfo"] {
 (function(){
   function init(){
     var root=document.getElementById('opk-autoshape-demo'); if(!root) return;
+    var svg=document.getElementById('opk-as-svg');
     var shapeBtns=root.querySelectorAll('[data-as-shape]');
     var adj=document.getElementById('opk-as-adj');
     var adjVal=document.getElementById('opk-as-adj-val');
     var mainPath=document.getElementById('opk-as-main');
+    var labelEl=document.getElementById('opk-as-label');
     var diamond=document.getElementById('opk-as-diamond');
+    var diamondPoly=document.getElementById('opk-as-diamond-poly');
     var conn=document.getElementById('opk-as-conn');
     var head=document.getElementById('opk-as-head');
     var target=document.getElementById('opk-as-target');
@@ -1677,10 +1685,29 @@ footer[role="contentinfo"] {
     var headBtn=document.getElementById('opk-as-head-btn');
 
     var curShape='roundrect';
-    var positions=[[385,62],[385,16],[385,108],[340,26]];
+    var positions=[[385,62],[385,16],[385,108],[330,26]];
     var posIdx=0;
+    var tx=positions[0][0], ty=positions[0][1];
     var heads=['Triangle','Diamond','Circle','None'];
     var headIdx=0;
+    var dragging=null;
+    var dragOffX=0, dragOffY=0;
+
+    function clamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
+
+    function clientToSvg(evt){
+      if(svg.getScreenCTM){
+        var ctm=svg.getScreenCTM();
+        if(ctm){
+          var pt=svg.createSVGPoint();
+          pt.x=evt.clientX; pt.y=evt.clientY;
+          var p=pt.matrixTransform(ctm.inverse());
+          return {x:p.x, y:p.y};
+        }
+      }
+      var r=svg.getBoundingClientRect();
+      return {x:((evt.clientX-r.left)/r.width)*560, y:((evt.clientY-r.top)/r.height)*200};
+    }
 
     function render(){
       var t=parseInt(adj.value,10)/100;
@@ -1696,12 +1723,14 @@ footer[role="contentinfo"] {
         var d='M '+(x+r)+' '+y+' H '+(x+w-r)+' Q '+(x+w)+' '+y+' '+(x+w)+' '+(y+r)+' V '+(y+h-r)+' Q '+(x+w)+' '+(y+h)+' '+(x+w-r)+' '+(y+h)+' H '+(x+r)+' Q '+x+' '+(y+h)+' '+x+' '+(y+h-r)+' V '+(y+r)+' Q '+x+' '+y+' '+(x+r)+' '+y+' Z';
         mainPath.setAttribute('d',d);
         diamond.setAttribute('transform','translate('+(x+r)+','+y+')');
+        labelEl.setAttribute('font-size','13');
       }else if(curShape==='arrow'){
         var shaftHalf=Math.round(14+t*38);
         var headX=165;
         var d='M 55 '+(100-shaftHalf)+' H '+headX+' V 40 L 235 100 L '+headX+' 160 V '+(100+shaftHalf)+' H 55 Z';
         mainPath.setAttribute('d',d);
         diamond.setAttribute('transform','translate('+headX+','+(100-shaftHalf)+')');
+        labelEl.setAttribute('font-size','12');
       }else{
         var cx=145,cy=100,outer=64,inner=18+t*36;
         var pts=[];
@@ -1713,10 +1742,10 @@ footer[role="contentinfo"] {
         mainPath.setAttribute('d','M '+pts.join(' L ')+' Z');
         var da=(-54)*Math.PI/180;
         diamond.setAttribute('transform','translate('+(cx+Math.cos(da)*inner).toFixed(1)+','+(cy+Math.sin(da)*inner).toFixed(1)+')');
+        labelEl.setAttribute('font-size','10.5');
       }
 
-      var tx=positions[posIdx][0], ty=positions[posIdx][1];
-      target.setAttribute('transform','translate('+tx+','+ty+')');
+      target.setAttribute('transform','translate('+Math.round(tx)+','+Math.round(ty)+')');
       var sx=235, sy=100, ex=tx, ey=ty+38;
       var mx=(sx+ex)/2;
       conn.setAttribute('d','M '+sx+' '+sy+' C '+mx+' '+sy+', '+mx+' '+ey+', '+(ex-4)+' '+ey);
@@ -1734,9 +1763,80 @@ footer[role="contentinfo"] {
       }
     }
 
+    function applyDiamondPoint(pt){
+      var t=0.35;
+      if(curShape==='roundrect'){
+        t=clamp((pt.x-55)/56,0,1);
+      }else if(curShape==='arrow'){
+        t=clamp((86-pt.y)/38,0,1);
+      }else{
+        var da=(-54)*Math.PI/180;
+        var proj=(pt.x-145)*Math.cos(da)+(pt.y-100)*Math.sin(da);
+        t=clamp((proj-18)/36,0,1);
+      }
+      adj.value=String(Math.round(t*100));
+      render();
+    }
+
+    diamond.addEventListener('pointerdown',function(e){
+      e.preventDefault();
+      dragging='diamond';
+      diamond.style.cursor='grabbing';
+      if(diamondPoly) diamondPoly.setAttribute('fill','#fde047');
+      if(diamond.setPointerCapture) diamond.setPointerCapture(e.pointerId);
+      applyDiamondPoint(clientToSvg(e));
+    });
+    diamond.addEventListener('pointermove',function(e){
+      if(dragging!=='diamond') return;
+      e.preventDefault();
+      applyDiamondPoint(clientToSvg(e));
+    });
+    function endDiamondDrag(){
+      if(dragging!=='diamond') return;
+      dragging=null;
+      diamond.style.cursor='grab';
+      if(diamondPoly) diamondPoly.setAttribute('fill','#facc15');
+    }
+    diamond.addEventListener('pointerup',endDiamondDrag);
+    diamond.addEventListener('pointercancel',endDiamondDrag);
+    diamond.addEventListener('dblclick',function(e){
+      e.preventDefault();
+      adj.value='35';
+      render();
+    });
+
+    target.addEventListener('pointerdown',function(e){
+      e.preventDefault();
+      dragging='target';
+      target.style.cursor='grabbing';
+      if(target.setPointerCapture) target.setPointerCapture(e.pointerId);
+      var pt=clientToSvg(e);
+      dragOffX=pt.x-tx;
+      dragOffY=pt.y-ty;
+    });
+    target.addEventListener('pointermove',function(e){
+      if(dragging!=='target') return;
+      e.preventDefault();
+      var pt=clientToSvg(e);
+      tx=clamp(pt.x-dragOffX,275,424);
+      ty=clamp(pt.y-dragOffY,8,116);
+      render();
+    });
+    function endTargetDrag(){
+      if(dragging!=='target') return;
+      dragging=null;
+      target.style.cursor='grab';
+    }
+    target.addEventListener('pointerup',endTargetDrag);
+    target.addEventListener('pointercancel',endTargetDrag);
+
     shapeBtns.forEach(function(b){ b.addEventListener('click',function(){ curShape=b.getAttribute('data-as-shape'); render(); }); });
     adj.addEventListener('input',render);
-    moveBtn.addEventListener('click',function(){ posIdx=(posIdx+1)%positions.length; render(); });
+    moveBtn.addEventListener('click',function(){
+      posIdx=(posIdx+1)%positions.length;
+      tx=positions[posIdx][0]; ty=positions[posIdx][1];
+      render();
+    });
     headBtn.addEventListener('click',function(){ headIdx=(headIdx+1)%heads.length; render(); });
     render();
   }
