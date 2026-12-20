@@ -1492,52 +1492,153 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>In <span class="opk-ver">v5.2.1</span>, WordArt stretches to fill its selection box on your screen the exact same way it prints, with selection handles that hug your letters.</p></div>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>WordArt stretches or scales inside its selection box on your screen the exact same way it prints. Corner and side handles hug your letters tightly with zero awkward empty gaps.</p>
+</div>
 
-<p>When designing banners or book spines, you often want to stretch a WordArt headline wide or squeeze it tall. Before <span class="opk-ver">v5.2.1</span>, your screen didn&#8217;t match your printout: dragging a box taller left empty space around the letters on screen, while the printer stretched the letters to fill the whole box. Now Open Publisher gives you true <span class="opk-term" tabindex="0" data-def="What You See Is What You Get: your printed page matches what you see on screen">WYSIWYG</span> editing, so what you see on screen is what prints.</p>
+<p>When making bold banners, party headlines, or tall book spines, you often want to stretch a WordArt title wide or squeeze it narrow. Since <span class="opk-ver">v5.2.1</span>, Open Publisher gives you true <span class="opk-term" tabindex="0" data-def="What You See Is What You Get: your printed page matches what you see on screen">WYSIWYG</span> WordArt resizing: what you see on your screen is the exact shape that prints.</p>
+
+<figure style="text-align:center;margin:22px 0;">
+  <img src="../../../assets/screenshots/op-WordArtSelected.webp" alt="Bold Open Publisher WordArt headlines selected on canvas showing the floating Edit Text and Change Style toolbar, Lock Aspect Ratio button, and tight blue resize handles" style="max-width:100%;height:auto;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.14);border:1px solid #d2eae4;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">WordArt handles hug your letters tightly, with quick floating controls for Edit Text, Change Style, and Lock Aspect Ratio.</figcaption>
+</figure>
 
 <div class="opk-cols">
   <div class="opk-card opk-before">
     <h4>Before v5.2.1</h4>
-    <p>Dragging a WordArt box taller left empty gaps above and below the text, with blue handles floating 100px to 200px away, while PDF exports stretched the letters anyway.</p>
+    <p>Dragging a WordArt box taller left big blank gaps above and below the letters on screen, while PDFs stretched the letters anyway.</p>
   </div>
   <div class="opk-card opk-after">
     <h4>Now</h4>
-    <p>WordArt fills its box in real time as you drag, handles hug the exact edge of the letters, and your printed pages match the editor screen.</p>
+    <p>Letters fill the selection box live as you drag, handles hug the exact edge of your text, and prints match your screen 100%.</p>
   </div>
 </div>
 
-<div style="background: #f4fbfb; border: 2px dashed #007670; border-radius: 8px; padding: 25px 20px; text-align: center; color: #007670; max-width: 720px; margin: 20px auto;">
-    <div style="font-size: 32px; margin-bottom: 8px;">📐</div>
-    <strong style="color: #007670; font-size: 16px;">[Screenshot: Freeform WordArt Headline Scaling &amp; Tight Bounding Box (700 x 360)]</strong>
-    <p style="color: #005a55; font-size: 13px; margin: 8px 0 0 0;">WordArt selection handles stay tightly bound to the text boundary during both freeform and proportional resizing.</p>
-</div>
+<h3>Try Proportional vs. Freeform WordArt Resizing</h3>
+<p>Switch between <strong>Keep Proportion (Locked)</strong> and <strong>Freeform Stretch</strong> below, then drag the Width and Height sliders to see how the tight selection frame behaves:</p>
 
+<div id="opk-wa-demo" style="margin:18px 0 26px;background:#f7fbfa;border:1px solid #bce5df;border-radius:10px;padding:18px;box-shadow:0 4px 14px rgba(0,118,112,0.06);">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+    <h4 style="margin:0;color:#007670;font-size:15.5px;"><i class="fas fa-expand-arrows-alt" style="margin-right:6px;"></i>Interactive WordArt Resize Preview</h4>
+    <div style="display:inline-flex;background:#e4f3f0;padding:3px;border-radius:7px;gap:4px;">
+      <button type="button" data-wa-mode="lock" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:#007670;color:#fff;">Lock Aspect Ratio (Default)</button>
+      <button type="button" data-wa-mode="free" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#005b57;">Freeform Stretch (Hold Shift)</button>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #cde7e2;border-radius:8px;min-height:175px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden;">
+    <div id="opk-wa-frame" style="position:relative;border:2px solid #007670;box-sizing:border-box;display:flex;align-items:center;justify-content:center;transition:width .08s,height .08s;">
+      <svg viewBox="0 0 320 90" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
+        <defs>
+          <linearGradient id="opkWaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f97316" />
+            <stop offset="100%" stop-color="#dc2626" />
+          </linearGradient>
+        </defs>
+        <text x="160" y="70" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="68" font-weight="900" fill="url(#opkWaGrad)" stroke="#7c2d12" stroke-width="3">GRAND SALE!</text>
+      </svg>
+      <span style="position:absolute;top:-5px;left:-5px;width:8px;height:8px;background:#fff;border:2px solid #007670;border-radius:50%;"></span>
+      <span style="position:absolute;top:-5px;right:-5px;width:8px;height:8px;background:#fff;border:2px solid #007670;border-radius:50%;"></span>
+      <span style="position:absolute;bottom:-5px;left:-5px;width:8px;height:8px;background:#fff;border:2px solid #007670;border-radius:50%;"></span>
+      <span style="position:absolute;bottom:-5px;right:-5px;width:8px;height:8px;background:#fff;border:2px solid #007670;border-radius:50%;"></span>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:#eef7f5;border:1px solid #cde7e2;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:12.5px;color:#005b57;">
+    <label style="font-weight:700;display:inline-flex;align-items:center;gap:8px;">
+      Width: <input id="opk-wa-w" type="range" min="160" max="420" value="300" style="accent-color:#007670;cursor:pointer;width:120px;" />
+      <span id="opk-wa-w-val" style="min-width:42px;">300px</span>
+    </label>
+    <label style="font-weight:700;display:inline-flex;align-items:center;gap:8px;">
+      Height: <input id="opk-wa-h" type="range" min="44" max="145" value="84" style="accent-color:#007670;cursor:pointer;width:120px;" />
+      <span id="opk-wa-h-val" style="min-width:42px;">84px</span>
+    </label>
+    <span id="opk-wa-note" style="font-weight:700;">Proportional: shape stays crisp</span>
+  </div>
+</div>
+<script>
+(function(){
+  function init(){
+    var root = document.getElementById('opk-wa-demo');
+    if(!root) return;
+    var frame = document.getElementById('opk-wa-frame');
+    var wEl = document.getElementById('opk-wa-w');
+    var hEl = document.getElementById('opk-wa-h');
+    var wVal = document.getElementById('opk-wa-w-val');
+    var hVal = document.getElementById('opk-wa-h-val');
+    var note = document.getElementById('opk-wa-note');
+    var modeBtns = root.querySelectorAll('[data-wa-mode]');
+    var mode = 'lock';
+    var ratio = 300 / 84;
+
+    function apply(source){
+      var w = parseInt(wEl.value, 10);
+      var h = parseInt(hEl.value, 10);
+      if(mode === 'lock'){
+        if(source === 'h'){
+          w = Math.max(160, Math.min(420, Math.round(h * ratio)));
+          h = Math.round(w / ratio);
+        } else {
+          h = Math.max(44, Math.min(145, Math.round(w / ratio)));
+          w = Math.round(h * ratio);
+        }
+        wEl.value = w;
+        hEl.value = h;
+        note.textContent = 'Locked: letters stay evenly proportioned';
+      } else {
+        note.textContent = 'Freeform: letters stretch tightly to box edge';
+      }
+      frame.style.width = w + 'px';
+      frame.style.height = h + 'px';
+      wVal.textContent = w + 'px';
+      hVal.textContent = h + 'px';
+      modeBtns.forEach(function(b){
+        var act = (b.getAttribute('data-wa-mode') === mode);
+        b.style.background = act ? '#007670' : 'transparent';
+        b.style.color = act ? '#fff' : '#005b57';
+      });
+    }
+
+    modeBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        mode = b.getAttribute('data-wa-mode');
+        apply('w');
+      });
+    });
+    wEl.addEventListener('input', function(){ apply('w'); });
+    hEl.addEventListener('input', function(){ apply('h'); });
+    apply('w');
+  }
+  if(document.readyState !== 'loading'){ init(); }
+  else { document.addEventListener('DOMContentLoaded', init); }
+})();
+</script>
+
+<h3>How to Resize and Edit WordArt</h3>
 <div class="opk-steps">
-  <h3 class="western"><span style="color: #007670;">How to resize and edit WordArt</span></h3>
   <ol class="opk-ol">
-    <li><strong>Stretch freely:</strong> Drag any side or corner handle to make your WordArt wide for a banner or narrow for a spine. Because the selection box hugs the letters with zero dead space, it snaps cleanly to margin and column guides.</li>
-    <li><strong>Keep the original shape:</strong> To make WordArt bigger or smaller without stretching it, hold down <kbd class="opk-kbd">Shift</kbd> while dragging a corner resize handle, or check <strong>Lock Aspect Ratio</strong> in the <strong>Picture Tools</strong> tab.</li>
-    <li><strong>Edit text or switch styles:</strong> Double-click any WordArt element on the page to reopen the WordArt dialog and change its wording or style without losing your custom size.</li>
+    <li><strong>Keep proportions cleanly (default):</strong> Since <span class="opk-ver">v5.29.5</span>, <strong>Lock Aspect Ratio</strong> is turned on by default for graphics and WordArt. Drag any corner handle to scale your title bigger or smaller smoothly.</li>
+    <li><strong>Stretch freely for banners or spines:</strong> Drag any side handle, hold <kbd class="opk-kbd">Shift</kbd> while dragging a corner handle, or click the chain-link <strong>Lock Aspect Ratio</strong> button in the floating bar to toggle freeform stretching.</li>
+    <li><strong>Edit words or swap styles anytime:</strong> Click <strong>Edit Text</strong> or <strong>Change Style</strong> in the floating bar above your WordArt (or double-click it) to change the wording without losing your custom size.</li>
   </ol>
 </div>
 
-<div class="opk-note"><span class="opk-label">Good to know</span><p>Freeform box-filling matches how Smart Images, the Drawing Engine, and Clipart behave across Open Publisher, as well as conventions in Microsoft Publisher and InDesign.</p></div>
-
-<details class="opk-tech"><summary>Technical details <span>CSS object-fit changes and print spooler parity</span></summary>
-<div class="opk-tech-body">
-  <p><strong>Why the canvas and print output differed before <span class="opk-ver">v5.2.1</span>:</strong></p>
-  <ul>
-    <li><strong>Canvas letterboxing (<code>contain</code>):</strong> Editor WordArt images previously rendered with <code>object-fit: contain</code>. Expanding the container height kept the glyphs locked to their original aspect ratio with transparent gaps above and below.</li>
-    <li><strong>Detached selection handles:</strong> Because the text did not expand with the box, blue bounding outlines and corner handles floated <code>100px</code> to <code>200px</code> away from the letters, making snapping and selection unpredictable.</li>
-    <li><strong>Print engine full fill (<code>fill</code>):</strong> During PDF export and physical printing, the spooler read the element&#8217;s full width and height and stretched the image to fill the bounding box, causing paper output to diverge from the editor.</li>
-  </ul>
-  <p><strong>Parity fix (<span class="opk-ver">v5.2.1</span>):</strong></p>
-  <ul>
-    <li>Updated WordArt image elements in <code>elements/wordart/beta-wordart.js</code> and <code>style.css</code> to <code>object-fit: fill !important</code> so glyphs dynamically fill the bounding box in real time.</li>
-    <li>Aligns WordArt scaling with Smart Images, the Drawing Engine, and Clipart frame-bound scaling, keeping selection contours tightly bound to WordArt glyphs for accurate margin and column guide snapping.</li>
-  </ul>
+<div class="opk-note">
+  <span class="opk-label">Tight Margin Snapping</span>
+  <p>Because the selection box hugs your WordArt letters with zero invisible padding, it snaps crisply to page margins, center lines, and column guides just like Smart Images and Shapes.</p>
 </div>
+
+<details class="opk-tech">
+  <summary>Technical details <span>CSS object-fit parity and print spooler alignment</span></summary>
+  <div class="opk-tech-body">
+    <p><strong>Why canvas and print output differed before <span class="opk-ver">v5.2.1</span>:</strong></p>
+    <ul>
+      <li><strong>Canvas letterboxing (<code>contain</code>):</strong> Earlier builds rendered WordArt images with <code>object-fit: contain</code>, leaving transparent bands above and below while selection handles floated 100px to 200px away.</li>
+      <li><strong>Print engine fill (<code>fill</code>):</strong> PDF export and physical print spoolers stretched the WordArt bitmap to the element's full box width and height, causing printouts to diverge from the editor.</li>
+    </ul>
+    <p><strong>Parity fix (<span class="opk-ver">v5.2.1</span>):</strong> Updated WordArt rendering in <code>elements/wordart/beta-wordart.js</code> and <code>style.css</code> to <code>object-fit: fill !important</code> so glyphs fill their tight selection bounding box identically on screen and in 384 DPI print/PDF output.</p>
+  </div>
 </details>
 </div>
 
@@ -1661,7 +1762,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/page-borders/index.html' class='bpress-nav-item-title'>Page Borders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/ignore-theme-toggle-master-theme-restoration/index.html' class='bpress-nav-item-title'>Turning Off a Theme on Individual Pages</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-ribbon-expansion-pin-open-auditioning/index.html' class='bpress-nav-item-title'>Browsing and Previewing Themes in the Theme Studio</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-300-theme-overhaul-catalog-navigation/index.html' class='bpress-nav-item-title'>Finding and Using the 300-Theme Catalog</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-300-theme-overhaul-catalog-navigation/index.html' class='bpress-nav-item-title'>Finding and Using the Theme Studio Catalog (700+ Themes)</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/dual-column-background-suite-pattern-controls/index.html' class='bpress-nav-item-title'>Fine-Tuning Page Backgrounds With Six Sliders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/700-themes-expansion-fine-textures-catalog/index.html' class='bpress-nav-item-title'>Browsing 700 Page Themes and Paper Textures</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/auto-reset-hue-shift-modular-theme-studio/index.html' class='bpress-nav-item-title'>Automatic Color Reset When Switching Themes</a></span></li>

@@ -1492,24 +1492,53 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>Use <strong>Insert &gt; File</strong> to pull all the text out of an older document and pour it straight into a new template, without messing up your new page layout.</p></div>
-<p><img decoding="async" class="alignright wp-image-1490" src="../../../wp-content/uploads/2026/08/InsertFile.webp" alt="Insert File (Content Migration)" width="136" height="146" srcset="../../../wp-content/uploads/2026/08/InsertFile.webp 858w, ../../../wp-content/uploads/2026/08/InsertFile-280x300.webp 280w, ../../../wp-content/uploads/2026/08/InsertFile-768x823.webp 768w" sizes="(max-width: 136px) 100vw, 136px">If you decide to switch an existing publication to a fresh template, simply swapping templates would break a carefully arranged page. Because Open Publisher places every item with exact measurements, moving your words into a new design works best when you pour the text into the new layout instead.</p>
-<p>The <strong>Insert &gt; File</strong> tool reads your old document and brings all of its text over safely, so you do not have to copy and paste page by page.</p>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>Want to move your writing from an older newsletter or flyer into a brand-new template without retyping? Use <strong>Insert &gt; File</strong> to pull all text from an existing <code>.opub</code> document straight into your chosen text box.</p>
+</div>
+
+<p><img src="../../../wp-content/uploads/2026/08/InsertFile.webp" alt="Insert File content migration icon" style="float:right;max-width:115px;height:auto;margin:0 0 12px 16px;border-radius:8px;" />Because Open Publisher is a precise page-layout app, changing templates on top of an existing design would scramble your spacing and photos. Instead, open the fresh template you love and use <strong>Insert &gt; File</strong> to pour your old words neatly into the new layout.</p>
+
+<div style="clear:both;"></div>
+
+<figure style="text-align:center;margin:20px 0;">
+  <img src="../../../wp-content/uploads/2026/08/Screenshot-2026-08-23-185017.png" alt="Insert File button on the Insert Ribbon tab in Open Publisher" style="max-width:100%;height:auto;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,0.1);border:1px solid #d2eae4;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">Find Insert File on the Insert tab to migrate text cleanly from an older .opub document.</figcaption>
+</figure>
+
+<h3>How to Move Text Into a New Template</h3>
 <div class="opk-steps">
-<h3 class="western"><span style="color: #007670;">How to move your text into a new template</span></h3>
-<img fetchpriority="high" decoding="async" class="alignright wp-image-1488" src="../../../wp-content/uploads/2026/08/Screenshot-2026-08-23-185017.png" alt="How to Migrate Content" width="432" height="432" srcset="../../../wp-content/uploads/2026/08/Screenshot-2026-08-23-185017.png 840w, ../../../wp-content/uploads/2026/08/Screenshot-2026-08-23-185017-300x300.png 300w, ../../../wp-content/uploads/2026/08/Screenshot-2026-08-23-185017-150x150.png 150w, ../../../wp-content/uploads/2026/08/Screenshot-2026-08-23-185017-768x768.png 768w" sizes="(max-width: 432px) 100vw, 432px">
-<ol class="opk-ol">
-<li>Open the new template you want to use by going to <strong>File &gt; New</strong>.</li>
-<li>Click inside the text box in the new template where you want your old writing to start.</li>
-<li>Go to <strong>Insert &gt; File</strong> and choose your old <code>.opub</code> document.</li>
-<li>Wait a moment while Open Publisher gathers the text and pours it straight into the text box you clicked.</li>
-</ol>
+  <ol class="opk-ol">
+    <li><strong>Open your new template:</strong> Pick the new design you want from the Startup Dashboard or open your target <code>.opub</code> file.</li>
+    <li><strong>Click your destination text box:</strong> Click inside the text box where you want your imported text to start flowing.</li>
+    <li><strong>Click Insert &gt; File:</strong> Open the <strong>Insert</strong> tab on the top Ribbon and click <strong>Insert File</strong>.</li>
+    <li><strong>Choose your old .opub file:</strong> Pick your older project in the file picker. Open Publisher scans every page of that file and pours all of its text straight into your selected box.</li>
+    <li><strong>Style and flow overflow if needed:</strong> If your imported story is longer than one box, split the box into <a href="../../typography/publisher-style-multi-column-text-boxes/index.html">multi-column text</a> or link it to a second box using <a href="../../typography/continuous-live-text-flow-linked-story-chains/index.html">Linked Text Flow</a>.</li>
+  </ol>
 </div>
-<div class="opk-note"><span class="opk-label">Good to know</span><p>Only text is moved over by this tool. Pictures and shapes are left behind because they need careful manual placement in your new layout.</p></div>
-<details class="opk-tech"><summary>Technical details <span>how Insert File extracts document text</span></summary>
-<div class="opk-tech-body">
-<p>Because Open Publisher is a precise page-layout tool, swapping a template directly would destroy an existing layout. When you select a source <code>.opub</code> file via <strong>Insert &gt; File</strong>, Open Publisher opens the old document in the background, scans every page, extracts all text elements, and pours that text content automatically into the currently selected text box. Images and shapes are excluded from migration and must be placed manually in the new template.</p>
+
+<h3>What Moves Over (and What Stays Behind)</h3>
+<div class="opk-cols">
+  <div class="opk-card">
+    <h4>Moves Automatically</h4>
+    <p>All headlines, paragraphs, and body copy from every page of your source <code>.opub</code> file flow straight into your selected text box, adopting the new template's clean box width.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Place Manually</h4>
+    <p>Photos, clipart, shapes, and decorative backgrounds are skipped on purpose so they never clash with your new template's layout. Drop in your chosen images fresh afterward.</p>
+  </div>
 </div>
+
+<div class="opk-note">
+  <span class="opk-label">Opening Word (.docx), Publisher (.pub), or PDF Instead?</span>
+  <p><strong>Insert &gt; File</strong> is built for migrating text between <code>.opub</code> projects. To open a <code>.pub</code>, <code>.docx</code>, <code>.odt</code>, or <code>.pdf</code> document directly, use <strong>File &gt; Open</strong> or drag the file straight onto the canvas. See <a href="../../extra-tips/opening-importing-files/index.html">Opening &amp; Importing Files</a>.</p>
+</div>
+
+<details class="opk-tech">
+  <summary>Technical details <span>background .opub parsing and text extraction flow</span></summary>
+  <div class="opk-tech-body">
+    <p>When you pick a source <code>.opub</code> file through <strong>Insert &gt; File</strong>, Open Publisher parses the JSON project tree in memory without closing your active document, iterates across every page in page order, extracts all text element payloads, and inserts the combined text stream into the currently focused text box. Non-text nodes (images, vector shapes, and master backgrounds) are intentionally excluded so the destination template grid remains intact.</p>
+  </div>
 </details>
 </div>
 
@@ -1633,7 +1662,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/page-borders/index.html' class='bpress-nav-item-title'>Page Borders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/ignore-theme-toggle-master-theme-restoration/index.html' class='bpress-nav-item-title'>Turning Off a Theme on Individual Pages</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-ribbon-expansion-pin-open-auditioning/index.html' class='bpress-nav-item-title'>Browsing and Previewing Themes in the Theme Studio</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-300-theme-overhaul-catalog-navigation/index.html' class='bpress-nav-item-title'>Finding and Using the 300-Theme Catalog</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-300-theme-overhaul-catalog-navigation/index.html' class='bpress-nav-item-title'>Finding and Using the Theme Studio Catalog (700+ Themes)</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/dual-column-background-suite-pattern-controls/index.html' class='bpress-nav-item-title'>Fine-Tuning Page Backgrounds With Six Sliders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/700-themes-expansion-fine-textures-catalog/index.html' class='bpress-nav-item-title'>Browsing 700 Page Themes and Paper Textures</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/auto-reset-hue-shift-modular-theme-studio/index.html' class='bpress-nav-item-title'>Automatic Color Reset When Switching Themes</a></span></li>

@@ -1492,36 +1492,169 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>Decorative borders around a text box now leave room for your typing, respond to sliders right away, and keep your right-click text options working. Since <span class="opk-ver">v5.7.5</span>, you can style certificates, coupons, and sidebars without adding a page border first.</p></div>
-
-<p>Adding repeating clipart patterns like stars, vines, ribbon banners, or decorative flourishes around a text box is an easy way to dress up certificates, gift cards, coupons, and sidebars. In earlier versions, border art could overlap your words, ignore slider changes unless a page border was present, or cause the right-click menu to treat the text box like a picture. Open Publisher <span class="opk-ver">v5.7.5</span> fixed all three issues.</p>
-
-<div style="background: #f4fbfb; border: 2px dashed #007670; border-radius: 8px; padding: 25px 20px; text-align: center; color: #007670; max-width: 720px; margin: 20px auto;">
-    <div style="font-size: 32px; margin-bottom: 8px;">🔲</div>
-    <strong style="color: #007670; font-size: 16px;">[Screenshot: Text Box Border Art Configuration &amp; Context Menu (700 x 360)]</strong>
-    <p style="color: #005a55; font-size: 13px; margin: 8px 0 0 0;">Text inside border art containers automatically indents past decorative tiles while right-clicking displays the full Text Box menu.</p>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>Wrap any text box in fun repeating <strong>Border Art</strong> like cupcakes, stars, vines, or holiday frames. Open Publisher automatically pads your text clear of the artwork, updates sliders live, and keeps all your right-click text options working.</p>
 </div>
 
-<h3 class="western"><span style="color: #007670;">What you'll notice</span></h3>
-<ul>
-    <li><strong>Your text stays clear of the border:</strong> Open Publisher automatically adds inner <span class="opk-term" tabindex="0" data-def="Space between the border of a box and the text inside it">padding</span> (a 6px buffer beyond the border art tiles) so your typing never goes underneath the artwork. If you remove the border later, your original padding is restored automatically.</li>
-    <li><strong>Sliders update your text box immediately:</strong> Switching between <strong>Whole Page</strong> and <strong>Selected Box</strong> in the <strong>Border Art</strong> modal updates the sliders, number labels, and pattern card highlights right away, while keeping page borders and text box borders separate. You can also size border art tiles up to 64px on text boxes.</li>
-    <li><strong>Right-click and ribbon tools work as expected:</strong> Right-clicking a text box with border art shows the Text Box menu (<strong>Format Text Box</strong>, <strong>Border Art...</strong>, <strong>Bring to Front</strong>, <strong>Send to Back</strong>) instead of picture actions (<strong>Crop Image</strong>, <strong>Change Picture...</strong>).</li>
-    <li><strong>Toolbar and Selection Pane stay accurate:</strong> Selecting a decorated text box opens the <strong>Format Text</strong> ribbon tab, highlighting text displays the floating text formatting toolbar, and the <strong>Selection Pane</strong> labels the item as <strong>Text Box</strong>.</li>
-</ul>
+<p>Decorative borders are a fast, cheerful way to dress up certificates, party invitations, coupons, and newsletter callout boxes. Since <span class="opk-ver">v5.7.5</span>, you can apply repeating clipart borders directly to any single text box without adding a whole-page border first.</p>
 
-<div class="opk-tip"><span class="opk-label">Tip</span><p>Adjust the <strong>Margin / Inset</strong> slider in the <strong>Border Art</strong> dialog to pull border tiles slightly outside the text boundary. This gives you more room for typing.</p></div>
+<figure style="text-align:center;margin:22px 0;">
+  <img src="../../../assets/screenshots/op-TextBoxWithBorderArt.webp" alt="Open Publisher text box styled with Cupcakes Border Art alongside the Border Art panel showing Whole Page vs Selected Box, Art Size, Margin/Inset sliders, and clipart pattern grid" style="max-width:100%;height:auto;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.14);border:1px solid #d2eae4;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">Pick from 40 repeating Border Art patterns and fine-tune Art Size and Margin/Inset live on any selected text box.</figcaption>
+</figure>
 
-<details class="opk-tech"><summary>Technical details <span>state sync, auto-buffer inset math, and menu detection</span></summary>
-<div class="opk-tech-body">
-<p>Version <span class="opk-ver">v5.7.5</span> overhauled element border art state management and type discrimination for repeating clipart patterns (stars, vines, ribbon banners, and architectural flourishes):</p>
-<ul>
-    <li><strong>Independent Slider Reactivity &amp; Target Synchronization (<code>elements/border-art/border-art.js</code>):</strong> Slider change listeners previously checked an unpopulated <code>this.currentArtId</code> that only updated when applying a page border. New helpers <code>getActiveArtId()</code> and <code>syncStateWithTarget()</code> resolve the active preset directly from the selected element. Toggling between <code>"Whole Page"</code> and <code>"Selected Box"</code> updates slider controls, numerical readout labels, and pattern card highlights while isolating page border settings from element borders.</li>
-    <li><strong>Expanded Size Range:</strong> Element border art clamping thresholds were relaxed to <code>Math.min(w, h) / 2 - 2</code>, allowing tiles up to <code>64px</code> on text containers.</li>
-    <li><strong>Dynamic Text Box Padding (Auto-Buffer Inset):</strong> When border art is applied, the outer tile reach is calculated as <code>borderReach = safeInset + safeSize</code>, and the editable text container receives <code>targetPad = Math.round(borderReach + 6)</code> (a <code>6px</code> buffer) with <code>box-sizing: border-box</code>. Original padding is stored in <code>data-original-padding</code> and restored automatically when border art is removed (<code>artId === 'none'</code>).</li>
-    <li><strong>Context Menu Discrimination (<code>core/core.js</code> &amp; <code>ui/menus.js</code>):</strong> Because border art overlays render decorative <code>&lt;img&gt;</code> tiles, earlier builds misidentified decorated text boxes as images. <code>window.getElementContentImage(el)</code> in <code>core/core.js</code> finds content images while ignoring tiles nested inside <code>.element-border-art</code>, <code>.border-art-wrapper</code>, or native borders, restoring the Text Box context menu in <code>ui/menus.js</code>.</li>
-</ul>
+<h3>Try the Live Border Art &amp; Auto-Padding Preview</h3>
+<p>Slide <strong>Art Size</strong> and <strong>Margin / Inset</strong> below to see how Open Publisher automatically pushes your words clear of the decorative tiles with a built-in 6px safety cushion:</p>
+
+<div id="opk-ba-demo" style="margin:18px 0 26px;background:#f7fbfa;border:1px solid #bce5df;border-radius:10px;padding:18px;box-shadow:0 4px 14px rgba(0,118,112,0.06);">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+    <h4 style="margin:0;color:#007670;font-size:15.5px;"><i class="fas fa-border-style" style="margin-right:6px;"></i>Interactive Border Art &amp; Padding Simulator</h4>
+    <div style="display:inline-flex;background:#e4f3f0;padding:3px;border-radius:7px;gap:4px;">
+      <button type="button" data-ba-pat="cupcake" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:#007670;color:#fff;">Cupcakes</button>
+      <button type="button" data-ba-pat="star" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#005b57;">Stars</button>
+      <button type="button" data-ba-pat="leaf" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#005b57;">Vines</button>
+      <button type="button" data-ba-pat="heart" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#005b57;">Hearts</button>
+    </div>
+  </div>
+
+  <div style="background:#eef3f2;border:1px solid #d2eae4;border-radius:8px;padding:24px 16px;display:flex;justify-content:center;">
+    <div id="opk-ba-box" style="position:relative;width:100%;max-width:440px;min-height:165px;background:#fff;border:1.5px dashed #4ea69f;box-sizing:border-box;overflow:hidden;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,0.08);">
+      <div id="opk-ba-top" style="position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-around;align-items:center;pointer-events:none;overflow:hidden;"></div>
+      <div id="opk-ba-bot" style="position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;pointer-events:none;overflow:hidden;"></div>
+      <div id="opk-ba-left" style="position:absolute;top:0;bottom:0;left:0;display:flex;flex-direction:column;justify-content:space-around;align-items:center;pointer-events:none;overflow:hidden;"></div>
+      <div id="opk-ba-right" style="position:absolute;top:0;bottom:0;right:0;display:flex;flex-direction:column;justify-content:space-around;align-items:center;pointer-events:none;overflow:hidden;"></div>
+      <div id="opk-ba-text" style="box-sizing:border-box;font-size:14px;line-height:1.55;color:#1e293b;text-align:center;">
+        <strong style="color:#007670;font-size:16px;display:block;margin-bottom:4px;">Community Bake Sale!</strong>
+        Saturday 10 AM - 2 PM at Maple Hall. Homemade pies, cookies, and cupcakes supporting our school library.
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;background:#eef7f5;border:1px solid #cde7e2;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:12.5px;color:#005b57;">
+    <label style="font-weight:700;display:inline-flex;align-items:center;gap:8px;">
+      Art Size: <input id="opk-ba-size" type="range" min="14" max="34" value="22" style="accent-color:#007670;cursor:pointer;width:110px;" />
+      <span id="opk-ba-size-val" style="min-width:34px;">22px</span>
+    </label>
+    <label style="font-weight:700;display:inline-flex;align-items:center;gap:8px;">
+      Margin / Inset: <input id="opk-ba-inset" type="range" min="0" max="14" value="4" style="accent-color:#007670;cursor:pointer;width:110px;" />
+      <span id="opk-ba-inset-val" style="min-width:34px;">4px</span>
+    </label>
+    <span id="opk-ba-pad-readout" style="background:#fff;border:1px solid #bce5df;border-radius:16px;padding:3px 10px;font-weight:700;">Auto Text Padding: 32px</span>
+  </div>
 </div>
+<script>
+(function(){
+  function init(){
+    var root = document.getElementById('opk-ba-demo');
+    if(!root) return;
+    var topEl = document.getElementById('opk-ba-top');
+    var botEl = document.getElementById('opk-ba-bot');
+    var leftEl = document.getElementById('opk-ba-left');
+    var rightEl = document.getElementById('opk-ba-right');
+    var textEl = document.getElementById('opk-ba-text');
+    var sizeEl = document.getElementById('opk-ba-size');
+    var insetEl = document.getElementById('opk-ba-inset');
+    var sizeVal = document.getElementById('opk-ba-size-val');
+    var insetVal = document.getElementById('opk-ba-inset-val');
+    var padOut = document.getElementById('opk-ba-pad-readout');
+    var patBtns = root.querySelectorAll('[data-ba-pat]');
+
+    var glyphs = { cupcake: '🧁', star: '⭐', leaf: '🌿', heart: '❤️' };
+    var activePat = 'cupcake';
+
+    function render(){
+      var sz = parseInt(sizeEl.value, 10);
+      var ins = parseInt(insetEl.value, 10);
+      var pad = sz + ins + 6;
+      sizeVal.textContent = sz + 'px';
+      insetVal.textContent = ins + 'px';
+      padOut.textContent = 'Auto Text Padding: ' + pad + 'px';
+
+      var g = glyphs[activePat] || '⭐';
+      var horizCount = Math.max(5, Math.floor(380 / (sz + 6)));
+      var vertCount = Math.max(2, Math.floor(125 / (sz + 8)));
+      var hStr = '';
+      for(var i = 0; i < horizCount; i++){ hStr += '<span style="font-size:' + sz + 'px;line-height:1;">' + g + '</span>'; }
+      var vStr = '';
+      for(var j = 0; j < vertCount; j++){ vStr += '<span style="font-size:' + sz + 'px;line-height:1;">' + g + '</span>'; }
+
+      topEl.innerHTML = hStr;
+      botEl.innerHTML = hStr;
+      leftEl.innerHTML = vStr;
+      rightEl.innerHTML = vStr;
+
+      topEl.style.top = ins + 'px';
+      topEl.style.left = ins + 'px';
+      topEl.style.right = ins + 'px';
+      botEl.style.bottom = ins + 'px';
+      botEl.style.left = ins + 'px';
+      botEl.style.right = ins + 'px';
+      leftEl.style.left = ins + 'px';
+      leftEl.style.top = (ins + sz) + 'px';
+      leftEl.style.bottom = (ins + sz) + 'px';
+      rightEl.style.right = ins + 'px';
+      rightEl.style.top = (ins + sz) + 'px';
+      rightEl.style.bottom = (ins + sz) + 'px';
+
+      textEl.style.padding = pad + 'px';
+
+      patBtns.forEach(function(b){
+        var act = (b.getAttribute('data-ba-pat') === activePat);
+        b.style.background = act ? '#007670' : 'transparent';
+        b.style.color = act ? '#fff' : '#005b57';
+      });
+    }
+
+    patBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        activePat = b.getAttribute('data-ba-pat');
+        render();
+      });
+    });
+    sizeEl.addEventListener('input', render);
+    insetEl.addEventListener('input', render);
+    render();
+  }
+  if(document.readyState !== 'loading'){ init(); }
+  else { document.addEventListener('DOMContentLoaded', init); }
+})();
+</script>
+
+<h3>How to Add Border Art to a Text Box</h3>
+<div class="opk-steps">
+  <ol class="opk-ol">
+    <li><strong>Select your text box:</strong> Click the text box you want to frame (or right-click its border).</li>
+    <li><strong>Open the Border Art panel:</strong> Click <strong>Border Art...</strong> from the right-click menu or from the <strong>Text Box Tools</strong> ribbon tab.</li>
+    <li><strong>Choose Selected Box:</strong> Click the <strong>Selected Box</strong> button at the top of the panel so your border wraps only this text box instead of the whole page.</li>
+    <li><strong>Pick a clipart pattern:</strong> Click any of the 40 festive, floral, geometric, or holiday tiles to see it wrap around your box right away.</li>
+    <li><strong>Tune Art Size &amp; Margin / Inset:</strong> Drag <strong>Art Size</strong> (up to 64px) and <strong>Margin / Inset</strong> while watching your words stay neatly cushioned inside.</li>
+  </ol>
+</div>
+
+<h3>What Makes Text Box Border Art Easy to Use</h3>
+<ul>
+  <li><strong>Automatic 6px text cushion:</strong> Your words automatically indent past the border art tiles so letters never hide behind artwork. Remove the border later, and your original padding returns automatically.</li>
+  <li><strong>Separate from page borders:</strong> Switching between <strong>Whole Page</strong> and <strong>Selected Box</strong> updates the sliders and highlights right away without mixing up your page border settings.</li>
+  <li><strong>Text tools stay intact:</strong> Right-clicking a framed text box still gives you <strong>Format Text Box</strong>, <strong>Border Art...</strong>, and ordering controls (not picture-crop options), and the Selection Pane still labels it clearly as a <strong>Text Box</strong>.</li>
+</ul>
+
+<div class="opk-tip">
+  <span class="opk-label">Tip</span>
+  <p>Want extra breathing room inside a coupon or certificate? Pull the <strong>Margin / Inset</strong> slider outward slightly to give your headline more space.</p>
+</div>
+
+<details class="opk-tech">
+  <summary>Technical details <span>state sync, auto-buffer inset math, and menu detection</span></summary>
+  <div class="opk-tech-body">
+    <p>Version <span class="opk-ver">v5.7.5</span> overhauled element border art state management and type discrimination for repeating clipart patterns:</p>
+    <ul>
+      <li><strong>Independent Slider Reactivity (<code>elements/border-art/border-art.js</code>):</strong> Helpers <code>getActiveArtId()</code> and <code>syncStateWithTarget()</code> resolve the active preset straight from the selected element so toggling between <code>"Whole Page"</code> and <code>"Selected Box"</code> syncs sliders, labels, and tile highlights immediately.</li>
+      <li><strong>Expanded Size Range:</strong> Element tile clamping allows up to <code>64px</code> tiles (clamped cleanly to <code>Math.min(w, h) / 2 - 2</code>).</li>
+      <li><strong>Auto-Buffer Inset Math:</strong> Outer tile reach is computed as <code>borderReach = safeInset + safeSize</code>, giving the text container <code>targetPad = Math.round(borderReach + 6)</code> with <code>box-sizing: border-box</code>. Original padding is cached in <code>data-original-padding</code> and restored when <code>artId === 'none'</code>.</li>
+      <li><strong>Context Menu Discrimination (<code>core/core.js</code> &amp; <code>ui/menus.js</code>):</strong> <code>window.getElementContentImage(el)</code> ignores decorative border art <code>&lt;img&gt;</code> tiles inside <code>.element-border-art</code> and <code>.border-art-wrapper</code> so decorated text boxes keep their true Text Box right-click menu and Ribbon context.</li>
+    </ul>
+  </div>
 </details>
 </div>
 
@@ -1645,7 +1778,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/page-borders/index.html' class='bpress-nav-item-title'>Page Borders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/ignore-theme-toggle-master-theme-restoration/index.html' class='bpress-nav-item-title'>Turning Off a Theme on Individual Pages</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-ribbon-expansion-pin-open-auditioning/index.html' class='bpress-nav-item-title'>Browsing and Previewing Themes in the Theme Studio</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-300-theme-overhaul-catalog-navigation/index.html' class='bpress-nav-item-title'>Finding and Using the 300-Theme Catalog</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-300-theme-overhaul-catalog-navigation/index.html' class='bpress-nav-item-title'>Finding and Using the Theme Studio Catalog (700+ Themes)</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/dual-column-background-suite-pattern-controls/index.html' class='bpress-nav-item-title'>Fine-Tuning Page Backgrounds With Six Sliders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/700-themes-expansion-fine-textures-catalog/index.html' class='bpress-nav-item-title'>Browsing 700 Page Themes and Paper Textures</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/auto-reset-hue-shift-modular-theme-studio/index.html' class='bpress-nav-item-title'>Automatic Color Reset When Switching Themes</a></span></li>

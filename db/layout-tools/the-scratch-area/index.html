@@ -1492,16 +1492,60 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>The <strong>Scratch Area</strong> is the workspace around the outside of your page where you can park text boxes, pictures, and other items while you work.</p></div>
-<p><img decoding="async" class="alignright wp-image-1454" src="../../../wp-content/uploads/2026/08/Screenshot-2026-08-23-060943.png" alt="The Scratch Area" width="94" height="86">Whenever you drag an item past the edge of a page, Open Publisher keeps it in the <strong>Scratch Area</strong>. This <span class="opk-term" tabindex="0" data-def="An off-page holding area surrounding your document pages">off-canvas</span> holding space lets you keep extra elements close by in reserve without crowding the page you are designing.</p>
-<h3 class="western"><span style="color: #007670;">How to show or hide the Scratch Area</span></h3>
-<p><img fetchpriority="high" decoding="async" class="alignright wp-image-1457" src="../../../wp-content/uploads/2026/08/scratch.webp" alt="Showing &amp; Hiding the Scratch Area" width="439" height="295" srcset="../../../wp-content/uploads/2026/08/scratch.webp 643w, ../../../wp-content/uploads/2026/08/scratch-300x202.webp 300w" sizes="(max-width: 439px) 100vw, 439px">When you want a cleaner view of your page, you can hide everything sitting in the Scratch Area using either of these options:</p>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>The <strong>Scratch Area</strong> is the grey workspace surrounding your white page. Park extra photos, spare headlines, or alternate badges there while you design: anything left in the grey area stays completely invisible when you print or export to PDF.</p>
+</div>
+
+<p><img src="../../../wp-content/uploads/2026/08/Screenshot-2026-08-23-060943.png" alt="Open Publisher Scratch Area icon" style="float:right;max-width:115px;height:auto;margin:0 0 12px 16px;border-radius:8px;" />Think of the Scratch Area like the wooden desk around a real sheet of paper. When you are trying out two different photos or shortening a headline, you do not have to delete the spare version right away. Just slide it off the edge of the paper onto the grey desk.</p>
+
+<div style="clear:both;"></div>
+
+<figure style="text-align:center;margin:20px 0;">
+  <img src="../../../wp-content/uploads/2026/08/scratch.webp" alt="Objects parked neatly in the grey Scratch Area outside the white printable page in Open Publisher" style="max-width:100%;height:auto;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.12);border:1px solid #d2eae4;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">Slide spare photos, logos, and text boxes into the grey Scratch Area while you experiment with layouts.</figcaption>
+</figure>
+
+<h3>How to Use the Scratch Area</h3>
+<div class="opk-steps">
+  <ol class="opk-ol">
+    <li><strong>Drag an item off the white page:</strong> Click any photo, shape, or text box and drag it straight into the grey margin outside the white paper edge.</li>
+    <li><strong>Compare layouts freely:</strong> Try a new picture or banner on your page while your original waits safely nearby.</li>
+    <li><strong>Swap back anytime:</strong> Changed your mind? Drag your parked item straight back onto the white canvas. It keeps its exact size, font, and formatting.</li>
+    <li><strong>Scroll in any direction:</strong> Need more elbow room? Pan or scroll freely around your desk. If you ever scroll far away, click the floating <strong>Return to Page</strong> button to jump right back to center.</li>
+  </ol>
+</div>
+
+<h3>What Happens When You Save or Print?</h3>
+<div class="opk-cols">
+  <div class="opk-card">
+    <h4>Saved Inside .opub Files</h4>
+    <p>Items resting in the Scratch Area are saved when you save your <code>.opub</code> project, so your spare logos and draft snippets are still waiting when you reopen tomorrow.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Hidden from Print &amp; PDF</h4>
+    <p>When you print or export a PDF, Open Publisher clips cleanly at the white paper edge. Scratch Area items never show up on finished copies.</p>
+  </div>
+</div>
+
+<h3>Smart Tips for Tidy Projects</h3>
 <ul>
-<li>Go to <strong>View &gt; Show &gt; Scratch Area</strong>.</li>
-<li>Right-click in the workspace and toggle the Scratch Area option.</li>
+  <li><strong>Drag-select from the grey space:</strong> Start your mouse drag in the empty Scratch Area to draw a clean selection box around items near the edge of your page.</li>
+  <li><strong>Half-on, half-off bleed effects:</strong> If a decorative shape hangs slightly over the paper edge, the part inside the white page prints while the overhang trims off neatly.</li>
+  <li><strong>Keep reusable logos across documents:</strong> For assets you want to reuse across <em>different</em> files, drop them into the <a href="../../v5-client/native-clipboard-scrapbook/index.html">Scrapbook</a> instead.</li>
 </ul>
-<div class="opk-note"><span class="opk-label">Good to know</span><p>Hiding the Scratch Area does <strong>not</strong> delete your items. Off-page objects simply become invisible and cannot be clicked or moved while hidden. Turn the Scratch Area back on at any time and your parked items will reappear right away.</p></div>
-<div class="opk-tip"><span class="opk-label">Tip</span><p>If you drag a new item off the edge of the page while the Scratch Area is hidden, it disappears from view immediately so your workspace stays tidy automatically.</p></div>
+
+<div class="opk-tip">
+  <span class="opk-label">Tip</span>
+  <p>Want to scroll further around large multi-page boards? Read <a href="../canvas-scratch-area-scrolling-all-directions/index.html">Canvas Scratch Area Scrolling &amp; Floating Return Button</a> for pan and recenter tips.</p>
+</div>
+
+<details class="opk-tech">
+  <summary>Technical details <span>canvas coordinate bounds and print viewport clipping</span></summary>
+  <div class="opk-tech-body">
+    <p>Elements placed outside <code>[0..pageWidth, 0..pageHeight]</code> retain their negative or overflow coordinates inside the serialized <code>.opub</code> page model. Print and 384 DPI PDF export pipelines clip strictly to the active paper frame so off-page staging objects never expand page bounds or leak into output sheets.</p>
+  </div>
+</details>
 </div>
 
 	
@@ -1624,7 +1668,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/page-borders/index.html' class='bpress-nav-item-title'>Page Borders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/ignore-theme-toggle-master-theme-restoration/index.html' class='bpress-nav-item-title'>Turning Off a Theme on Individual Pages</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-ribbon-expansion-pin-open-auditioning/index.html' class='bpress-nav-item-title'>Browsing and Previewing Themes in the Theme Studio</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-300-theme-overhaul-catalog-navigation/index.html' class='bpress-nav-item-title'>Finding and Using the 300-Theme Catalog</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-300-theme-overhaul-catalog-navigation/index.html' class='bpress-nav-item-title'>Finding and Using the Theme Studio Catalog (700+ Themes)</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/dual-column-background-suite-pattern-controls/index.html' class='bpress-nav-item-title'>Fine-Tuning Page Backgrounds With Six Sliders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/700-themes-expansion-fine-textures-catalog/index.html' class='bpress-nav-item-title'>Browsing 700 Page Themes and Paper Textures</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/auto-reset-hue-shift-modular-theme-studio/index.html' class='bpress-nav-item-title'>Automatic Color Reset When Switching Themes</a></span></li>

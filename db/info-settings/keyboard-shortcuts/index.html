@@ -1492,270 +1492,194 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>Keyboard shortcuts let you save, undo, format text, and zoom around your page in seconds. You can also open this full list anytime inside Open Publisher from the <strong>Keyboard Shortcuts Reference</strong> panel.</p></div>
-
-<p><img decoding="async" class="alignright wp-image-1975" src="../../../wp-content/uploads/2026/08/KeyboardShortcuts.jpg" alt="Keyboard Shortcuts" width="102" height="108" srcset="../../../wp-content/uploads/2026/08/KeyboardShortcuts.jpg 870w, ../../../wp-content/uploads/2026/08/KeyboardShortcuts-284x300.jpg 284w, ../../../wp-content/uploads/2026/08/KeyboardShortcuts-768x811.jpg 768w" sizes="(max-width: 102px) 100vw, 102px">Open Publisher includes keyboard shortcuts for both Windows/Linux and Mac to help you work faster. Most shortcuts use <kbd class="opk-kbd">Ctrl</kbd> on Windows and Linux, or <kbd class="opk-kbd">Cmd</kbd> on a Mac. You can also view this list inside the app at any time via the <strong>Keyboard Shortcuts Reference</strong> panel.</p>
-
-<div class="opk-note"><span class="opk-label">Good to know</span><p>Text formatting shortcuts only run when your cursor is actively editing inside a text box. That stops them from accidentally triggering while you&#8217;re moving items around on the page.</p></div>
-
-<div id="opk-sc-finder" style="background: #f4fbfa; border: 1px solid #bce5df; border-left: 5px solid #007670; border-radius: 10px; padding: 14px 18px; margin: 20px 0; clear: both;">
-  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
-    <label for="opk-sc-filter" style="font-size: 13.5px; font-weight: 700; color: #007670;"><i class="fas fa-search" style="margin-right: 6px;"></i>Quick Shortcut Finder:</label>
-    <input id="opk-sc-filter" type="search" placeholder="Type to filter shortcuts, e.g. undo, bold, zoom, Ctrl+S..." style="flex: 1 1 240px; min-width: 180px; padding: 7px 12px; border: 1px solid #9ccfc8; border-radius: 6px; font-size: 14px; background: #fff;">
-    <button id="opk-sc-clear" type="button" style="display: none; background: #007670; color: #fff; border: 0; border-radius: 6px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer;">Clear</button>
-    <span id="opk-sc-count" style="font-size: 12.5px; font-weight: 600; color: #005b57; white-space: nowrap;"></span>
-  </div>
-  <div id="opk-sc-empty" style="display: none; margin-top: 10px; font-size: 13.5px; color: #8b4c24; font-weight: 600;">No shortcuts matched your filter. Try a different word such as save, copy, zoom, or bold.</div>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>Work faster in Open Publisher with everyday keyboard shortcuts for saving, grouping, formatting text, zooming, and switching text direction. On a Mac, use <kbd class="opk-kbd">Cmd</kbd> anywhere you see <kbd class="opk-kbd">Ctrl</kbd>.</p>
 </div>
+
+<p><img src="../../../wp-content/uploads/2026/08/KeyboardShortcuts.jpg" alt="Keyboard Shortcuts icon" style="float:right;max-width:115px;height:auto;margin:0 0 12px 16px;border-radius:8px;" />Every common action in Open Publisher works right from your keyboard. Use the search box or category buttons below to find any shortcut in seconds. Looking for a compact one-page sheet you can print beside your desk? Visit our <a href="../../introduction/keyboard-shortcuts-cheat-sheet/index.html">Keyboard Shortcuts Cheat Sheet</a>.</p>
+
+<div style="clear:both;"></div>
+
+<style>
+.opk-sc-bar{margin:16px 0 22px;background:#f7fbfa;border:1px solid #bce5df;border-radius:10px;padding:15px 18px;box-shadow:0 3px 10px rgba(0,118,112,0.06)}
+.opk-sc-bar h4{margin:0 0 10px;color:#007670;font-size:15.5px}
+.opk-sc-input{width:100%;max-width:460px;padding:9px 13px;border:1px solid #9ccfc8;border-radius:8px;font-size:14.5px;background:#fff;color:#1e293b;outline:none;box-sizing:border-box}
+.opk-sc-input:focus{border-color:#007670;box-shadow:0 0 0 3px rgba(0,118,112,0.14)}
+.opk-sc-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.opk-sc-chip{border:1px solid #bce5df;background:#fff;color:#005b57;border-radius:20px;padding:4px 12px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .15s}
+.opk-sc-chip:hover,.opk-sc-chip.is-active{background:#007670;color:#fff;border-color:#007670}
+.opk-sc-count{margin-top:9px;font-size:12.5px;color:#5b6b69;font-weight:600}
+.opk-sc-empty{display:none;text-align:center;padding:18px;background:#fff8ec;border:1px solid #f0c987;border-radius:9px;color:#8a5609;margin:14px 0;font-weight:600}
+.opk-sc-table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border:1px solid #d2eae4;margin:8px 0 20px}
+.opk-sc-table thead tr{background:#007670;color:#fff}
+.opk-sc-table th{padding:10px 14px;text-align:left;color:#fff !important;border:1px solid #005b57}
+.opk-sc-table td{padding:9px 14px;border:1px solid #e0eeec;vertical-align:middle}
+.opk-sc-table tbody tr:nth-child(even){background:#f7fbfa}
+</style>
+
+<div id="opk-sc-bar" class="opk-sc-bar">
+  <h4><i class="fas fa-keyboard" style="margin-right:6px;"></i>Search or Filter Shortcuts</h4>
+  <input id="opk-sc-filter" class="opk-sc-input" type="search" placeholder="Type an action or key (e.g. group, paste, RTL, zoom, print)..." aria-label="Search keyboard shortcuts" />
+  <div class="opk-sc-chips" role="group" aria-label="Shortcut categories">
+    <button type="button" class="opk-sc-chip is-active" data-cat="all">All</button>
+    <button type="button" class="opk-sc-chip" data-cat="files">Files &amp; Print</button>
+    <button type="button" class="opk-sc-chip" data-cat="edit">Editing &amp; Grouping</button>
+    <button type="button" class="opk-sc-chip" data-cat="text">Text Formatting</button>
+    <button type="button" class="opk-sc-chip" data-cat="rtl">Text Direction (LTR/RTL)</button>
+    <button type="button" class="opk-sc-chip" data-cat="view">View &amp; Zoom</button>
+    <button type="button" class="opk-sc-chip" data-cat="fun">Fun</button>
+  </div>
+  <div id="opk-sc-count" class="opk-sc-count">Showing all shortcuts</div>
+</div>
+
+<div id="opk-sc-empty" class="opk-sc-empty">No matching shortcuts found. Try words like "copy", "group", "bold", or "RTL".</div>
+
+<div class="opk-sc-group" data-cat="files">
+  <h3>Files, Saving &amp; Printing</h3>
+  <table class="opk-sc-table">
+    <thead><tr><th style="width:36%;">Shortcut</th><th>What It Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">N</kbd></td><td>Start a new blank document</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">O</kbd></td><td>Open an existing <code>.opub</code>, <code>.pub</code>, <code>.docx</code>, or <code>.pdf</code> file</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">S</kbd></td><td>Save your current publication</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">Shift</kbd> + <kbd class="opk-kbd">S</kbd></td><td>Save As a new file name or location</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">P</kbd></td><td>Open the Print and PDF Export dialog</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="opk-sc-group" data-cat="edit">
+  <h3>Editing, Multi-Select &amp; Grouping</h3>
+  <table class="opk-sc-table">
+    <thead><tr><th style="width:36%;">Shortcut</th><th>What It Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">Z</kbd></td><td>Undo your last step</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">Y</kbd> or <kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">Shift</kbd> + <kbd class="opk-kbd">Z</kbd></td><td>Redo an undone change</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">C</kbd> / <kbd class="opk-kbd">X</kbd> / <kbd class="opk-kbd">V</kbd></td><td>Copy, Cut, or Paste selected items or text</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">Shift</kbd> + <kbd class="opk-kbd">V</kbd></td><td>Paste plain text without outside formatting</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">D</kbd></td><td>Duplicate the selected item or group in place</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">A</kbd></td><td>Select all text in the active box, or all items on the page</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + Click (<kbd class="opk-kbd">Cmd</kbd> + Click on Mac)</td><td>Select multiple objects on the page at the same time</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">Shift</kbd> + <kbd class="opk-kbd">G</kbd></td><td>Group selected objects together permanently</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">Shift</kbd> + <kbd class="opk-kbd">U</kbd></td><td>Ungroup a selected group back into individual pieces</td></tr>
+      <tr><td><kbd class="opk-kbd">Shift</kbd> + Drag Corner Handle</td><td>Temporarily override aspect-ratio lock while resizing an image or shape</td></tr>
+      <tr><td><kbd class="opk-kbd">Arrow Keys</kbd></td><td>Nudge selected items 1 pixel at a time</td></tr>
+      <tr><td><kbd class="opk-kbd">Shift</kbd> + <kbd class="opk-kbd">Arrow Keys</kbd></td><td>Nudge selected items 10 pixels at a time</td></tr>
+      <tr><td><kbd class="opk-kbd">Delete</kbd> or <kbd class="opk-kbd">Backspace</kbd></td><td>Remove the selected object (when not typing inside text)</td></tr>
+      <tr><td><kbd class="opk-kbd">Escape</kbd></td><td>Clear selection or close the active dialog window</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="opk-sc-group" data-cat="text">
+  <h3>Text Formatting &amp; Alignment</h3>
+  <table class="opk-sc-table">
+    <thead><tr><th style="width:36%;">Shortcut</th><th>What It Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">B</kbd></td><td>Toggle <strong>Bold</strong> text</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">I</kbd></td><td>Toggle <em>Italic</em> text</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">U</kbd></td><td>Toggle <u>Underline</u> text</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">L</kbd> / <kbd class="opk-kbd">E</kbd> / <kbd class="opk-kbd">R</kbd> / <kbd class="opk-kbd">J</kbd></td><td>Align text Left, Center, Right, or Justify</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">F</kbd></td><td>Open Find &amp; Replace to search words across your document</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="opk-sc-group" data-cat="rtl">
+  <h3>Text Direction (LTR / RTL Tap Shortcuts)</h3>
+  <table class="opk-sc-table">
+    <thead><tr><th style="width:36%;">Shortcut</th><th>What It Does</th></tr></thead>
+    <tbody>
+      <tr><td>Tap <strong>Left</strong> <kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">Shift</kbd></td><td>Switch the active paragraph or text box to <strong>Left-to-Right (LTR)</strong></td></tr>
+      <tr><td>Tap <strong>Right</strong> <kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">Shift</kbd></td><td>Switch the active paragraph or text box to <strong>Right-to-Left (RTL)</strong> for Arabic or Hebrew</td></tr>
+    </tbody>
+  </table>
+  <div class="opk-note">
+    <span class="opk-label">Why It Never Gets in the Way</span>
+    <p>Just like in Windows and Microsoft Office, the Left and Right <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd> direction shortcuts only trigger when you release the keys without pressing a letter. That means combos like <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">V</kbd> (Paste Plain Text) and <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">Z</kbd> (Redo) never flip your text direction by accident.</p>
+  </div>
+</div>
+
+<div class="opk-sc-group" data-cat="view">
+  <h3>View, Zoom &amp; Navigation</h3>
+  <table class="opk-sc-table">
+    <thead><tr><th style="width:36%;">Shortcut</th><th>What It Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">+</kbd> / <kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">-</kbd></td><td>Zoom in or zoom out smoothly</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">0</kbd></td><td>Reset zoom to 100% actual view</td></tr>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + Mouse Wheel</td><td>Zoom in or out centered on your cursor</td></tr>
+      <tr><td><kbd class="opk-kbd">F11</kbd></td><td>Toggle Fullscreen mode for distraction-free designing</td></tr>
+      <tr><td><kbd class="opk-kbd">F1</kbd></td><td>Open the built-in Help dialog</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="opk-sc-group" data-cat="fun">
+  <h3>Fun &amp; Hidden Extras</h3>
+  <table class="opk-sc-table">
+    <thead><tr><th style="width:36%;">Shortcut</th><th>What It Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd class="opk-kbd">Ctrl</kbd> + <kbd class="opk-kbd">Alt</kbd> + <kbd class="opk-kbd">T</kbd></td><td>Launch the hidden <a href="../easter-egg-tetris/index.html">Open Publisher Tetris</a> mini-game for a quick creative break</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="opk-tip">
+  <span class="opk-label">Tip for Mac &amp; Tablet Users</span>
+  <p>On macOS, substitute <kbd class="opk-kbd">Cmd</kbd> for <kbd class="opk-kbd">Ctrl</kbd> on file, edit, and formatting shortcuts. Designing on an iPad or tablet without a keyboard? See our <a href="../../introduction/tablet-ipad-and-phone-touch-support/index.html">Tablet &amp; Touch Support</a> guide for the on-screen Multi-Select button.</p>
+</div>
+
 <script>
 (function(){
   function init(){
-    var inp=document.getElementById('opk-sc-filter');
-    var clr=document.getElementById('opk-sc-clear');
-    var cnt=document.getElementById('opk-sc-count');
-    var emp=document.getElementById('opk-sc-empty');
-    var root=document.querySelector('.bpress-article-content');
-    if(!inp||!root) return;
-    var tbl=root.querySelector('table');
-    if(!tbl) return;
-    var rows=[].slice.call(tbl.querySelectorAll('tbody tr'));
-    var dataRows=rows.filter(function(r){ return !r.querySelector('td[colspan]'); });
-    var total=dataRows.length;
-    function applyFilter(){
-      var q=(inp.value||'').toLowerCase().trim();
-      var terms=q?q.split(/\s+/):[];
-      var shown=0;
-      var curHeader=null;
-      var headerMatches=0;
-      rows.forEach(function(r){
-        if(r.querySelector('td[colspan]')){
-          if(curHeader) curHeader.style.display=headerMatches?'':'none';
-          curHeader=r;
-          headerMatches=0;
-        }else{
-          var txt=(r.textContent||'').toLowerCase();
-          var ok=!terms.length||terms.every(function(term){ return txt.indexOf(term)!==-1; });
-          r.style.display=ok?'':'none';
-          if(ok){ shown++; headerMatches++; }
-        }
+    var bar = document.getElementById('opk-sc-bar');
+    if(!bar) return;
+    var input = document.getElementById('opk-sc-filter');
+    var countEl = document.getElementById('opk-sc-count');
+    var emptyEl = document.getElementById('opk-sc-empty');
+    var chips = bar.querySelectorAll('.opk-sc-chip');
+    var groups = document.querySelectorAll('.bpress-article-content .opk-sc-group');
+    var allRows = document.querySelectorAll('.bpress-article-content .opk-sc-table tbody tr');
+    var activeCat = 'all';
+
+    function runFilter(){
+      var q = (input.value || '').trim().toLowerCase();
+      var shown = 0;
+      groups.forEach(function(g){
+        var catOk = (activeCat === 'all' || g.getAttribute('data-cat') === activeCat);
+        var rows = g.querySelectorAll('tbody tr');
+        var gShown = 0;
+        rows.forEach(function(tr){
+          var txt = (tr.textContent || '').toLowerCase();
+          var hit = catOk && (!q || txt.indexOf(q) !== -1);
+          tr.style.display = hit ? '' : 'none';
+          if(hit){ gShown++; shown++; }
+        });
+        g.style.display = gShown > 0 ? '' : 'none';
       });
-      if(curHeader) curHeader.style.display=headerMatches?'':'none';
-      cnt.textContent='Showing '+shown+' of '+total+' shortcuts';
-      clr.style.display=q?'inline-block':'none';
-      emp.style.display=(q&&shown===0)?'block':'none';
+      emptyEl.style.display = shown === 0 ? 'block' : 'none';
+      if(q || activeCat !== 'all'){
+        countEl.textContent = 'Showing ' + shown + ' of ' + allRows.length + ' shortcuts';
+      } else {
+        countEl.textContent = 'Showing all ' + allRows.length + ' shortcuts';
+      }
     }
-    inp.addEventListener('input',applyFilter);
-    clr.addEventListener('click',function(){ inp.value=''; applyFilter(); inp.focus(); });
-    applyFilter();
+
+    chips.forEach(function(chip){
+      chip.addEventListener('click', function(){
+        activeCat = chip.getAttribute('data-cat');
+        chips.forEach(function(c){ c.classList.toggle('is-active', c === chip); });
+        runFilter();
+      });
+    });
+    input.addEventListener('input', runFilter);
+    runFilter();
   }
-  if(document.readyState!=='loading'){ init(); } else { document.addEventListener('DOMContentLoaded',init); }
+  if(document.readyState !== 'loading'){ init(); }
+  else { document.addEventListener('DOMContentLoaded', init); }
 })();
 </script>
-<h3 class="western"><span style="color: #007670;">All keyboard shortcuts</span></h3>
-
-<div style="border: 2px solid #307870; border-radius: 16px; overflow: hidden; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); padding: 0; background-color: #307870; line-height: 0;">
-<table style="width: 100%; border-collapse: collapse; margin: 0 !important; padding: 0 !important; font-size: 14px; text-align: left; border-spacing: 0; border: none; background-color: #ffffff; line-height: 1.6;">
-<thead style="background-color: #307870; color: #ffffff;">
-<tr>
-<th style="padding: 14px 16px; font-weight: 600; border: none;">Windows / Linux</th>
-<th style="padding: 14px 16px; font-weight: 600; border: none;">Mac</th>
-<th style="padding: 14px 16px; font-weight: 600; border: none;">Action</th>
-</tr>
-</thead>
-<tbody>
-<tr style="background-color: #e5f0ef;">
-<td style="padding: 10px 16px; font-weight: bold; color: #1e4d40; border: none;" colspan="3">File &amp; Document Management</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">S</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">S</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Save document</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">O</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">O</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Open the file explorer to load a document or template</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">P</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">P</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Open the Print dialog / Export to PDF</td>
-</tr>
-<tr style="background-color: #e5f0ef;">
-<td style="padding: 10px 16px; font-weight: bold; color: #1e4d40; border-left: none; border-right: none;" colspan="3">Editing &amp; Arrangement</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Z</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">Z</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Undo last action</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Y</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">Y</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Redo last undone action</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">C</kbd> / <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">X</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">C</kbd> / <kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">X</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Copy or Cut selected element</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">V</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">V</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Paste element onto canvas</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">V</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">V</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Paste text without formatting</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">A</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">A</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Select All</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">H</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">H</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Find &amp; Replace</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Delete</kbd> / <kbd class="opk-kbd">Backspace</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Delete</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Remove selected element from the canvas</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Arrow Keys</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Arrow Keys</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Nudge selected element by 1 pixel for precise alignment</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">Arrow Keys</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">Arrow Keys</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Nudge selected element by 10 pixels</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Shift</kbd>+Click</td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Shift</kbd>+Click</td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Select multiple elements at once</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Z</kbd> <span style="font-size: 0.85em; color: #666;">(in draw mode)</span></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">Z</kbd> <span style="font-size: 0.85em; color: #666;">(in draw mode)</span></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Undo Drawing Stroke</td>
-</tr>
-<tr style="background-color: #e5f0ef;">
-<td style="padding: 10px 16px; font-weight: bold; color: #1e4d40; border-left: none; border-right: none;" colspan="3">Text Formatting</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">B</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">B</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Toggle Bold</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">I</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">I</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Toggle Italic</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">U</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">U</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Toggle Underline</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Space</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">Space</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Clear Formatting: strips all manual formatting and resets to the default style (Segoe UI, 12px)</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">F3</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">F3</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Cycle Change Case</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">K</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">K</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Toggle Small Caps</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">+</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">+</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Toggle Superscript</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">=</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">=</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Toggle Subscript</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">&gt;</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">&gt;</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Increase font size by 1px</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">&lt;</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">&lt;</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Decrease font size by 1px</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Z</kbd> <span style="font-size: 0.85em; color: #666;">(in text box)</span></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">Z</kbd> <span style="font-size: 0.85em; color: #666;">(in text box)</span></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Undo last text change (keystroke-by-keystroke granularity)</td>
-</tr>
-<tr style="background-color: #e5f0ef;">
-<td style="padding: 10px 16px; font-weight: bold; color: #1e4d40; border-left: none; border-right: none;" colspan="3">View &amp; Navigation</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+Mouse Wheel</td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+Mouse Wheel</td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Zoom slider allows smooth, continuous zoom from 10% all the way to 500%</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Spacebar</kbd> (Hold)</td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Spacebar</kbd> (Hold)</td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Temporarily activates the Pan Tool to drag the canvas</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">F9</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">F9</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Quick Zoom (100%): Toggle between your current zoom level and 100% actual size. Pressing again returns to the previous zoom</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">L</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">L</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Whole Page View: Instantly zooms to fit the entire page in the window</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">O</kbd></td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;"><kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">O</kbd></td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Toggle Boundaries on/off (show/hide element boundary boxes)</td>
-</tr>
-<tr style="background-color: #ffffff; border-bottom: 1px solid #d9e8e6;">
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;">Double-click top/bottom 100px</td>
-<td style="padding: 12px 16px; color: #444; border-left: none; border-right: none;">Double-click top/bottom 100px</td>
-<td style="padding: 12px 16px; border-left: none; border-right: none;">Enter / Exit Master Page</td>
-</tr>
-<tr style="background-color: #e5f0ef;">
-<td style="padding: 10px 16px; font-weight: bold; color: #1e4d40; border-left: none; border-right: none;" colspan="3">Miscellaneous</td>
-</tr>
-<tr style="background-color: #ffffff;">
-<td style="padding: 12px 16px; font-family: 'Courier New', Courier, monospace; color: #444; border-left: none; border-right: none; border-bottom: none;">&#8593; &#8593; &#8595; &#8595; &#8592; &#8594; &#8592; &#8594; B A</td>
-<td style="padding: 12px 16px; font-family: 'Courier New', Courier, monospace; color: #444; border-left: none; border-right: none; border-bottom: none;">&#8593; &#8593; &#8595; &#8595; &#8592; &#8594; &#8592; &#8594; B A</td>
-<td style="padding: 12px 16px; border-left: none; border-right: none; border-bottom: none;">Konami Code (Easter Egg)</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<details class="opk-tech"><summary>Technical details <span>shortcut guarding, undo granularity, and exact increments</span></summary>
-<div class="opk-tech-body">
-<ul>
-<li><strong>Shortcut guarding:</strong> Text formatting shortcuts are guarded so they only activate while actively editing inside a text box, preventing interference with canvas-level interactions.</li>
-<li><strong>Undo granularity:</strong> Pressing <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Z</kbd> / <kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">Z</kbd> inside a text box undoes text edits with keystroke-by-keystroke granularity; in draw mode, it undoes the last drawing stroke.</li>
-<li><strong>Exact increments and defaults:</strong> Arrow nudges move elements by <code>1px</code> (or <code>10px</code> with <kbd class="opk-kbd">Shift</kbd>); font-size step shortcuts adjust by <code>1px</code>; Clear Formatting resets text to <code>Segoe UI, 12px</code>; zoom spans continuously from <code>10%</code> to <code>500%</code>; and double-clicking the top or bottom <code>100px</code> enters or exits Master Page editing.</li>
-</ul>
-</div>
-</details>
 </div>
 
 	
@@ -1878,7 +1802,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/page-borders/index.html' class='bpress-nav-item-title'>Page Borders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/ignore-theme-toggle-master-theme-restoration/index.html' class='bpress-nav-item-title'>Turning Off a Theme on Individual Pages</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-ribbon-expansion-pin-open-auditioning/index.html' class='bpress-nav-item-title'>Browsing and Previewing Themes in the Theme Studio</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-300-theme-overhaul-catalog-navigation/index.html' class='bpress-nav-item-title'>Finding and Using the 300-Theme Catalog</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/theme-studio-300-theme-overhaul-catalog-navigation/index.html' class='bpress-nav-item-title'>Finding and Using the Theme Studio Catalog (700+ Themes)</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/dual-column-background-suite-pattern-controls/index.html' class='bpress-nav-item-title'>Fine-Tuning Page Backgrounds With Six Sliders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/700-themes-expansion-fine-textures-catalog/index.html' class='bpress-nav-item-title'>Browsing 700 Page Themes and Paper Textures</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../master-themes/auto-reset-hue-shift-modular-theme-studio/index.html' class='bpress-nav-item-title'>Automatic Color Reset When Switching Themes</a></span></li>
