@@ -1579,6 +1579,42 @@ footer[role="contentinfo"] {
     </ul>
   </div>
 </details>
+<div id="opk-v5291-macos-liquid-glass" style="margin-top: 26px;">
+<h3 class="western"><span style="color: #007670;">Modern macOS &amp; Liquid Glass Builds (Apple Silicon Native &amp; Intel Tahoe+, v5.29.1)</span></h3>
+<p>Starting in <b>v5.29.1</b>, Mac users can choose from two modern <b>NodeWebKit / Chromium 159</b> desktop builds featuring fresh <b>Liquid Glass</b> installer artwork, a leaner footprint (~345 MB of unused Linux libraries removed), clean frameless windows (removing the 20px frosted border), rebuilt 1-click Maximize/Restore, a monochrome menu bar tray icon, and a refreshed 9-menu native macOS bar:</p>
+
+<div style="text-align: center; margin: 20px 0;">
+  <img src="../../../assets/banners/op-ModernMacosAndLiquidGlassBuilds.webp" alt="OpenPublisher v5.29.1 Modern macOS Apple Silicon arm64 and Intel Tahoe+ Liquid Glass builds" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); border: 1px solid #d2eae4;" />
+  <p style="font-size: 13.5px; color: #666; margin-top: 8px; font-style: italic;">Native Apple Silicon (arm64, zero Rosetta 2) and Intel Tahoe+ Liquid Glass macOS builds on Chromium 159 (v5.29.1).</p>
+</div>
+
+<ul>
+  <li><b>Apple Silicon Native (<code>openpublisher5_arm64-macos.dmg</code>, 205 MB):</b> Runs natively on M1, M2, M3, M4, and newer Macs (macOS 13 Ventura+) with zero Rosetta 2 translation.</li>
+  <li><b>Intel Tahoe+ / Liquid Glass (<code>openpublisher5_amd64-macos-modern.dmg</code>, 229 MB):</b> Built for Intel (<code>x86_64</code>) Macs on <b>macOS 26 Tahoe+</b> (and also works on macOS 13-15 for the newer Chromium 159 engine and 9-menu bar).</li>
+  <li><b>Legacy Intel Catalina-Sequoia (<code>openpublisher5_amd64-macos.dmg</code>, 222 MB):</b> Pinned <code>5.1.4</code> build remains available for older Intel Macs on macOS 10.15 through macOS 15.</li>
+</ul>
+
+<div class="opk-tip">
+  <span class="opk-label">macOS First-Launch Guide (Unsigned Freeware)</span>
+  <p>OpenPublisher is 100% free software without a paid Apple notarization certificate ($99/year):</p>
+  <ul style="margin:6px 0 0 18px;">
+    <li><b>Intel Macs:</b> If macOS says OpenPublisher cannot be verified, open <b>System Settings &rarr; Privacy &amp; Security</b> and click <b>Open Anyway</b>.</li>
+    <li><b>Apple Silicon Macs:</b> macOS shows a generic "damaged" warning for unsigned <code>arm64</code> apps (the download is fine). Drag <code>OpenPublisher.app</code> to <code>/Applications</code>, then run <code>xattr -cr /Applications/OpenPublisher.app</code> once in Terminal.</li>
+    <li><b>Locked-down school/work Macs (no Terminal):</b> Open <a href="https://openpublisher.app" target="_blank" rel="noopener">openpublisher.app</a> in Safari and choose <b>File &rarr; Add to Dock</b> (or <b>Install App</b> in Chrome/Edge) to skip Gatekeeper completely.</li>
+    <li><b>One-time Microphone prompt:</b> Click <b>Don't Allow</b> once on first launch (OpenPublisher never uses your microphone, and macOS remembers your choice).</li>
+  </ul>
+</div>
+
+<details class="opk-tech">
+  <summary>Technical details <span>v5.29.1 macOS SHA-256 checksums</span></summary>
+  <div class="opk-tech-body">
+    <ul>
+      <li><code>openpublisher5_arm64-macos.dmg</code> (205 MB): <code>0f56a25d17302836bae5d39bb3466ab7e882cca570f6942963f07999f2f71127</code></li>
+      <li><code>openpublisher5_amd64-macos-modern.dmg</code> (229 MB): <code>99e5f101ffb96a6ff7bebafb62f5e04da1146dbb446e094c5741d4411e71725c</code></li>
+    </ul>
+  </div>
+</details>
+</div>
 </div>
 
 	
@@ -1692,6 +1728,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/deterministic-layer-ordering-z-index-normalization/index.html' class='bpress-nav-item-title'>Move Items Forward or Backward One Layer at a Time</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/alignment-distribution-and-compact-context-menus/index.html' class='bpress-nav-item-title'>Alignment &amp; Distribution Menu and Compact Context Menus</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/3d-view-topology-inspector-auto-orbit/index.html' class='bpress-nav-item-title'>3D View (Topology Inspector), Smart Layers &amp; Smooth Auto-Orbit</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/wrap-text-both-sides-flow-and-edit-wrap-points/index.html' class='bpress-nav-item-title'>Wrap Text, Both-Sides Flow &amp; Interactive Edit Wrap Points</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-files'></span><span class="bpress-nav-item-title">Master Pages &amp; Themes</span></span><ul class='children'>
@@ -1725,6 +1762,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../export-share/print-engine-html2canvas-background-parsing-fix/index.html' class='bpress-nav-item-title'>Printing and Exporting Pages With Photo Backgrounds</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../export-share/multiple-copies-per-sheet-card-label-imposition-printing/index.html' class='bpress-nav-item-title'>Print Multiple Cards and Labels on One Sheet</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../export-share/desktop-app-async-print-pipeline-native-api/index.html' class='bpress-nav-item-title'>How Printing Works in the Desktop App and Browser</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../export-share/save-as-picture-export-studio/index.html' class='bpress-nav-item-title'>Save as Picture Export Studio (Objects, Groups, Formats &amp; Smart Auto-Trim)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-file-word'></span><span class="bpress-nav-item-title">Text Boxes &amp; Typography</span></span><ul class='children'>
@@ -1749,6 +1787,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/continuous-live-text-flow-linked-story-chains/index.html' class='bpress-nav-item-title'>Linking Text Boxes Across Columns and Pages</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/variable-font-support-and-studio/index.html' class='bpress-nav-item-title'>Variable Font Support &amp; Variable Font Studio</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/right-to-left-rtl-arabic-hebrew-bidirectional-text/index.html' class='bpress-nav-item-title'>Typing Right-to-Left Text: Arabic, Hebrew, and Mixed Languages</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/publisher-style-multi-column-text-boxes/index.html' class='bpress-nav-item-title'>Publisher-Style Multi-Column Text Boxes (1 to 12 Columns)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-lock'></span><span class="bpress-nav-item-title">Document Security &amp; Privacy</span></span><ul class='children'>
@@ -1821,7 +1860,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region, Arabic (RTL) Interface &amp; Multi-Language Support</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region: 13 Built-In Languages, Arabic (RTL) &amp; Global Localization</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-star'></span><span class="bpress-nav-item-title">Shapes &amp; Drawing</span></span><ul class='children'>

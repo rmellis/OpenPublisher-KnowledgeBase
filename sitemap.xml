@@ -1734,4 +1734,22 @@
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/layout-tools/wrap-text-both-sides-flow-and-edit-wrap-points/</loc>
+    <lastmod>2026-12-20T17:40:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/typography/publisher-style-multi-column-text-boxes/</loc>
+    <lastmod>2026-12-20T17:40:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://kb.openpublisher.app/db/export-share/save-as-picture-export-studio/</loc>
+    <lastmod>2026-12-20T17:40:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
 </urlset>

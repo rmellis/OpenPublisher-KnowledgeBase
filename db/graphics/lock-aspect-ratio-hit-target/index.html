@@ -1531,6 +1531,44 @@ footer[role="contentinfo"] {
 		</ul>
 	</div>
 </details>
+<div id="opk-v5295-default-aspect-lock" style="margin-top: 26px;">
+<h3 class="western"><span style="color: #007670;">Default Aspect Ratio Lock, Publisher-Style Resize Handles &amp; On-Canvas Controls (v5.29.5 - v5.29.6)</span></h3>
+<p>OpenPublisher <b>v5.29.5</b> and <b>v5.29.6</b> make resizing pictures, shapes, and text feel completely intuitive right out of the box, matching Microsoft Publisher's hands-on feel:</p>
+
+<div style="text-align: center; margin: 20px 0;">
+  <img src="../../../assets/banners/op-DefaultAspectRatioLockAndResizeHandlesOverhaul.webp" alt="Default Aspect Ratio Lock, Publisher-style resize handles, and on-canvas lock controls in OpenPublisher v5.29.5" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); border: 1px solid #d2eae4;" />
+  <p style="font-size: 13.5px; color: #666; margin-top: 8px; font-style: italic;">Proportional corner drags by default for visual graphics, single-axis middle edge handles, and synced lock toggles (v5.29.5 - v5.29.6).</p>
+</div>
+
+<ul>
+  <li><b>Proportional Corner Drags for Graphics (Free Corners for Text &amp; Tables):</b> Pictures, Image Placeholders, clipart, emojis, AutoShapes, Smart Arrows, WordArt, charts, QR codes, drawings, ads, and progress bars lock aspect ratio by default on corner handles so images never stretch accidentally. Text boxes, page numbers, and tables resize freely from corners by default (<b>v5.29.6</b>).</li>
+  <li><b>Single-Axis Middle Edge Handles:</b> Dragging a top, bottom, left, or right side handle always stretches freely along that one axis (even when locked) and updates the stored aspect ratio on release.</li>
+  <li><b>Instant <kbd class="opk-kbd">Shift</kbd> Override &amp; Live Status Bar Hints:</b> Hold <kbd class="opk-kbd">Shift</kbd> while dragging a corner to temporarily flip lock on/off, or hold <kbd class="opk-kbd">Shift</kbd> on a side handle to scale proportionally. The bottom-left status bar shows the active resize mode live as you drag.</li>
+  <li><b>Prefer Free Corner Resizing Everywhere?</b> Uncheck <b>Lock aspect ratio by default</b> under <b>File &rarr; Options &rarr; General</b> (saved permanently to your device), while per-element overrides still stay saved inside <code>.opub</code> documents.</li>
+  <li><b>Fixed Cut / Undo / Redo Placeholder Shrink Bug:</b> Newly created Image Placeholders, emojis, and shapes now preserve their true size and position cleanly if you Cut and Undo immediately after inserting.</li>
+</ul>
+
+<figure style="text-align: center; margin: 20px 0;">
+  <img src="../../../assets/screenshots/op-FormatPictureAspectLock.png" alt="Format Picture sidebar Lock Aspect Ratio toggle card and floating quick-actions chain-link icon above a selected image" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #d2eae4; box-shadow: 0 4px 12px rgba(0,0,0,0.08);" />
+  <figcaption style="font-size: 13px; color: #5b6b69; margin-top: 7px; font-style: italic;">Synchronized on-canvas chain-link toggle beside Lock in Place, plus the dedicated Lock Aspect Ratio switch inside the Format Picture sidebar.</figcaption>
+</figure>
+
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#f7fbfa;border:1px solid #d2eae4;border-radius:8px;padding:12px 16px;margin:16px 0;">
+  <img src="../../../assets/screenshots/op-QuickActionsChainAndWrap.png" alt="Floating quick-actions toolbar showing chain-link aspect ratio lock, Wrap Text icon, Lock in Place padlock, Duplicate, and Delete clear of the green rotate handle" style="height:56px;width:auto;border-radius:6px;border:1px solid #cde7e2;background:#fff;padding:4px;" />
+  <p style="margin:0;flex:1 1 240px;font-size:14px;line-height:1.55;">The floating quick-actions pill pairs the teal <b>Lock Aspect Ratio</b> chain-link right beside <b>Wrap Text</b> and the <b>Lock in Place</b> padlock, shifting cleanly away from the center green rotate handle.</p>
+</div>
+
+<details class="opk-tech">
+  <summary>Technical details <span>v5.29.5 - v5.29.6 aspect-lock helpers, resize matrix, and coalesced history commit</span></summary>
+  <div class="opk-tech-body">
+    <ul>
+      <li><b>Synchronized API:</b> <code>window.getDefaultImageLockRatio()</code>, <code>window.setDefaultImageLockRatio()</code>, <code>window.isElementAspectLocked(el)</code>, and <code>window.syncAspectLockUI(el)</code> persist explicit <code>data-aspect-lock="true"</code>/<code>"false"</code> overrides over <code>op_default_lock_image_ratio</code> in <code>localStorage</code>.</li>
+      <li><b>4-Handler Resize Matrix:</b> Corner handles use XOR (<code>isElementLocked !== e.shiftKey</code>), middle handles stretch single-axis unless <code>Shift</code> is held, and <code>window.updateResizeStatusHint()</code> updates live on <code>Shift</code> keydown/keyup.</li>
+      <li><b>Coalesced Creation Snapshot (<code>ui/sidebar-context.js</code>):</b> Defers <code>createWrapper()</code>'s initial <code>pushHistory(true)</code> to a coalesced microtask after caller dimensions apply, preventing premature <code>200x100</code> snapshots.</li>
+    </ul>
+  </div>
+</details>
+</div>
 </div>
 
 	
@@ -1644,6 +1682,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/deterministic-layer-ordering-z-index-normalization/index.html' class='bpress-nav-item-title'>Move Items Forward or Backward One Layer at a Time</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/alignment-distribution-and-compact-context-menus/index.html' class='bpress-nav-item-title'>Alignment &amp; Distribution Menu and Compact Context Menus</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/3d-view-topology-inspector-auto-orbit/index.html' class='bpress-nav-item-title'>3D View (Topology Inspector), Smart Layers &amp; Smooth Auto-Orbit</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/wrap-text-both-sides-flow-and-edit-wrap-points/index.html' class='bpress-nav-item-title'>Wrap Text, Both-Sides Flow &amp; Interactive Edit Wrap Points</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-files'></span><span class="bpress-nav-item-title">Master Pages &amp; Themes</span></span><ul class='children'>
@@ -1677,6 +1716,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../export-share/print-engine-html2canvas-background-parsing-fix/index.html' class='bpress-nav-item-title'>Printing and Exporting Pages With Photo Backgrounds</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../export-share/multiple-copies-per-sheet-card-label-imposition-printing/index.html' class='bpress-nav-item-title'>Print Multiple Cards and Labels on One Sheet</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../export-share/desktop-app-async-print-pipeline-native-api/index.html' class='bpress-nav-item-title'>How Printing Works in the Desktop App and Browser</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../export-share/save-as-picture-export-studio/index.html' class='bpress-nav-item-title'>Save as Picture Export Studio (Objects, Groups, Formats &amp; Smart Auto-Trim)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-file-word'></span><span class="bpress-nav-item-title">Text Boxes &amp; Typography</span></span><ul class='children'>
@@ -1701,6 +1741,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/continuous-live-text-flow-linked-story-chains/index.html' class='bpress-nav-item-title'>Linking Text Boxes Across Columns and Pages</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/variable-font-support-and-studio/index.html' class='bpress-nav-item-title'>Variable Font Support &amp; Variable Font Studio</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/right-to-left-rtl-arabic-hebrew-bidirectional-text/index.html' class='bpress-nav-item-title'>Typing Right-to-Left Text: Arabic, Hebrew, and Mixed Languages</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/publisher-style-multi-column-text-boxes/index.html' class='bpress-nav-item-title'>Publisher-Style Multi-Column Text Boxes (1 to 12 Columns)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-lock'></span><span class="bpress-nav-item-title">Document Security &amp; Privacy</span></span><ul class='children'>
@@ -1773,7 +1814,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region, Arabic (RTL) Interface &amp; Multi-Language Support</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region: 13 Built-In Languages, Arabic (RTL) &amp; Global Localization</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-star'></span><span class="bpress-nav-item-title">Shapes &amp; Drawing</span></span><ul class='children'>
