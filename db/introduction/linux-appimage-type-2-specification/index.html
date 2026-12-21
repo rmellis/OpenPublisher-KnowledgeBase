@@ -1489,79 +1489,45 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>On Linux, you can run Open Publisher as a single portable AppImage file without installing anything or needing an administrator password. Recent updates also fixed compatibility across more Linux distributions and cut cold startup time to about 1.9 seconds.</p></div>
-
-<p>If you use Linux, you do not need to wrestle with system package managers to try Open Publisher. An <span class="opk-term" tabindex="0" data-def="A single self-contained file that runs a Linux program without a traditional installation">AppImage</span> packs the entire app into one file you download, mark as runnable, and open directly.</p>
-
-<div class="opk-facts">
-  <div class="opk-fact"><b>~1.9 seconds</b><span>cold startup time</span></div>
-  <div class="opk-fact"><b>200 MB</b><span>package size</span></div>
-  <div class="opk-fact"><b>No install</b><span>runs without root access</span></div>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>Running Open Publisher on Linux takes less than a minute. Download one portable <strong>AppImage</strong> file, allow it to run as a program, and double-click it on Ubuntu, Mint, Fedora, Debian, or Arch with zero installation needed.</p>
 </div>
 
+<p>An <strong>AppImage</strong> is a single, self-contained Linux program file. You do not need to hunt for system packages, add repositories, or use administrator passwords. Keep it in your Downloads or Applications folder and open it whenever you want.</p>
+
+<figure style="text-align:center;margin:22px 0;">
+  <img src="../../../wp-content/uploads/2026/op-appimage.webp" alt="Open Publisher portable Linux AppImage package" style="max-width:100%;height:auto;border-radius:10px;box-shadow:0 6px 18px rgba(0,118,112,0.14);border:1px solid #bce5df;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">One single portable file runs Open Publisher cleanly across major Linux distributions.</figcaption>
+</figure>
+
+<h3>How to Run Open Publisher on Linux (4 Easy Steps)</h3>
 <div class="opk-steps">
-  <h3 class="western"><span style="color: #007670;">How to run Open Publisher from an AppImage</span></h3>
   <ol class="opk-ol">
-    <li>Download the Linux AppImage file (named <code>OpenPublisher-5-x86_64.AppImage</code> or <code>openpublisher5_amd64-linux.AppImage</code>).</li>
-    <li>Open a terminal in your download folder and make the file executable by running <code>chmod +x OpenPublisher-5-x86_64.AppImage</code>.</li>
-    <li>Launch the file directly to open Open Publisher without installing it into your system folders.</li>
+    <li><strong>Download the AppImage:</strong> Grab the latest Linux <code>.AppImage</code> file from <a href="https://download.openpublisher.app" target="_blank" rel="noopener">download.openpublisher.app</a>.</li>
+    <li><strong>Allow it to run:</strong> Right-click the downloaded file in your file manager, open <strong>Properties &gt; Permissions</strong>, and check <strong>Allow executing file as program</strong> (or <em>Executable as Program</em>).</li>
+    <li><strong>Double-click to launch:</strong> Double-click the file and Open Publisher opens right away in its own fast desktop window.</li>
+    <li><strong>Optional terminal shortcut:</strong> Prefer the terminal? Run <code>chmod +x OpenPublisher-*.AppImage</code> once, then launch it with <code>./OpenPublisher-*.AppImage</code>.</li>
   </ol>
 </div>
 
-<div class="opk-tip"><span class="opk-label">Tip</span><p>If you prefer not to use a terminal, most Linux file managers let you right-click the AppImage file, open <strong>Properties</strong>, and allow running it as a program.</p></div>
+<figure style="text-align:center;margin:20px 0;">
+  <img src="../../../assets/banners/op-LinuxCompatibilityAndUltraFastLaunch.webp" alt="Fast Open Publisher launch and broad Linux compatibility" style="max-width:100%;height:auto;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.12);border:1px solid #d2eae4;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">Fast startup and smooth compatibility across Ubuntu, Linux Mint, Fedora, Debian, and more.</figcaption>
+</figure>
 
-<h3 class="western"><span style="color: #007670;">Desktop icons, file associations, and safe permissions</span> <span class="opk-ver">v5.1.11</span></h3>
-
-<p>Starting in Open Publisher <span class="opk-ver">v5</span> (<span class="opk-ver">v5.1.11</span>), the AppImage integrates cleanly with Linux desktops so it behaves like a normal application:</p>
-
-<ul>
-  <li><strong>Software center discovery:</strong> AppStream metadata lets software catalogs such as KDE Discover, GNOME Software, and AppImageHub display Open Publisher properly.</li>
-  <li><strong>File manager previews:</strong> A desktop icon link shows the Open Publisher icon right away in file managers like Nautilus and Dolphin.</li>
-  <li><strong>Document opening:</strong> Your <code>.opub</code> publication files are registered so Linux knows they belong to Open Publisher.</li>
-  <li><strong>Safe sandbox access:</strong> Standard user accounts and security sandboxes such as Firejail can open and run the app without running into blocked folder permissions.</li>
-</ul>
-
-<div style="text-align: center; margin: 24px 0;">
-  <img decoding="async" class="wp-image opub-styled-img aligncenter" src="../../../wp-content/uploads/2026/op-appimage.webp" alt="op appimage" width="724" height="404" data-opub-radius="48px" data-opub-shadow="0 6px 20px rgba(15, 23, 42, 0.14)" data-opub-border="1px solid #e2e8f0" style="border-radius: 48px !important; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14) !important; border: 1px solid #e2e8f0 !important;">
-  <p style="font-size: 13px; color: #005a55; margin-top: 8px;">The standalone Open Publisher AppImage launches smoothly on modern Linux distributions without installation.</p>
-</div>
-
-<h3 class="western"><span style="color: #007670;">Faster launch and wider Linux compatibility</span> <span class="opk-ver">v5.23.2</span></h3>
-
-<p>Earlier builds (<span class="opk-ver">v5.23.1</span>) could fail to launch on systems such as <strong>Debian 13 Trixie</strong>, <strong>MX Linux 25.3</strong>, and Linux setups without a special AppImage kernel helper, or hang for ~51 seconds to ~2 minutes while starting up. In <span class="opk-ver">v5.23.2</span>, the <code>openpublisher5_amd64-linux.AppImage</code> package was rebuilt from the ground up so Linux recognizes it natively and opens it in about ~1.9 seconds.</p>
-
-<div style="text-align: center; margin: 28px 0;">
-  <img src="../../../assets/banners/op-LinuxCompatibilityAndUltraFastLaunch.webp" alt="Linux AppImage Cross-Distro Launch and Ultra-Fast Startup Fix in OpenPublisher v5.23.2" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); border: 1px solid #d2eae4;" />
-  <p style="font-size: 13.5px; color: #666; margin-top: 8px; font-style: italic;">Repaired ELF64 executable header and 128 KiB gzip SquashFS packaging slashing cold Linux launch time down to ~1.9 seconds (v5.23.2).</p>
-</div>
-
-<div class="opk-cols">
-  <div class="opk-card opk-before">
-    <h4>Before (<span class="opk-ver">v5.23.1</span>)</h4>
-    <p>Could trigger an <code>Exec format error</code> on systems without a <code>binfmt_misc</code> handler, and took ~51s to ~2 minutes on a cold launch.</p>
-  </div>
-  <div class="opk-card opk-after">
-    <h4>Now (<span class="opk-ver">v5.23.2</span>)</h4>
-    <p>Launches natively as a standard 64-bit Linux executable in a verified ~1.9 seconds.</p>
-  </div>
+<h3>Quick Troubleshooting on Newer Ubuntu</h3>
+<div class="opk-note">
+  <span class="opk-label">Double-Clicking Does Nothing on Ubuntu 22.04 or 24.04?</span>
+  <p>Recent Ubuntu versions do not pre-install the tiny helper library used by AppImages. Open Terminal once and run <code>sudo apt install libfuse2</code> (or <code>libfuse2t64</code> on Ubuntu 24.04+). After that, double-clicking works every time.</p>
 </div>
 
 <details class="opk-tech">
-  <summary>Technical details <span>SquashFS compression, ELF header alignment, POSIX permissions, and v5.23.2 rebuild</span></summary>
+  <summary>Technical details <span>AppImage Type 2 SquashFS container, AppStream metadata, and desktop integration</span></summary>
   <div class="opk-tech-body">
-    <p><strong>Version 5.1.11 (<span class="opk-ver">v5.1.11</span>) Type 2 &amp; AppStream overhaul:</strong> Resolved upstream AppImageKit Type 2 runtime mount failures, catalog warnings, missing AppStream metadata, and permission restrictions in containerized sandboxes.</p>
     <ul>
-      <li><strong>Universal xz Compression:</strong> Replaced <code>zstd</code> with standard <code>xz</code> compression using <code>mksquashfs -comp xz -b 1M -root-owned -noappend</code>. The official Type 2 runtime embeds a static <code>squashfuse</code> build that natively mounts <code>xz</code> without requiring host-level <code>zstd-squashfuse</code> utilities.</li>
-      <li><strong>Precise ELF Header Alignment:</strong> Repositioned the runtime's Section Header Table so that <code>appimage_get_elf_size()</code> evaluates to exactly 196,608 bytes, which is the exact offset where the SquashFS superblock begins.</li>
-      <li><strong>Standardized Naming:</strong> Standardized output naming to <code>OpenPublisher-5-x86_64.AppImage</code> to satisfy AppImageKit linters and software catalog standards.</li>
-      <li><strong>POSIX Permissions &amp; Sandbox Safety:</strong> Replaced restrictive <code>0700</code> permissions inside the SquashFS AppDir payload with <code>0755</code> (<code>rwxr-xr-x</code>) for directories and executable binaries, and <code>0644</code> (<code>rw-r--r--</code>) for regular data assets so unprivileged users and containerized sandboxes (such as Firejail in AppImageHub CI suites) can traverse and execute the binary without permission errors.</li>
-      <li><strong>AppStream &amp; FreeDesktop Compliance:</strong> Added and validated <code>usr/share/metainfo/org.openpublisher.OpenPublisher.metainfo.xml</code> (for KDE Discover, GNOME Software, and AppImageHub), added a <code>.DirIcon</code> symlink at the AppDir root (for Nautilus and Dolphin thumbnails), and registered <code>.opub</code> file associations in <code>usr/share/mime/packages/openpublisher.xml</code>.</li>
-    </ul>
-    <p><strong>Version 5.23.2 (<span class="opk-ver">v5.23.2</span>) rebuild of <code>openpublisher5_amd64-linux.AppImage</code> vs <span class="opk-ver">v5.23.1</span>:</strong></p>
-    <ul>
-      <li><strong>ELF64 Kernel Recognition:</strong> <span class="opk-ver">v5.23.1</span> had zeroed <code>e_type</code> / <code>e_machine</code> fields (causing <code>Exec format error</code> on non-<code>binfmt_misc</code> systems such as Debian 13 Trixie and MX Linux 25.3). <span class="opk-ver">v5.23.2</span> uses a standard <code>ELF 64-bit LSB executable, x86-64</code> (<code>ET_EXEC</code>, <code>EM_X86_64</code>) header launching natively.</li>
-      <li><strong>SquashFS Compression:</strong> Switched from 1 MiB <code>xz</code> blocks (which caused multi-minute random read stalls) to fast 128 KiB <code>gzip</code> blocks (200 MB package).</li>
-      <li><strong>Cold Launch Time:</strong> Cut from ~51s to ~2 minute hang in <span class="opk-ver">v5.23.1</span> down to ~1.9 seconds verified startup in <span class="opk-ver">v5.23.2</span>.</li>
+      <li><strong>Type 2 AppImage Format:</strong> Built with modern SquashFS Type 2 runtime headers for fast compressed mounting and broad glibc compatibility across x86_64 Linux distributions.</li>
+      <li><strong>AppStream &amp; Desktop Metadata:</strong> Bundles standardized <code>.desktop</code> entries, SVG/PNG icons, and <strong>AppStream</strong> XML metadata so tools like AppImageLauncher integrate Open Publisher cleanly into your system app menu and associate <code>.opub</code> files.</li>
     </ul>
   </div>
 </details>
@@ -1662,16 +1628,16 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/classic-ms-publisher-cursor-engine-drag-controls/index.html' class='bpress-nav-item-title'>Classic Move Truck Cursor &amp; Smoother Box Resizing</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/non-destructive-selection/index.html' class='bpress-nav-item-title'>Selecting Overlapping Objects Without Changing Layers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/crisp-margin-guides/index.html' class='bpress-nav-item-title'>Crisp Margin Guides at All Zoom Levels</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/margin-guide-stacking-context/index.html' class='bpress-nav-item-title'>Stopping Margin Guides From Overlapping Dropdown Menus</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/margin-guide-stacking-context/index.html' class='bpress-nav-item-title'>How Margin Guides Layer Cleanly Under Menus</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/multipage-overview-decoupling-viewport-architecture/index.html' class='bpress-nav-item-title'>Switching Between Single-Page Zoom and Multi-Page Overview</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/document-load-page-focusing-viewport-centering/index.html' class='bpress-nav-item-title'>Opening Documents Centered in Your View</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/css-syntax-recovery-workspace-viewport-layout/index.html' class='bpress-nav-item-title'>Fixing the Missing Workspace and Misplaced Status Bar</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/css-syntax-recovery-workspace-viewport-layout/index.html' class='bpress-nav-item-title'>Workspace Layout &amp; Status Bar Troubleshooting</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/realtime-drag-previews-complete-element-fidelity/index.html' class='bpress-nav-item-title'>Live Sidebar Previews While You Move and Resize Items</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/canvas-scratch-area-scrolling-all-directions/index.html' class='bpress-nav-item-title'>Scrolling Into the Scratch Area &amp; Returning to Your Page</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/multipage-to-single-page-return-auto-focus-zoom-preservation/index.html' class='bpress-nav-item-title'>Returning From Multi-Page View With Centered Focus and Zoom</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/ruler-selection-span-markers-realtime-cursor-indicators/index.html' class='bpress-nav-item-title'>Ruler Selection Highlights and Live Pointer Markers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/canvas-marquee-selection-viewport-clamping-bleed-prevention/index.html' class='bpress-nav-item-title'>Keeping Drag-Select Boxes Inside the Page View</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/workspace-initialization-race-condition-preview-recovery/index.html' class='bpress-nav-item-title'>Fixing Blank Page Previews When Starting a Document</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/workspace-initialization-race-condition-preview-recovery/index.html' class='bpress-nav-item-title'>Startup Page Previews &amp; Blank Canvas Troubleshooting</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/object-lock-in-place-padlock-controls/index.html' class='bpress-nav-item-title'>Object Lock in Place &amp; Quick Actions Padlock Controls</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/floating-colors-style-toolbar-symmetry-zoom-scaling/index.html' class='bpress-nav-item-title'>Using the Floating Colors and Style Toolbar</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/numerical-object-positioning-and-sizing-dimensions/index.html' class='bpress-nav-item-title'>Setting Exact Object Position and Size With Numbers</a></span></li>
@@ -1727,7 +1693,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-element-copy-paste-pipeline/index.html' class='bpress-nav-item-title'>Copying Text Boxes vs. Copying Words Inside Them</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-context-menu-cut-command/index.html' class='bpress-nav-item-title'>Right-Click Cut, Copy, and Paste in Text Boxes</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/highlighted-text-drag-drop-i-beam-interaction/index.html' class='bpress-nav-item-title'>Drag and Drop Highlighted Text</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/precision-text-drag-discrimination-caret-selection/index.html' class='bpress-nav-item-title'>Clicking and Dragging Highlighted Text Reliably</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/precision-text-drag-discrimination-caret-selection/index.html' class='bpress-nav-item-title'>Clicking and Dragging Text Boxes Effortlessly</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-border-art-padding-context-menu/index.html' class='bpress-nav-item-title'>Using Decorative Border Art on Text Boxes</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/using-styled-text-boxes-colors-gradients-borders/index.html' class='bpress-nav-item-title'>Using Styled Text Boxes: Colors, Gradients &amp; Borders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/100-text-box-presets-gallery-search/index.html' class='bpress-nav-item-title'>Browsing the 100 Text Box Presets Gallery</a></span></li>
@@ -1744,7 +1710,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/password-protection/index.html' class='bpress-nav-item-title'>Password Protection</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/the-document-inspector/index.html' class='bpress-nav-item-title'>The Document Inspector</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/document-properties/index.html' class='bpress-nav-item-title'>Document Properties</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/clickjacking-ui-occlusion-protection/index.html' class='bpress-nav-item-title'>Protection From Hidden Click Scams (Clickjacking)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/clickjacking-ui-occlusion-protection/index.html' class='bpress-nav-item-title'>Protecting Your Workspace From Hidden Overlays &amp; Fake Popups</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/desktop-app-password-encryption-metadata-bridge/index.html' class='bpress-nav-item-title'>Keeping Passwords Safe in the Desktop App</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/geographic-access-control-defense/index.html' class='bpress-nav-item-title'>Regional Access Limits and Abuse Protection</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/international-sanctions-compliance-iran-defense/index.html' class='bpress-nav-item-title'>Regional Access Restrictions &amp; Sanctions Compliance</a></span></li>
@@ -1805,8 +1771,8 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/the-startup-splash-screen/index.html' class='bpress-nav-item-title'>The Startup Splash Screen</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/easter-egg-tetris/index.html' class='bpress-nav-item-title'>Easter Egg: Tetris</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/options-overhaul-ribbon-customization-startup-preview/index.html' class='bpress-nav-item-title'>Customizing Options, the Ribbon, and Startup Preview</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/desktop-detection-pipeline-client-download-suppression/index.html' class='bpress-nav-item-title'>How Open Publisher Detects the Installed Desktop App</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/webview-guest-bridge-detection-download-suppression/index.html' class='bpress-nav-item-title'>Keeping Download Buttons Hidden in Desktop App Windows</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/desktop-detection-pipeline-client-download-suppression/index.html' class='bpress-nav-item-title'>How Open Publisher Recognizes the Installed Desktop App</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/webview-guest-bridge-detection-download-suppression/index.html' class='bpress-nav-item-title'>Keeping Download Prompts Hidden Inside Desktop Windows</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>

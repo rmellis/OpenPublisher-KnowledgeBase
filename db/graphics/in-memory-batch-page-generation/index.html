@@ -1489,37 +1489,37 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>Importing a big batch of photos across multiple pages is now much faster, and every option button in the bulk import window responds reliably to clicks and keyboard presses. <span class="opk-ver">v5.1.2</span></p></div>
-
-<p>When bulk image import arrived in <span class="opk-ver">v5.1.1</span>, people using the Windows desktop app sometimes noticed that clicking an option card in the import window did nothing, and bringing in many large photos made the screen pause and stutter. In <span class="opk-ver">v5.1.2</span>, both problems are resolved so multi-page photo imports finish smoothly in seconds.</p>
-
-<div style="text-align:center;">
-<img decoding="async" class="wp-image aligncenter opub-styled-img" src="../../../wp-content/uploads/2026/IMBGW.webp" alt="Bulk image import building pages in memory for fast multi-page creation" width="617" height="261" data-opub-radius="24px" style="border-radius: 24px !important; box-shadow: 0 10px 26px -4px rgba(0, 118, 112, 0.22), 0 4px 10px rgba(0, 118, 112, 0.10) !important; border: 1px solid rgba(0, 118, 112, 0.35) !important;" data-opub-shadow="0 10px 26px -4px rgba(0, 118, 112, 0.22), 0 4px 10px rgba(0, 118, 112, 0.10)" data-opub-border="1px solid rgba(0, 118, 112, 0.35)">
-<p><small>Bulk image imports prepare new pages in memory first, creating multiple pages quickly without screen stutter.</small></p>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>Importing a whole folder of photos across multiple pages is fast, smooth, and lag-free. Open Publisher prepares all the new pages quietly behind the scenes before displaying them together in one crisp update.</p>
 </div>
 
-<h3 class="western"><span style="color: #007670;">What you&#8217;ll notice</span></h3>
-<ul>
-<li><strong>Every part of the import cards is clickable:</strong> Previously, clicking directly on an icon or small text line inside the import choice window could fail to register in the desktop app. Now clicking anywhere on a card works, and you can also select cards using <kbd class="opk-kbd">Enter</kbd> or <kbd class="opk-kbd">Space</kbd>.</li>
-<li><strong>Clearer new-page icon:</strong> The button for placing photos onto new pages now shows a &#8220;new page&#8221; icon instead of a copy icon, so it is clear it creates new pages rather than copying to the clipboard.</li>
-<li><strong>Instant multi-page imports:</strong> Instead of redrawing the entire workspace after every single photo, Open Publisher prepares all the new pages behind the scenes first, matching your document&#8217;s page size, margins, and <span class="opk-term" tabindex="0" data-def="Dots per inch, which measures print sharpness">DPI</span>, and then draws the finished result once at the end.</li>
-</ul>
+<p>Putting together a photo album, school yearbook spread, or real-estate sheet often means importing 20 or 30 photos at once. Instead of freezing your screen as each page builds one by one, Open Publisher assembles multi-page photo imports smoothly in seconds.</p>
 
-<div class="opk-note"><span class="opk-label">Good to know</span><p>Batch imports of 20 or more large photos now finish in seconds without stuttering. If you use the desktop app (<code>publisher.exe</code>), you do not need to download or reinstall anything to get this update because it loads the updated web app automatically.</p></div>
+<figure style="text-align:center;margin:22px 0;">
+  <img src="../../../wp-content/uploads/2026/IMBGW.webp" alt="Fast multi-page bulk photo import dialog in Open Publisher" style="max-width:100%;height:auto;border-radius:10px;box-shadow:0 6px 18px rgba(0,118,112,0.14);border:1px solid #bce5df;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">Import dozens of photos across multiple pages smoothly with responsive one-click layout choices.</figcaption>
+</figure>
 
-<details class="opk-tech"><summary>Technical details <span>pointer-events shield, in-memory pipeline, and NW.js wrapper</span></summary>
-<div class="opk-tech-body">
-<p>Version <span class="opk-ver">v5.1.2</span> re-engineered modal interaction and multi-page batch generation following bulk image import in <span class="opk-ver">v5.1.1</span>:</p>
-<ul>
-<li><strong>Sub-element click trapping:</strong> Inside NW.js desktop webviews, clicks landing directly on SVG icons or descriptive subheadings failed to bubble up to the parent card&#8217;s <code>onclick</code> listener.</li>
-<li><strong>Pointer-events shield:</strong> Added <code>.batch-import-card * { pointer-events: none !important; }</code> in <code>style.css</code> so clicks anywhere on the card surface hit the parent container cleanly.</li>
-<li><strong>Multi-event listeners and accessibility:</strong> Cards are wired with programmatic <code>click</code>, <code>pointerdown</code>, and keyboard (<kbd class="opk-kbd">Enter</kbd> / <kbd class="opk-kbd">Space</kbd>) listeners, with explicit <code>role="button"</code> and <code>tabindex="0"</code> attributes.</li>
-<li><strong>Iconography update:</strong> Replaced the <code>fa-copy</code> icon with <code>fa-file-circle-plus</code> to clearly signal new page creation.</li>
-<li><strong>In-memory batch page pipeline (<code>extensions/smart-images.js</code>):</strong> Eliminated DOM layout thrashing caused by calling <code>addNewPage()</code> in a loop (which forced full-page re-renders, DOM reflows, and base64 serialization per picture).</li>
-<li><strong>Direct memory construction and single render:</strong> Pages are constructed directly inside <code>state.pages</code>, inheriting active document dimensions, margins, and DPI without touching the live DOM. Canvas rendering, sidebar thumbnail generation, and undo history recording execute once at the end of the batch.</li>
-<li><strong>Desktop wrapper zero-rebuild architecture:</strong> Because <code>publisher.exe</code> is an NW.js wrapper hosting the web app, deployed fixes take effect immediately without rebuilding or reinstalling desktop binaries.</li>
-</ul>
+<h3>How to Import a Batch of Photos Across Multiple Pages</h3>
+<div class="opk-steps">
+  <ol class="opk-ol">
+    <li><strong>Drop or choose your photos:</strong> Drag a batch of pictures straight onto your page, or select multiple files via <strong>Insert &gt; Picture</strong>.</li>
+    <li><strong>Pick a layout card:</strong> Click anywhere on an option card (such as One Photo Per Page or Multi-Photo Grid) or navigate with your keyboard and press <kbd class="opk-kbd">Enter</kbd>.</li>
+    <li><strong>Watch your pages appear smoothly:</strong> Open Publisher builds all your new pages in the background and reveals them together with zero stuttering.</li>
+  </ol>
 </div>
+
+<div class="opk-tip">
+  <span class="opk-label">Full Bulk Import Walkthrough</span>
+  <p>Want to see every grid option and caption setting? Read our complete guide in <a href="../unified-bulk-image-import/index.html">Unified Bulk Image Import</a>.</p>
+</div>
+
+<details class="opk-tech">
+  <summary>Technical details <span>historical v5.1.2 in-memory page generation and card click-target fix</span></summary>
+  <div class="opk-tech-body">
+    <p>When bulk image import launched in <code>v5.1.1</code>, appending live DOM page nodes sequentially during large multi-page imports caused noticeable UI stutter, and nested elements inside import cards occasionally swallowed clicks on the Windows desktop build. Version <code>v5.1.2</code> moved batch page assembly into an in-memory document pipeline (committing once at completion) and made entire option cards cleanly clickable and keyboard-accessible.</p>
+  </div>
 </details>
 </div>
 
@@ -1618,16 +1618,16 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/classic-ms-publisher-cursor-engine-drag-controls/index.html' class='bpress-nav-item-title'>Classic Move Truck Cursor &amp; Smoother Box Resizing</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/non-destructive-selection/index.html' class='bpress-nav-item-title'>Selecting Overlapping Objects Without Changing Layers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/crisp-margin-guides/index.html' class='bpress-nav-item-title'>Crisp Margin Guides at All Zoom Levels</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/margin-guide-stacking-context/index.html' class='bpress-nav-item-title'>Stopping Margin Guides From Overlapping Dropdown Menus</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/margin-guide-stacking-context/index.html' class='bpress-nav-item-title'>How Margin Guides Layer Cleanly Under Menus</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/multipage-overview-decoupling-viewport-architecture/index.html' class='bpress-nav-item-title'>Switching Between Single-Page Zoom and Multi-Page Overview</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/document-load-page-focusing-viewport-centering/index.html' class='bpress-nav-item-title'>Opening Documents Centered in Your View</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/css-syntax-recovery-workspace-viewport-layout/index.html' class='bpress-nav-item-title'>Fixing the Missing Workspace and Misplaced Status Bar</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/css-syntax-recovery-workspace-viewport-layout/index.html' class='bpress-nav-item-title'>Workspace Layout &amp; Status Bar Troubleshooting</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/realtime-drag-previews-complete-element-fidelity/index.html' class='bpress-nav-item-title'>Live Sidebar Previews While You Move and Resize Items</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/canvas-scratch-area-scrolling-all-directions/index.html' class='bpress-nav-item-title'>Scrolling Into the Scratch Area &amp; Returning to Your Page</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/multipage-to-single-page-return-auto-focus-zoom-preservation/index.html' class='bpress-nav-item-title'>Returning From Multi-Page View With Centered Focus and Zoom</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/ruler-selection-span-markers-realtime-cursor-indicators/index.html' class='bpress-nav-item-title'>Ruler Selection Highlights and Live Pointer Markers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/canvas-marquee-selection-viewport-clamping-bleed-prevention/index.html' class='bpress-nav-item-title'>Keeping Drag-Select Boxes Inside the Page View</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/workspace-initialization-race-condition-preview-recovery/index.html' class='bpress-nav-item-title'>Fixing Blank Page Previews When Starting a Document</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/workspace-initialization-race-condition-preview-recovery/index.html' class='bpress-nav-item-title'>Startup Page Previews &amp; Blank Canvas Troubleshooting</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/object-lock-in-place-padlock-controls/index.html' class='bpress-nav-item-title'>Object Lock in Place &amp; Quick Actions Padlock Controls</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/floating-colors-style-toolbar-symmetry-zoom-scaling/index.html' class='bpress-nav-item-title'>Using the Floating Colors and Style Toolbar</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/numerical-object-positioning-and-sizing-dimensions/index.html' class='bpress-nav-item-title'>Setting Exact Object Position and Size With Numbers</a></span></li>
@@ -1683,7 +1683,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-element-copy-paste-pipeline/index.html' class='bpress-nav-item-title'>Copying Text Boxes vs. Copying Words Inside Them</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-context-menu-cut-command/index.html' class='bpress-nav-item-title'>Right-Click Cut, Copy, and Paste in Text Boxes</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/highlighted-text-drag-drop-i-beam-interaction/index.html' class='bpress-nav-item-title'>Drag and Drop Highlighted Text</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/precision-text-drag-discrimination-caret-selection/index.html' class='bpress-nav-item-title'>Clicking and Dragging Highlighted Text Reliably</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/precision-text-drag-discrimination-caret-selection/index.html' class='bpress-nav-item-title'>Clicking and Dragging Text Boxes Effortlessly</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-border-art-padding-context-menu/index.html' class='bpress-nav-item-title'>Using Decorative Border Art on Text Boxes</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/using-styled-text-boxes-colors-gradients-borders/index.html' class='bpress-nav-item-title'>Using Styled Text Boxes: Colors, Gradients &amp; Borders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/100-text-box-presets-gallery-search/index.html' class='bpress-nav-item-title'>Browsing the 100 Text Box Presets Gallery</a></span></li>
@@ -1700,7 +1700,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/password-protection/index.html' class='bpress-nav-item-title'>Password Protection</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/the-document-inspector/index.html' class='bpress-nav-item-title'>The Document Inspector</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/document-properties/index.html' class='bpress-nav-item-title'>Document Properties</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/clickjacking-ui-occlusion-protection/index.html' class='bpress-nav-item-title'>Protection From Hidden Click Scams (Clickjacking)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/clickjacking-ui-occlusion-protection/index.html' class='bpress-nav-item-title'>Protecting Your Workspace From Hidden Overlays &amp; Fake Popups</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/desktop-app-password-encryption-metadata-bridge/index.html' class='bpress-nav-item-title'>Keeping Passwords Safe in the Desktop App</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/geographic-access-control-defense/index.html' class='bpress-nav-item-title'>Regional Access Limits and Abuse Protection</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/international-sanctions-compliance-iran-defense/index.html' class='bpress-nav-item-title'>Regional Access Restrictions &amp; Sanctions Compliance</a></span></li>
@@ -1761,8 +1761,8 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/the-startup-splash-screen/index.html' class='bpress-nav-item-title'>The Startup Splash Screen</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/easter-egg-tetris/index.html' class='bpress-nav-item-title'>Easter Egg: Tetris</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/options-overhaul-ribbon-customization-startup-preview/index.html' class='bpress-nav-item-title'>Customizing Options, the Ribbon, and Startup Preview</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/desktop-detection-pipeline-client-download-suppression/index.html' class='bpress-nav-item-title'>How Open Publisher Detects the Installed Desktop App</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/webview-guest-bridge-detection-download-suppression/index.html' class='bpress-nav-item-title'>Keeping Download Buttons Hidden in Desktop App Windows</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/desktop-detection-pipeline-client-download-suppression/index.html' class='bpress-nav-item-title'>How Open Publisher Recognizes the Installed Desktop App</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/webview-guest-bridge-detection-download-suppression/index.html' class='bpress-nav-item-title'>Keeping Download Prompts Hidden Inside Desktop Windows</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>

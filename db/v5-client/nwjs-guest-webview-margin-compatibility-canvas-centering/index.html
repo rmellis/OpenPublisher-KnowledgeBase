@@ -1492,39 +1492,39 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>Version <span class="opk-ver">v5.7.8</span> fixes page centering in the Open Publisher desktop app so your document always lands cleanly in the middle of the window, even with wide scratch-space margins around the page.</p></div>
-
-<p>The Open Publisher desktop app gives you wide empty space (called the <span class="opk-term" tabindex="0" data-def="The blank workspace surrounding your page where you can keep extra items">pasteboard</span> or scratch space) on either side of your page. Earlier versions sometimes miscalculated this extra space, causing the page to drift off to the right or jump back to the top-left corner when you scrolled. Version <span class="opk-ver">v5.7.8</span> updates centering across both Single-Page and Multi-Page modes.</p>
-
-<div style="background: #f4fbfb; border: 2px dashed #007670; border-radius: 8px; padding: 25px 20px; text-align: center; color: #007670; max-width: 720px; margin: 20px auto;">
-    <div style="font-size: 32px; margin-bottom: 8px;">🖥️</div>
-    <strong style="color: #007670; font-size: 16px;">[Screenshot: NW.js Guest Desktop Canvas with Balanced Pasteboard Margins (700 x 360)]</strong>
-    <p style="color: #005a55; font-size: 13px; margin: 8px 0 0 0;">The active document lands squarely in the visual center of the desktop window when returning from scratch space or switching view modes.</p>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>Open Publisher V5 automatically centers your white page squarely in the middle of the desktop window with balanced grey Scratch Area space on every side, whether you are editing one page or viewing multiple pages at once.</p>
 </div>
 
-<h3 class="western"><span style="color: #007670;">What you'll notice</span></h3>
-<ul>
-    <li><strong>Your page returns to the exact center:</strong> Clicking the floating <strong>Return to Page</strong> button now places your document squarely in the middle of the window, with a neat <code>50px</code> gap at the top lined up with the vertical ruler.</li>
-    <li><strong>No more sudden top-left jumps:</strong> Scrolling down and to the right into scratch space stays smooth without snapping your coordinates back to the corner.</li>
-    <li><strong>Centered Multi-Page Overview:</strong> In Multi-Page Overview mode, clicking <strong>Return to Page</strong> centers whichever page you are currently editing and resets vertical scrolling to the top.</li>
-    <li><strong>Balanced zoom-to-fit views:</strong> Using <strong>Fit to Page</strong> or <strong>Fit to Width</strong> keeps your document visually centered inside the desktop window.</li>
-</ul>
+<p>Having even breathing room around your paper makes dragging photos onto the <a href="../../layout-tools/the-scratch-area/index.html">Scratch Area</a> and zooming in or out feel comfortable and predictable. Open Publisher centers your sheet cleanly on every monitor size.</p>
 
-<div class="opk-tip"><span class="opk-label">Tip</span><p>You can press the <kbd class="opk-kbd">Home</kbd> key or click the floating <strong>Return to Page</strong> button at any time to instantly center your document on screen.</p></div>
+<h3>How Page Centering Helps Your Layout</h3>
+<div class="opk-cols">
+  <div class="opk-card">
+    <h4>Balanced Scratch Space</h4>
+    <p>Your white page lands right in the center with generous grey workspace on the left, right, top, and bottom for parking spare items.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Smooth Single &amp; Multi-Page Views</h4>
+    <p>Switching between Single-Page editing and Multi-Page Overview keeps your active page centered instead of jumping back to a corner.</p>
+  </div>
+</div>
+
+<h3>Quick Shortcuts to Recenter Anytime</h3>
+<div class="opk-steps">
+  <ol class="opk-ol">
+    <li><strong>Fit the whole page:</strong> Click <strong>Fit Page</strong> in the bottom-right zoom bar to center the entire sheet cleanly.</li>
+    <li><strong>Reset to 100% zoom:</strong> Press <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">0</kbd> (<kbd class="opk-kbd">Cmd</kbd>+<kbd class="opk-kbd">0</kbd> on Mac) to return to crisp 100% view.</li>
+    <li><strong>Jump back from the Scratch Area:</strong> If you scroll far out into the grey space, click the floating <strong>Return to Page</strong> button to glide right back to center.</li>
+  </ol>
+</div>
 
 <details class="opk-tech">
-    <summary>Technical details <span>NW.js margin awareness, centering math, and test suites</span></summary>
-    <div class="opk-tech-body">
-        <p>The desktop client wraps the web editor inside a native <code>NW.js</code> shell where <code>wrapper.html</code> injects wide horizontal margins (typically <code>765px</code> to <code>960px</code>) into <code>#paper</code> while setting the viewport to <code>justify-content: flex-start</code>. Version 5.7.8 (<span class="opk-ver">v5.7.8</span>) resolved centering and scroll-bound conflicts across both view modes:</p>
-        <ul>
-            <li><strong>Right-Offset Defect Fix (<code>returnToPage()</code>):</strong> Previously, <code>returnToPage()</code> hardcoded horizontal scrolling to <code>0</code>. With desktop margins active, <code>scrollLeft = 0</code> parked the viewport at the far-left margin, stranding the document on the right. Version <code>v5.7.8</code> calculates the true visual center (<code>paperVisualCenter = paper.offsetLeft + paper.offsetWidth / 2</code>) and scrolls the viewport to center the page symmetrically.</li>
-            <li><strong>Top-Left Jump Elimination (<code>updateCanvasScrollBounds()</code>):</strong> Previously, scrolling down and right into scratch space caused <code>updateCanvasScrollBounds()</code> to assign conflicting inline <code>paper.style.left</code> offsets on top of desktop margins, triggering coordinate resets. Version <code>v5.7.8</code> added <code>hasCustomMargin</code> detection, skipping inline <code>paper.style.left</code> assignments and computing effective bounds as <code>paper.offsetLeft + scaledW + marginRight</code>.</li>
-            <li><strong>Exact Top Padding Rest Position:</strong> Vertical return positioning targets <code>paperVisualTop - 50px</code>, giving an exact <code>50px</code> top padding resting spot aligned with the vertical ruler origin.</li>
-            <li><strong>Multi-Page Flexbox Protection:</strong> Added <code>!important</code> to <code>.viewport.multi-page-mode</code> flex rules (<code>justify-content: flex-start !important; align-items: flex-start !important;</code>) to prevent Flexbox from centering oversized overview grids into negative coordinates.</li>
-            <li><strong>Targeted Slot Centering &amp; Fit Commands:</strong> In Multi-Page Overview, <strong>Return to Page</strong> centers the active page slot (<code>slots[state.currentPageIndex]</code>) and resets vertical scroll to <code>0</code>. Both <code>fitToPage()</code> and <code>fitToWidth()</code> now compute horizontal centering using <code>paperVisualCenter</code> whenever desktop wrapper margins are active.</li>
-            <li><strong>Automated Verification:</strong> Four automated test suites validated <code>NW.js</code> guest frame simulations and standard web browsers in <code>Chromium</code> and <code>Firefox</code>, confirming <code>0px</code> horizontal center offsets, clean scroll resets, and reliable floating button behavior across all navigation scenarios.</li>
-        </ul>
-    </div>
+  <summary>Technical details <span>historical v5.7.8 NW.js guest webview pasteboard margin centering fix</span></summary>
+  <div class="opk-tech-body">
+    <p>Prior to <code>v5.7.8</code>, wide pasteboard margins inside NW.js guest webview containers occasionally caused scroll-center calculations to drift rightward or snap toward the top-left corner when zooming or returning from Multi-Page Overview. Version <code>v5.7.8</code> unified scroll-container width calculations across Single-Page and Multi-Page views so the canvas always centers deterministically inside desktop webview windows.</p>
+  </div>
 </details>
 </div>
 
@@ -1623,16 +1623,16 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/classic-ms-publisher-cursor-engine-drag-controls/index.html' class='bpress-nav-item-title'>Classic Move Truck Cursor &amp; Smoother Box Resizing</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/non-destructive-selection/index.html' class='bpress-nav-item-title'>Selecting Overlapping Objects Without Changing Layers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/crisp-margin-guides/index.html' class='bpress-nav-item-title'>Crisp Margin Guides at All Zoom Levels</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/margin-guide-stacking-context/index.html' class='bpress-nav-item-title'>Stopping Margin Guides From Overlapping Dropdown Menus</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/margin-guide-stacking-context/index.html' class='bpress-nav-item-title'>How Margin Guides Layer Cleanly Under Menus</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/multipage-overview-decoupling-viewport-architecture/index.html' class='bpress-nav-item-title'>Switching Between Single-Page Zoom and Multi-Page Overview</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/document-load-page-focusing-viewport-centering/index.html' class='bpress-nav-item-title'>Opening Documents Centered in Your View</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/css-syntax-recovery-workspace-viewport-layout/index.html' class='bpress-nav-item-title'>Fixing the Missing Workspace and Misplaced Status Bar</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/css-syntax-recovery-workspace-viewport-layout/index.html' class='bpress-nav-item-title'>Workspace Layout &amp; Status Bar Troubleshooting</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/realtime-drag-previews-complete-element-fidelity/index.html' class='bpress-nav-item-title'>Live Sidebar Previews While You Move and Resize Items</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/canvas-scratch-area-scrolling-all-directions/index.html' class='bpress-nav-item-title'>Scrolling Into the Scratch Area &amp; Returning to Your Page</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/multipage-to-single-page-return-auto-focus-zoom-preservation/index.html' class='bpress-nav-item-title'>Returning From Multi-Page View With Centered Focus and Zoom</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/ruler-selection-span-markers-realtime-cursor-indicators/index.html' class='bpress-nav-item-title'>Ruler Selection Highlights and Live Pointer Markers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/canvas-marquee-selection-viewport-clamping-bleed-prevention/index.html' class='bpress-nav-item-title'>Keeping Drag-Select Boxes Inside the Page View</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/workspace-initialization-race-condition-preview-recovery/index.html' class='bpress-nav-item-title'>Fixing Blank Page Previews When Starting a Document</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/workspace-initialization-race-condition-preview-recovery/index.html' class='bpress-nav-item-title'>Startup Page Previews &amp; Blank Canvas Troubleshooting</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/object-lock-in-place-padlock-controls/index.html' class='bpress-nav-item-title'>Object Lock in Place &amp; Quick Actions Padlock Controls</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/floating-colors-style-toolbar-symmetry-zoom-scaling/index.html' class='bpress-nav-item-title'>Using the Floating Colors and Style Toolbar</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/numerical-object-positioning-and-sizing-dimensions/index.html' class='bpress-nav-item-title'>Setting Exact Object Position and Size With Numbers</a></span></li>
@@ -1688,7 +1688,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-element-copy-paste-pipeline/index.html' class='bpress-nav-item-title'>Copying Text Boxes vs. Copying Words Inside Them</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-context-menu-cut-command/index.html' class='bpress-nav-item-title'>Right-Click Cut, Copy, and Paste in Text Boxes</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/highlighted-text-drag-drop-i-beam-interaction/index.html' class='bpress-nav-item-title'>Drag and Drop Highlighted Text</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/precision-text-drag-discrimination-caret-selection/index.html' class='bpress-nav-item-title'>Clicking and Dragging Highlighted Text Reliably</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/precision-text-drag-discrimination-caret-selection/index.html' class='bpress-nav-item-title'>Clicking and Dragging Text Boxes Effortlessly</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-border-art-padding-context-menu/index.html' class='bpress-nav-item-title'>Using Decorative Border Art on Text Boxes</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/using-styled-text-boxes-colors-gradients-borders/index.html' class='bpress-nav-item-title'>Using Styled Text Boxes: Colors, Gradients &amp; Borders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/100-text-box-presets-gallery-search/index.html' class='bpress-nav-item-title'>Browsing the 100 Text Box Presets Gallery</a></span></li>
@@ -1705,7 +1705,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/password-protection/index.html' class='bpress-nav-item-title'>Password Protection</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/the-document-inspector/index.html' class='bpress-nav-item-title'>The Document Inspector</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/document-properties/index.html' class='bpress-nav-item-title'>Document Properties</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/clickjacking-ui-occlusion-protection/index.html' class='bpress-nav-item-title'>Protection From Hidden Click Scams (Clickjacking)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/clickjacking-ui-occlusion-protection/index.html' class='bpress-nav-item-title'>Protecting Your Workspace From Hidden Overlays &amp; Fake Popups</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/desktop-app-password-encryption-metadata-bridge/index.html' class='bpress-nav-item-title'>Keeping Passwords Safe in the Desktop App</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/geographic-access-control-defense/index.html' class='bpress-nav-item-title'>Regional Access Limits and Abuse Protection</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/international-sanctions-compliance-iran-defense/index.html' class='bpress-nav-item-title'>Regional Access Restrictions &amp; Sanctions Compliance</a></span></li>
@@ -1766,8 +1766,8 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/the-startup-splash-screen/index.html' class='bpress-nav-item-title'>The Startup Splash Screen</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/easter-egg-tetris/index.html' class='bpress-nav-item-title'>Easter Egg: Tetris</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/options-overhaul-ribbon-customization-startup-preview/index.html' class='bpress-nav-item-title'>Customizing Options, the Ribbon, and Startup Preview</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/desktop-detection-pipeline-client-download-suppression/index.html' class='bpress-nav-item-title'>How Open Publisher Detects the Installed Desktop App</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/webview-guest-bridge-detection-download-suppression/index.html' class='bpress-nav-item-title'>Keeping Download Buttons Hidden in Desktop App Windows</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/desktop-detection-pipeline-client-download-suppression/index.html' class='bpress-nav-item-title'>How Open Publisher Recognizes the Installed Desktop App</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/webview-guest-bridge-detection-download-suppression/index.html' class='bpress-nav-item-title'>Keeping Download Prompts Hidden Inside Desktop Windows</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>

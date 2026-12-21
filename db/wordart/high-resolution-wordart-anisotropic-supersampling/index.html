@@ -1492,51 +1492,53 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>Starting in <span class="opk-ver">v5.2.2</span>, WordArt headlines stay sharp even when you stretch them tall for posters, signage, or book covers, and they sharpen live while you drag.</p></div>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>Stretch a WordArt headline tall for a poster, wide for a banner, or narrow for a book spine without losing sharpness. Open Publisher automatically re-draws extra detail in both directions as you drag, so edges stay crisp on 4K screens and in print.</p>
+</div>
 
-<p>When you make a big poster, flyer banner, or book cover, you often need to stretch a WordArt headline much taller or wider than usual. In earlier versions, stretching WordArt vertically made the edges look blocky or blurry on high-resolution and 4K screens. Open Publisher <span class="opk-ver">v5.2.2</span> fixes this by drawing separate horizontal and vertical detail at ultra-high resolution.</p>
+<p>Big headlines often need dramatic proportions. In older publishing tools, stretching decorative text tall or wide made the letters look blurry or stair-stepped. Since <span class="opk-ver">v5.2.2</span>, Open Publisher redraws stretched WordArt at ultra-high detail right away.</p>
 
 <div class="opk-facts">
-  <div class="opk-fact"><b>6,000px x 4,500px</b><span>maximum internal canvas size</span></div>
-  <div class="opk-fact"><b>3.0x to 4.5x</b><span>screen pixel density</span></div>
-  <div class="opk-fact"><b>40ms</b><span>live sharpening while dragging</span></div>
+  <div class="opk-fact"><b>4K Ready</b><span>crisp on Retina &amp; HiDPI screens</span></div>
+  <div class="opk-fact"><b>Live</b><span>sharpens instantly as you drag</span></div>
+  <div class="opk-fact"><b>384 DPI</b><span>clean print &amp; PDF edges</span></div>
 </div>
 
-<div style="background: #f4fbfb; border: 2px dashed #007670; border-radius: 8px; padding: 25px 20px; text-align: center; color: #007670; max-width: 720px; margin: 20px auto;">
-    <div style="font-size: 32px; margin-bottom: 8px;">💎</div>
-    <strong style="color: #007670; font-size: 16px;">[Screenshot: Ultra High-Resolution WordArt Rendering with Anisotropic Supersampling (700 x 360)]</strong>
-    <p style="color: #005a55; font-size: 13px; margin: 8px 0 0 0;">WordArt typography maintains vector-grade sharpness regardless of horizontal or vertical stretch.</p>
+<h3>What You Will Notice</h3>
+<div class="opk-cols">
+  <div class="opk-card">
+    <h4>Tall Banners Stay Crisp</h4>
+    <p>Pulling a headline twice or three times taller no longer stretches pixels into fuzzy blocks. Outlines, gradients, and drop shadows stay razor-sharp.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Live Sharpening While Dragging</h4>
+    <p>As you drag a resize handle, Open Publisher smoothly refreshes the artwork within a split second so you see the exact crisp result immediately.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Zero Extra Settings</h4>
+    <p>High-resolution WordArt works automatically for every style in the WordArt gallery. Just insert, stretch, and print.</p>
+  </div>
 </div>
 
-<h3 class="western"><span style="color: #007670;">What you&#8217;ll notice</span></h3>
-<ul>
-  <li><strong>Sharp edges when stretched tall:</strong> Open Publisher scales width and height independently (a technique called <span class="opk-term" tabindex="0" data-def="Drawing extra detail along both width and height separately so stretched shapes stay crisp">anisotropic supersampling</span>), so tall banners stay crisp instead of looking fuzzy.</li>
-  <li><strong>Live sharpening as you resize:</strong> As you drag a resize handle, your WordArt refreshes almost right away instead of staying blurry until you let go of the mouse button.</li>
-  <li><strong>Reliable styles across pages:</strong> A <span class="opk-ver">v5.2.2</span> fix also keeps your WordArt text, style IDs, and custom sizing intact when you switch pages, use undo or redo, or save your document.</li>
-</ul>
-
-<h3 class="western"><span style="color: #007670;">Why it matters</span></h3>
-<p>Some programs try to keep headlines sharp using live browser text, which can shift position or wrap differently from one PDF viewer to another. By baking each WordArt graphic as a super-sharp <span class="opk-term" tabindex="0" data-def="An image built from tiny pixels rather than live editable font characters">raster</span> image tailored to your exact stretch, Open Publisher gives you clean, predictable edges on screen and on paper.</p>
-
-<div class="opk-tip"><span class="opk-label">Tip</span><p>When you export to PDF or high-<span class="opk-term" tabindex="0" data-def="Dots per inch, which measures how many tiny ink dots fit in one inch on paper">DPI</span> PNG, your WordArt keeps this full 6,000px resolution, giving you crisp results even on commercial offset printing presses.</p></div>
-
-<details class="opk-tech"><summary>Technical details <span>Supersampling multipliers, debounce timing, and CSS rendering hints</span></summary>
-<div class="opk-tech-body">
-  <p><strong>Why earlier releases blurred on screen:</strong></p>
-  <ul>
-    <li><strong>Vertical aspect-ratio starvation:</strong> WordArt headlines are naturally 4x to 8x wider than tall. Using one uniform scale multiplier produced canvases around <code>~5,000px</code> wide by only <code>~1,000px</code> tall. When stretched to <code>400px</code>-<code>600px</code> tall on high-DPI or 4K displays, those 1,000 vertical pixels dropped below <code>1.0x</code> physical pixel density.</li>
-    <li><strong>Delayed re-baking:</strong> Mouse moves updated dimensions on every frame, but canvas re-rendering waited until mouse release.</li>
-    <li><strong>Bilinear texture filtering:</strong> Default Chromium compositor heuristics applied soft bilinear resampling to scaled canvas textures.</li>
-  </ul>
-  <p><strong>Anisotropic supersampling pipeline (<span class="opk-ver">v5.2.2</span>):</strong></p>
-  <ul>
-    <li><strong>Independent dual-axis scaling:</strong> Rendering functions accept separate multipliers (<code>safeScaleX</code> up to <code>12.0x</code>, <code>safeScaleY</code> up to <code>18.0x</code>) so the 2D canvas renders vector glyphs directly at the element&#8217;s exact aspect ratio (avoiding fragile live SVG/CSS text that misaligns across PDF viewers).</li>
-    <li><strong>Synchronous baseline dimension caching:</strong> Baseline unscaled dimensions are cached on first render in <code>baselineDimCache</code>. On resize, the engine calculates target sizes at <code>3.0x</code> to <code>4.5x</code> device pixel density, generating canvases up to <code>6,000px</code> by <code>4,500px</code>.</li>
-    <li><strong>40ms debounced drag sharpening:</strong> Interactive mouse moves trigger a <code>40ms</code> debounced refresh via <code>refreshBetaWordArt</code>, re-baking typography in real time during handle drags.</li>
-    <li><strong>GPU contrast optimizations:</strong> <code>.beta-wa-img</code> uses <code>image-rendering: -webkit-optimize-contrast</code> and <code>image-rendering: high-quality</code> so the GPU compositor prioritizes sharp boundary contrast.</li>
-    <li><strong>Page serialization fix:</strong> Resolved a page serializer bug where WordArt elements lost styling attributes during multi-page transitions; text, style identifiers, and supersampling bounds persist across undo/redo history, page swaps, and document saves.</li>
-  </ul>
+<h3>Tips for Bold, Print-Ready WordArt</h3>
+<div class="opk-steps">
+  <ol class="opk-ol">
+    <li><strong>Insert your WordArt headline:</strong> Open the <strong>Insert</strong> tab, click <strong>WordArt</strong>, pick a style, and type your title.</li>
+    <li><strong>Resize freely or keep proportions:</strong> Drag any corner handle to scale evenly, or hold <kbd class="opk-kbd">Shift</kbd> (or drag a side handle) to stretch your title into a tall banner.</li>
+    <li><strong>Check zoomed-out clarity too:</strong> Want to learn how WordArt stays smooth when zoomed way out? See <a href="../smooth-wordart-anti-aliasing-zoom-aware-supersampling/index.html">Keeping WordArt Smooth at Every Zoom Level</a> and <a href="../wordart-wysiwyg-freeform-resizing/index.html">Stretching and Resizing WordArt to Match Print</a>.</li>
+  </ol>
 </div>
+
+<details class="opk-tech">
+  <summary>Technical details <span>anisotropic supersampling, 6,000x4,500 canvas ceiling, and 40ms refresh</span></summary>
+  <div class="opk-tech-body">
+    <p>Introduced in <span class="opk-ver">v5.2.2</span>, Open Publisher uses <strong>anisotropic supersampling</strong> to allocate independent horizontal and vertical pixel density when WordArt containers are stretched non-uniformly:</p>
+    <ul>
+      <li><strong>High-Density Backing Store:</strong> Scales internal rendering resolution between <code>3.0x</code> and <code>4.5x</code> screen density up to a <code>6,000px x 4,500px</code> safety cap.</li>
+      <li><strong>40ms Debounced Live Sharpening:</strong> Re-renders crisp vector glyphs smoothly during active resize drags without dropping frames.</li>
+    </ul>
+  </div>
 </details>
 </div>
 
@@ -1635,16 +1637,16 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/classic-ms-publisher-cursor-engine-drag-controls/index.html' class='bpress-nav-item-title'>Classic Move Truck Cursor &amp; Smoother Box Resizing</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/non-destructive-selection/index.html' class='bpress-nav-item-title'>Selecting Overlapping Objects Without Changing Layers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/crisp-margin-guides/index.html' class='bpress-nav-item-title'>Crisp Margin Guides at All Zoom Levels</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/margin-guide-stacking-context/index.html' class='bpress-nav-item-title'>Stopping Margin Guides From Overlapping Dropdown Menus</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/margin-guide-stacking-context/index.html' class='bpress-nav-item-title'>How Margin Guides Layer Cleanly Under Menus</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/multipage-overview-decoupling-viewport-architecture/index.html' class='bpress-nav-item-title'>Switching Between Single-Page Zoom and Multi-Page Overview</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/document-load-page-focusing-viewport-centering/index.html' class='bpress-nav-item-title'>Opening Documents Centered in Your View</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/css-syntax-recovery-workspace-viewport-layout/index.html' class='bpress-nav-item-title'>Fixing the Missing Workspace and Misplaced Status Bar</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/css-syntax-recovery-workspace-viewport-layout/index.html' class='bpress-nav-item-title'>Workspace Layout &amp; Status Bar Troubleshooting</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/realtime-drag-previews-complete-element-fidelity/index.html' class='bpress-nav-item-title'>Live Sidebar Previews While You Move and Resize Items</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/canvas-scratch-area-scrolling-all-directions/index.html' class='bpress-nav-item-title'>Scrolling Into the Scratch Area &amp; Returning to Your Page</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/multipage-to-single-page-return-auto-focus-zoom-preservation/index.html' class='bpress-nav-item-title'>Returning From Multi-Page View With Centered Focus and Zoom</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/ruler-selection-span-markers-realtime-cursor-indicators/index.html' class='bpress-nav-item-title'>Ruler Selection Highlights and Live Pointer Markers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/canvas-marquee-selection-viewport-clamping-bleed-prevention/index.html' class='bpress-nav-item-title'>Keeping Drag-Select Boxes Inside the Page View</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/workspace-initialization-race-condition-preview-recovery/index.html' class='bpress-nav-item-title'>Fixing Blank Page Previews When Starting a Document</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/workspace-initialization-race-condition-preview-recovery/index.html' class='bpress-nav-item-title'>Startup Page Previews &amp; Blank Canvas Troubleshooting</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/object-lock-in-place-padlock-controls/index.html' class='bpress-nav-item-title'>Object Lock in Place &amp; Quick Actions Padlock Controls</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/floating-colors-style-toolbar-symmetry-zoom-scaling/index.html' class='bpress-nav-item-title'>Using the Floating Colors and Style Toolbar</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/numerical-object-positioning-and-sizing-dimensions/index.html' class='bpress-nav-item-title'>Setting Exact Object Position and Size With Numbers</a></span></li>
@@ -1700,7 +1702,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-element-copy-paste-pipeline/index.html' class='bpress-nav-item-title'>Copying Text Boxes vs. Copying Words Inside Them</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-context-menu-cut-command/index.html' class='bpress-nav-item-title'>Right-Click Cut, Copy, and Paste in Text Boxes</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/highlighted-text-drag-drop-i-beam-interaction/index.html' class='bpress-nav-item-title'>Drag and Drop Highlighted Text</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/precision-text-drag-discrimination-caret-selection/index.html' class='bpress-nav-item-title'>Clicking and Dragging Highlighted Text Reliably</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/precision-text-drag-discrimination-caret-selection/index.html' class='bpress-nav-item-title'>Clicking and Dragging Text Boxes Effortlessly</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-border-art-padding-context-menu/index.html' class='bpress-nav-item-title'>Using Decorative Border Art on Text Boxes</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/using-styled-text-boxes-colors-gradients-borders/index.html' class='bpress-nav-item-title'>Using Styled Text Boxes: Colors, Gradients &amp; Borders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/100-text-box-presets-gallery-search/index.html' class='bpress-nav-item-title'>Browsing the 100 Text Box Presets Gallery</a></span></li>
@@ -1717,7 +1719,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/password-protection/index.html' class='bpress-nav-item-title'>Password Protection</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/the-document-inspector/index.html' class='bpress-nav-item-title'>The Document Inspector</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/document-properties/index.html' class='bpress-nav-item-title'>Document Properties</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/clickjacking-ui-occlusion-protection/index.html' class='bpress-nav-item-title'>Protection From Hidden Click Scams (Clickjacking)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/clickjacking-ui-occlusion-protection/index.html' class='bpress-nav-item-title'>Protecting Your Workspace From Hidden Overlays &amp; Fake Popups</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/desktop-app-password-encryption-metadata-bridge/index.html' class='bpress-nav-item-title'>Keeping Passwords Safe in the Desktop App</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/geographic-access-control-defense/index.html' class='bpress-nav-item-title'>Regional Access Limits and Abuse Protection</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/international-sanctions-compliance-iran-defense/index.html' class='bpress-nav-item-title'>Regional Access Restrictions &amp; Sanctions Compliance</a></span></li>
@@ -1778,8 +1780,8 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/the-startup-splash-screen/index.html' class='bpress-nav-item-title'>The Startup Splash Screen</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/easter-egg-tetris/index.html' class='bpress-nav-item-title'>Easter Egg: Tetris</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/options-overhaul-ribbon-customization-startup-preview/index.html' class='bpress-nav-item-title'>Customizing Options, the Ribbon, and Startup Preview</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/desktop-detection-pipeline-client-download-suppression/index.html' class='bpress-nav-item-title'>How Open Publisher Detects the Installed Desktop App</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/webview-guest-bridge-detection-download-suppression/index.html' class='bpress-nav-item-title'>Keeping Download Buttons Hidden in Desktop App Windows</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/desktop-detection-pipeline-client-download-suppression/index.html' class='bpress-nav-item-title'>How Open Publisher Recognizes the Installed Desktop App</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/webview-guest-bridge-detection-download-suppression/index.html' class='bpress-nav-item-title'>Keeping Download Prompts Hidden Inside Desktop Windows</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>

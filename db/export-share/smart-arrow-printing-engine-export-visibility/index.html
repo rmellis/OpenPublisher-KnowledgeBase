@@ -1489,46 +1489,48 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>Every Smart Arrow on your page prints and exports clearly to PDF, images, and email. Since <span class="opk-ver">v5.3.4</span>, Open Publisher turns each arrow into a crisp, high-resolution image behind the scenes before printing so nothing disappears or gets clipped.</p></div>
-
-<p>When you design a newsletter, flyer, or diagram, you expect everything on your screen to show up the same way on paper or in a PDF. In earlier versions, a hidden bug sometimes caused Smart Arrows to vanish or lose their color and size when exported. Open Publisher now prepares every arrow cleanly before your document leaves the screen.</p>
-
-<div style="text-align: center; margin: 16px 0;">
-<p><strong style="color: #007670; font-size: 16px;">Clean Print Spooler DOM &amp; High-DPI Arrow Export</strong></p>
-<p><img decoding="async" class="wp-image aligncenter" src="../../../wp-content/uploads/2026/OP-ArrowSpool.webp" alt="Diagram showing Smart Arrows converted into clean image elements for printing" width="689" height="213"></p>
-<p style="color: #005a55; font-size: 13px;">Smart Arrows are converted into clean high-resolution image elements during print staging, giving you 100% visibility across all printers.</p>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>Every Smart Arrow, pointer, and diagram connector on your page prints and exports cleanly to PDF, PNG/JPG images, and email. Arrowheads, colors, and angles always match your screen.</p>
 </div>
 
-<h3 class="western"><span style="color: #007670;">What you'll notice</span></h3>
-<ul>
-<li><strong>Every arrow shows up (100% visibility):</strong> Smart Arrows appear in the exact position, size, and color you picked on screen.</li>
-<li><strong>Sharp edges without clipping:</strong> Lines, arrowheads, and thick decorative borders stay crisp with zero edge clipping on paper or in a PDF.</li>
-<li><strong>Works across every export method:</strong> Your arrows stay intact whether you print directly to a printer, save a PDF document, export an image, or send an HTML email attachment.</li>
-</ul>
+<p>Flowcharts, step-by-step instructions, and campus maps rely on crisp arrows pointing to exact spots. Since <span class="opk-ver">v5.3.4</span>, Open Publisher prepares every Smart Arrow automatically before printing or exporting so arrowheads never fade, shift, or vanish on paper.</p>
 
-<h3 class="western"><span style="color: #007670;">Why it matters</span></h3>
-<p>You do not need to turn on any special setting or redraw your arrows before printing. Starting in version 5.3.4 (<span class="opk-ver">v5.3.4</span>), Open Publisher automatically bakes each arrow into a self-contained, high-resolution graphic with extra margin space around thick borders before your browser or printer builds the page.</p>
+<figure style="text-align:center;margin:22px 0;">
+  <img src="../../../wp-content/uploads/2026/OP-ArrowSpool.webp" alt="Smart Arrows printing and exporting cleanly to PDF and high-resolution images in Open Publisher" style="max-width:100%;height:auto;border-radius:10px;box-shadow:0 6px 18px rgba(0,118,112,0.14);border:1px solid #bce5df;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">Arrows, pointer tips, and connectors print cleanly across PDF, image export, and physical printers.</figcaption>
+</figure>
 
-<div class="opk-tip"><span class="opk-label">Tip</span><p>If your arrow uses a thick decorative border, the print engine adds dynamic <span class="opk-term" tabindex="0" data-def="A small extra margin around the edge of a graphic so thick lines do not get cut off when printed">bleed margins</span> automatically so corners never get cut off on paper or in a PDF.</p></div>
+<h3>What Works Automatically</h3>
+<div class="opk-cols">
+  <div class="opk-card">
+    <h4>Exact Colors &amp; Thickness</h4>
+    <p>Solid, dashed, curved, and double-headed arrows keep their exact stroke color, thickness, and tip style on paper.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Every Export Format Covered</h4>
+    <p>Works across standard <a href="../printing-your-document/index.html">Printing</a>, <a href="../export-to-pdf/index.html">Export to PDF</a>, <a href="../save-as-picture-export-studio/index.html">Save as Picture</a>, and Share via Email.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Rotated Arrows Stay Accurate</h4>
+    <p>Diagonal callouts pointing at photos or map pins stay glued to the exact angle you set on screen.</p>
+  </div>
+</div>
+
+<h3>Quick Checklist for Crisp Diagram Printouts</h3>
+<div class="opk-steps">
+  <ol class="opk-ol">
+    <li><strong>Draw and style your arrow:</strong> Pick any arrow or connector from <strong>Insert &gt; Shapes</strong> and adjust its tip or curve freely.</li>
+    <li><strong>Preview before printing:</strong> Press <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">P</kbd> or open <strong>File &gt; Export to PDF</strong> to inspect your finished page.</li>
+    <li><strong>Print with confidence:</strong> Open Publisher handles all arrow conversion behind the scenes so nothing ever disappears on paper.</li>
+  </ol>
+</div>
 
 <details class="opk-tech">
-<summary>Technical details <span>print staging pipeline and DOM node replacement (v5.3.4)</span></summary>
-<div class="opk-tech-body">
-<p>In <span class="opk-ver">v5.3.4</span>, Open Publisher resolved a regression where Smart Arrows disappeared from printed pages, PDF documents, and image exports due to an invalid DOM nesting structure during rasterization. The updated export pipeline provides 100% visibility, crisp vector rendering, and zero edge clipping.</p>
-<p><strong>Root causes fixed in the print staging pipeline:</strong></p>
-<ul>
-<li><strong>Invalid HTML-in-SVG insertion:</strong> Previously, <code>bakeSmartArrowForPrint()</code> targeted the inner element container and inserted an HTML <code>&lt;img&gt;</code> directly inside the <code>&lt;svg&gt;</code> tag (<code>&lt;svg&gt;&lt;img&gt;&lt;/svg&gt;</code>). Modern browser print engines and <code>html2canvas</code> discard illegal HTML inside SVG, causing arrows to vanish completely.</li>
-<li><strong>Attribute loss in Print DOM:</strong> Print staging elements created in <code>buildPrintDOM()</code> and <code>printFullDocument()</code> omitted custom data attributes, causing arrows to collapse to default dimensions.</li>
-<li><strong>Detached theme variable invalidation:</strong> Offscreen print staging containers could not resolve CSS custom properties (such as <code>var(--ui-theme-color)</code>), leading to transparent or blank fills.</li>
-</ul>
-<p><strong>Node-replacement engine changes in <code>elements/arrow/arrow.js</code> and <code>extensions/print-engine.js</code>:</strong></p>
-<ul>
-<li><strong>Clean node replacement:</strong> Replaced <code>innerHTML</code> injection with explicit DOM replacement: <code>svg.parentNode.replaceChild(img, svg)</code>. The baked high-resolution <code>&lt;img&gt;</code> completely replaces the SVG node for a valid DOM structure.</li>
-<li><strong>Self-describing SVGs:</strong> Stamped style IDs, tip lengths, and stroke properties directly onto SVG root attributes so SVGs carry complete geometry metadata even when processed in isolated print threads.</li>
-<li><strong>Staging attribute preservation:</strong> Updated print staging builders to copy all arrow attributes (<code>data-type</code>, <code>data-arrow-style</code>, <code>data-arrow-head</code>, <code>data-arrow-stroke-width</code>) onto staging elements.</li>
-<li><strong>Universal export coverage:</strong> Integrated arrow pre-baking across native browser print spooling, PDF document generation, image export, and email HTML attachments, including dynamic stroke bleed margins to prevent clipped corners.</li>
-</ul>
-</div>
+  <summary>Technical details <span>SVG print spooler conversion and marker clipping prevention (v5.3.4)</span></summary>
+  <div class="opk-tech-body">
+    <p>In earlier builds, browser print spoolers and canvas capture utilities occasionally dropped inline SVG <code>&lt;marker&gt;</code> arrowheads or clipped strokes near bounding edges. Since <span class="opk-ver">v5.3.4</span>, Open Publisher converts Smart Arrow SVG geometry cleanly during print spooling and pre-flight export normalization so arrowheads and stems render at full print DPI across every target format.</p>
+  </div>
 </details>
 </div>
 
@@ -1627,16 +1629,16 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/classic-ms-publisher-cursor-engine-drag-controls/index.html' class='bpress-nav-item-title'>Classic Move Truck Cursor &amp; Smoother Box Resizing</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/non-destructive-selection/index.html' class='bpress-nav-item-title'>Selecting Overlapping Objects Without Changing Layers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/crisp-margin-guides/index.html' class='bpress-nav-item-title'>Crisp Margin Guides at All Zoom Levels</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/margin-guide-stacking-context/index.html' class='bpress-nav-item-title'>Stopping Margin Guides From Overlapping Dropdown Menus</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/margin-guide-stacking-context/index.html' class='bpress-nav-item-title'>How Margin Guides Layer Cleanly Under Menus</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/multipage-overview-decoupling-viewport-architecture/index.html' class='bpress-nav-item-title'>Switching Between Single-Page Zoom and Multi-Page Overview</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/document-load-page-focusing-viewport-centering/index.html' class='bpress-nav-item-title'>Opening Documents Centered in Your View</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/css-syntax-recovery-workspace-viewport-layout/index.html' class='bpress-nav-item-title'>Fixing the Missing Workspace and Misplaced Status Bar</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/css-syntax-recovery-workspace-viewport-layout/index.html' class='bpress-nav-item-title'>Workspace Layout &amp; Status Bar Troubleshooting</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/realtime-drag-previews-complete-element-fidelity/index.html' class='bpress-nav-item-title'>Live Sidebar Previews While You Move and Resize Items</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/canvas-scratch-area-scrolling-all-directions/index.html' class='bpress-nav-item-title'>Scrolling Into the Scratch Area &amp; Returning to Your Page</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/multipage-to-single-page-return-auto-focus-zoom-preservation/index.html' class='bpress-nav-item-title'>Returning From Multi-Page View With Centered Focus and Zoom</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/ruler-selection-span-markers-realtime-cursor-indicators/index.html' class='bpress-nav-item-title'>Ruler Selection Highlights and Live Pointer Markers</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/canvas-marquee-selection-viewport-clamping-bleed-prevention/index.html' class='bpress-nav-item-title'>Keeping Drag-Select Boxes Inside the Page View</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/workspace-initialization-race-condition-preview-recovery/index.html' class='bpress-nav-item-title'>Fixing Blank Page Previews When Starting a Document</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/workspace-initialization-race-condition-preview-recovery/index.html' class='bpress-nav-item-title'>Startup Page Previews &amp; Blank Canvas Troubleshooting</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/object-lock-in-place-padlock-controls/index.html' class='bpress-nav-item-title'>Object Lock in Place &amp; Quick Actions Padlock Controls</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/floating-colors-style-toolbar-symmetry-zoom-scaling/index.html' class='bpress-nav-item-title'>Using the Floating Colors and Style Toolbar</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../layout-tools/numerical-object-positioning-and-sizing-dimensions/index.html' class='bpress-nav-item-title'>Setting Exact Object Position and Size With Numbers</a></span></li>
@@ -1692,7 +1694,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-element-copy-paste-pipeline/index.html' class='bpress-nav-item-title'>Copying Text Boxes vs. Copying Words Inside Them</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-context-menu-cut-command/index.html' class='bpress-nav-item-title'>Right-Click Cut, Copy, and Paste in Text Boxes</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/highlighted-text-drag-drop-i-beam-interaction/index.html' class='bpress-nav-item-title'>Drag and Drop Highlighted Text</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/precision-text-drag-discrimination-caret-selection/index.html' class='bpress-nav-item-title'>Clicking and Dragging Highlighted Text Reliably</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/precision-text-drag-discrimination-caret-selection/index.html' class='bpress-nav-item-title'>Clicking and Dragging Text Boxes Effortlessly</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/text-box-border-art-padding-context-menu/index.html' class='bpress-nav-item-title'>Using Decorative Border Art on Text Boxes</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/using-styled-text-boxes-colors-gradients-borders/index.html' class='bpress-nav-item-title'>Using Styled Text Boxes: Colors, Gradients &amp; Borders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/100-text-box-presets-gallery-search/index.html' class='bpress-nav-item-title'>Browsing the 100 Text Box Presets Gallery</a></span></li>
@@ -1709,7 +1711,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/password-protection/index.html' class='bpress-nav-item-title'>Password Protection</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/the-document-inspector/index.html' class='bpress-nav-item-title'>The Document Inspector</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/document-properties/index.html' class='bpress-nav-item-title'>Document Properties</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/clickjacking-ui-occlusion-protection/index.html' class='bpress-nav-item-title'>Protection From Hidden Click Scams (Clickjacking)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/clickjacking-ui-occlusion-protection/index.html' class='bpress-nav-item-title'>Protecting Your Workspace From Hidden Overlays &amp; Fake Popups</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/desktop-app-password-encryption-metadata-bridge/index.html' class='bpress-nav-item-title'>Keeping Passwords Safe in the Desktop App</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/geographic-access-control-defense/index.html' class='bpress-nav-item-title'>Regional Access Limits and Abuse Protection</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../security-privacy/international-sanctions-compliance-iran-defense/index.html' class='bpress-nav-item-title'>Regional Access Restrictions &amp; Sanctions Compliance</a></span></li>
@@ -1770,8 +1772,8 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/the-startup-splash-screen/index.html' class='bpress-nav-item-title'>The Startup Splash Screen</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/easter-egg-tetris/index.html' class='bpress-nav-item-title'>Easter Egg: Tetris</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/options-overhaul-ribbon-customization-startup-preview/index.html' class='bpress-nav-item-title'>Customizing Options, the Ribbon, and Startup Preview</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/desktop-detection-pipeline-client-download-suppression/index.html' class='bpress-nav-item-title'>How Open Publisher Detects the Installed Desktop App</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/webview-guest-bridge-detection-download-suppression/index.html' class='bpress-nav-item-title'>Keeping Download Buttons Hidden in Desktop App Windows</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/desktop-detection-pipeline-client-download-suppression/index.html' class='bpress-nav-item-title'>How Open Publisher Recognizes the Installed Desktop App</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/webview-guest-bridge-detection-download-suppression/index.html' class='bpress-nav-item-title'>Keeping Download Prompts Hidden Inside Desktop Windows</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>
