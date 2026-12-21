@@ -1492,42 +1492,133 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>Presentation Preview opens your publication in a separate, clutter-free window with no toolbars, rulers, or selection boxes. Every edit you make updates live within milliseconds, making it easy to share your work on a projector or second monitor.</p></div>
-
-<p>When you are sharing drafts with coworkers, pitching ideas to clients, or proofreading a multi-page booklet, you want a clean view of your pages without toolbars, rulers, or selection boxes getting in the way. Open Publisher V5 includes the <strong>Presentation Preview</strong> window: a separate preview canvas you can drag anywhere, showing a live mirror of your document.</p>
-
-<div style="background: #f4fbfb; border: 2px dashed #007670; border-radius: 8px; padding: 25px 20px; text-align: center; color: #007670; max-width: 720px; margin: 20px auto;">
-    <div style="font-size: 32px; margin-bottom: 8px;">📽️</div>
-    <strong style="color: #007670; font-size: 16px;">[Screenshot: Open Publisher V5 Presentation Preview Window (740 x 420)]</strong>
-    <p style="color: #005a55; font-size: 13px; margin: 8px 0 0 0;">Distraction-free mirrored presentation canvas featuring page navigation strips and zoom presets.</p>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p><strong>Presentation Preview</strong> opens a clean second window showing your finished page with zero toolbars, rulers, or selection boxes. Every edit you make updates live in milliseconds, making it ideal for projectors and second monitors.</p>
 </div>
 
-<h3 class="western"><span style="color: #007670;">What you&#8217;ll notice</span></h3>
-<p>As you type, resize images, or adjust your layout in the main editor, the Presentation Preview window updates right away within milliseconds:</p>
+<p>When reviewing a booklet with a client or sharing a flyer on a classroom screen, editing guides and toolbars get in the way. Open Publisher V5 gives you a tearaway <strong>Presentation Preview</strong> window that mirrors your document cleanly in real time.</p>
 
-<ul>
-    <li><strong>Clean, print-ready view:</strong> Selection handles, margin guide lines, grid snapping points, and cursor boxes are all hidden so your audience sees only the finished page.</li>
-    <li><strong>Great for two screens:</strong> Move the Presentation Preview window onto an external projector, conference TV, or secondary display while keeping all your Ribbon tools on your laptop screen.</li>
-    <li><strong>Matching backdrop:</strong> The preview window automatically matches its background color to your active Open Publisher theme palette.</li>
-</ul>
+<h3>See the Difference: Editor View vs. Presentation Preview</h3>
+<p>Toggle between the normal workspace and Presentation Preview below to see what your audience sees:</p>
 
-<div class="opk-steps"><h3 class="western"><span style="color: #007670;">How to navigate and zoom while presenting</span></h3>
-<ol class="opk-ol">
-    <li>Click any page in the bottom thumbnail strip to jump straight to that page during a walkthrough.</li>
-    <li>Pick a zoom preset (<strong>Fit</strong>, <strong>50%</strong>, <strong>75%</strong>, <strong>100%</strong>, <strong>150%</strong>, or <strong>200%</strong>), or scroll smoothly with your mouse wheel.</li>
-    <li>Press <kbd class="opk-kbd">F11</kbd> inside the preview window to switch to full-monitor presentation mode, and press <kbd class="opk-kbd">Esc</kbd> to exit.</li>
-</ol></div>
+<div id="opk-pres-demo" style="margin:18px 0 26px;background:#f7fbfa;border:1px solid #bce5df;border-radius:10px;padding:18px;box-shadow:0 4px 14px rgba(0,118,112,0.06);">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+    <h4 style="margin:0;color:#007670;font-size:15.5px;"><i class="fas fa-tv" style="margin-right:6px;"></i>Interactive Presentation Preview Mode</h4>
+    <div style="display:inline-flex;background:#e4f3f0;padding:3px;border-radius:7px;gap:4px;">
+      <button type="button" data-pr-view="clean" style="border:0;border-radius:5px;padding:4px 11px;font-weight:700;font-size:12px;cursor:pointer;background:#007670;color:#fff;">Presentation Preview</button>
+      <button type="button" data-pr-view="edit" style="border:0;border-radius:5px;padding:4px 11px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#005b57;">Editor View (Guides On)</button>
+    </div>
+  </div>
 
-<div class="opk-note"><span class="opk-label">Good to know</span><p>If you click the Presentation Preview button while the window is already open, Open Publisher brings the existing window to the front instead of opening duplicates.</p></div>
+  <div id="opk-pres-backdrop" style="background:#1e293b;border-radius:8px;padding:18px;transition:background .2s;">
+    <div id="opk-pres-page" style="max-width:410px;margin:0 auto;background:#fff;border-radius:4px;padding:22px;box-shadow:0 10px 24px rgba(0,0,0,0.28);position:relative;transition:transform .2s;">
+      <div id="opk-pres-margin" style="display:none;position:absolute;inset:10px;border:1px dashed #38bdf8;pointer-events:none;"></div>
+      <div id="opk-pres-titlebox" style="padding:8px 10px;border:2px solid transparent;border-radius:4px;margin-bottom:10px;">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#007670;font-weight:700;">Autumn Issue</div>
+        <div style="font-size:20px;font-weight:800;color:#0f172a;line-height:1.25;">Town Arts &amp; Music Festival</div>
+      </div>
+      <div style="font-size:13px;color:#334155;line-height:1.55;padding:0 10px;">
+        Join neighbors this Saturday at Maple Park for live acoustic sets, student posters, and local food trucks. Admission is free for all families.
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap;">
+      <span style="background:rgba(255,255,255,0.16);color:#fff;font-size:11.5px;padding:3px 10px;border-radius:14px;font-weight:700;">Page 1 of 4</span>
+      <span id="opk-pres-status" style="background:#007670;color:#fff;font-size:11.5px;padding:3px 10px;border-radius:14px;font-weight:700;">Clean Print View (No Handles or Guides)</span>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function init(){
+    var root = document.getElementById('opk-pres-demo');
+    if(!root) return;
+    var btns = root.querySelectorAll('[data-pr-view]');
+    var backdrop = document.getElementById('opk-pres-backdrop');
+    var margin = document.getElementById('opk-pres-margin');
+    var titlebox = document.getElementById('opk-pres-titlebox');
+    var status = document.getElementById('opk-pres-status');
+    var mode = 'clean';
 
-<details class="opk-tech"><summary>Technical details <span>live canvas mirroring</span></summary>
-<div class="opk-tech-body">
+    function render(){
+      var isEdit = (mode === 'edit');
+      backdrop.style.background = isEdit ? '#cbd5e1' : '#1e293b';
+      margin.style.display = isEdit ? 'block' : 'none';
+      titlebox.style.borderColor = isEdit ? '#007670' : 'transparent';
+      status.textContent = isEdit ? 'Editor View: Margin Guides & Selection Frame Visible' : 'Clean Print View (No Handles or Guides)';
+      btns.forEach(function(b){
+        var act = (b.getAttribute('data-pr-view') === mode);
+        b.style.background = act ? '#007670' : 'transparent';
+        b.style.color = act ? '#fff' : '#005b57';
+      });
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ mode = b.getAttribute('data-pr-view'); render(); }); });
+    render();
+  }
+  if(document.readyState !== 'loading'){ init(); }
+  else { document.addEventListener('DOMContentLoaded', init); }
+})();
+</script>
+
+<h3>How to Present and Navigate Pages</h3>
+<div class="opk-steps">
+  <ol class="opk-ol">
+    <li><strong>Open Presentation Preview:</strong> Click <strong>Presentation Preview</strong> on the <strong>View</strong> tab to launch the clean mirror window.</li>
+    <li><strong>Drag to a second screen:</strong> Move the preview window onto your projector, conference TV, or second monitor while keeping all Ribbon tools on your laptop.</li>
+    <li><strong>Jump between pages:</strong> Click any thumbnail along the bottom page strip to move through a multi-page brochure or newsletter smoothly.</li>
+    <li><strong>Zoom or go Fullscreen:</strong> Pick <strong>Fit</strong>, <strong>50%</strong>, <strong>75%</strong>, <strong>100%</strong>, <strong>150%</strong>, or <strong>200%</strong>, scroll your mouse wheel, or press <kbd class="opk-kbd">F11</kbd> for full-screen display.</li>
+  </ol>
+</div>
+
+<h3>Keyboard &amp; Navigation Controls</h3>
+<div style="overflow-x:auto;margin:12px 0 22px;">
+  <table style="width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid #d2eae4;">
+    <thead>
+      <tr style="background:#007670;color:#fff;">
+        <th style="padding:10px 14px;text-align:left;color:#fff !important;border:1px solid #005b57;width:36%;">Control</th>
+        <th style="padding:10px 14px;text-align:left;color:#fff !important;border:1px solid #005b57;">What It Does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:9px 14px;border:1px solid #e0eeec;font-weight:700;"><kbd class="opk-kbd">F11</kbd></td><td style="padding:9px 14px;border:1px solid #e0eeec;">Fills the entire monitor with your clean document preview.</td></tr>
+      <tr style="background:#f7fbfa;"><td style="padding:9px 14px;border:1px solid #e0eeec;font-weight:700;"><kbd class="opk-kbd">Esc</kbd></td><td style="padding:9px 14px;border:1px solid #e0eeec;">Exits Fullscreen mode cleanly back to a resizable window.</td></tr>
+      <tr><td style="padding:9px 14px;border:1px solid #e0eeec;font-weight:700;">Mouse Wheel</td><td style="padding:9px 14px;border:1px solid #e0eeec;">Zooms smoothly in or out to inspect fine print or photos.</td></tr>
+      <tr style="background:#f7fbfa;"><td style="padding:9px 14px;border:1px solid #e0eeec;font-weight:700;">Bottom Thumbnail Strip</td><td style="padding:9px 14px;border:1px solid #e0eeec;">Jumps straight to any page in a multi-page publication.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Great Everyday Uses</h3>
+<div class="opk-cols">
+  <div class="opk-card">
+    <h4>Live Client Feedback</h4>
+    <p>Show a clean poster on the big screen while tweaking headlines and colors on your laptop. Clients see changes instantly without toolbar clutter.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Final Print Proofing</h4>
+    <p>Check margins, photo spacing, and text balance with zero dashed guides distracting your eye before sending to the printer.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Classroom &amp; Club Demos</h4>
+    <p>Walk students or committee members through newsletter drafts page by page on a projector.</p>
+  </div>
+</div>
+
+<div class="opk-note">
+  <span class="opk-label">No Duplicate Windows</span>
+  <p>If Presentation Preview is already open, clicking the button again simply brings your existing preview window to the front instead of opening extra copies.</p>
+</div>
+
+<details class="opk-tech">
+  <summary>Technical details <span>live DOM mirroring, guide stripping, and theme backdrop sync</span></summary>
+  <div class="opk-tech-body">
     <ul>
-        <li><strong>DOM cloning pipeline:</strong> The independent tearaway window mirrors edits (typing, image resizing, and layout geometry changes) from the editor canvas within milliseconds.</li>
-        <li><strong>Artifact filtering:</strong> Selection bounding boxes, selection handles, margin guide lines, grid snapping points, and cursor boxes are stripped for a print-fidelity view.</li>
-        <li><strong>Dynamic theme sync:</strong> The window synchronizes its ambient backdrop to match the active Open Publisher theme palette.</li>
+      <li><strong>Live Mirroring Pipeline:</strong> Clones canvas updates (typing, image transforms, and layout geometry) into the tearaway window within milliseconds.</li>
+      <li><strong>Clean Artifact Filtering:</strong> Strips selection outlines, resize handles, margin guides, snap lines, and active caret markers automatically.</li>
+      <li><strong>Ambient Theme Sync:</strong> Matches the preview backdrop tint to your active Open Publisher UI theme palette.</li>
     </ul>
-</div></details>
+  </div>
+</details>
 </div>
 
 	
@@ -1561,11 +1652,11 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article active'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='index.html' class='bpress-nav-item-title'>Document Presentation Preview</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../drag-and-drop-desktop-import/index.html' class='bpress-nav-item-title'>Drag and Drop Photos and Files</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../desktop-system-fonts-proofing/index.html' class='bpress-nav-item-title'>Desktop System Fonts &amp; Proofing</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../external-file-watcher/index.html' class='bpress-nav-item-title'>Detecting External File Changes</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../external-file-watcher/index.html' class='bpress-nav-item-title'>Auto-Reloading Files Edited Outside OpenPublisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../the-clippy-assistant/index.html' class='bpress-nav-item-title'>The Clippy Assistant</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../nwjs-guest-webview-margin-compatibility-canvas-centering/index.html' class='bpress-nav-item-title'>Keeping Your Page Centered in the Desktop App</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../windows-xp-dedicated-desktop-client-port-architecture/index.html' class='bpress-nav-item-title'>Open Publisher Desktop Client for Windows XP</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../export-progress-ipc-broadcasting-taskbar-sync/index.html' class='bpress-nav-item-title'>Taskbar Progress Bar During Exports</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../export-progress-ipc-broadcasting-taskbar-sync/index.html' class='bpress-nav-item-title'>Seeing Export Progress on Your Taskbar &amp; Dock</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../desktop-maximize-button-helper/index.html' class='bpress-nav-item-title'>Window Maximize Helper for Small or Scaled Screens</a></span></li>
 		</ul>
 		</li>

@@ -1489,43 +1489,131 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>As you design a page, the top and left rulers highlight the exact span of whatever you selected, while a thin pointer line follows your mouse in real time with no lag.</p></div>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>As you design, the top and left rulers highlight the exact width and height of your selected object in teal-blue, while a crisp pointer line follows your mouse in real time with zero lag.</p>
+</div>
 
-<p>Whether you are placing a banner image, sizing a three-column text frame, or lining a logo up to a margin, the horizontal and vertical rulers help you check sizes and positions quickly. Starting in Version 5.7.10 <span class="opk-ver">v5.7.10</span>, both rulers stay accurately lined up, highlight multiple selected items together, and track your cursor smoothly.</p>
+<p>Lining up headlines, photos, and multi-column boxes is much easier when your rulers show live feedback. Since <span class="opk-ver">v5.7.10</span>, both rulers highlight single or multi-object selections accurately and track your cursor smoothly.</p>
 
-<figure style="margin: 24px 0; text-align: center;">
-<img src="https://download.openpublisher.app/images/tab_picture_tools_clipart.png" width="805" height="367" alt="The top and left rulers highlighting selected object coverage and live cursor hairlines" class="wp-image opub-styled-img aligncenter" data-opub-radius="16px" style="border-radius: 16px !important; box-shadow: 0 10px 26px -4px rgba(0, 118, 112, 0.22), 0 4px 10px rgba(0, 118, 112, 0.10) !important; border: 1px solid rgba(0, 118, 112, 0.35) !important;" data-opub-shadow="0 10px 26px -4px rgba(0, 118, 112, 0.22), 0 4px 10px rgba(0, 118, 112, 0.10)" data-opub-border="1px solid rgba(0, 118, 112, 0.35)">
-<figcaption style="margin-top: 8px; font-size: 0.88rem; color: #555;">The top and left rulers highlight exact object coverage while <code>1px</code> cursor hairlines follow the mouse in real time.</figcaption>
+<h3>Interactive Ruler Span &amp; Live Cursor Preview</h3>
+<p>Move your mouse across the mini page below (or click <strong>Move Box</strong>) to see how the top and left rulers highlight your selected box and track your cursor simultaneously:</p>
+
+<div id="opk-ruler-demo" style="margin:18px 0 26px;background:#f7fbfa;border:1px solid #bce5df;border-radius:10px;padding:18px;box-shadow:0 4px 14px rgba(0,118,112,0.06);">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+    <h4 style="margin:0;color:#007670;font-size:15.5px;"><i class="fas fa-ruler-combined" style="margin-right:6px;"></i>Live Ruler Span &amp; Cursor Tracker</h4>
+    <div style="display:inline-flex;gap:6px;align-items:center;">
+      <button type="button" id="opk-rl-move" style="border:1px solid #007670;background:#007670;color:#fff;border-radius:6px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer;">Move Selected Box</button>
+      <span id="opk-rl-coords" style="font-size:12px;font-weight:700;color:#005b57;background:#e4f3f0;padding:3px 10px;border-radius:14px;">Cursor: X 5.2 cm, Y 2.4 cm</span>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:28px 1fr;grid-template-rows:26px 190px;border:1px solid #9ccfc8;border-radius:6px;overflow:hidden;background:#e2e8f0;user-select:none;">
+    <div style="background:#d9ebe8;border-right:1px solid #9ccfc8;border-bottom:1px solid #9ccfc8;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#005b57;">cm</div>
+    <div id="opk-rl-h" style="position:relative;background:#f8fafc;border-bottom:1px solid #9ccfc8;overflow:hidden;">
+      <div id="opk-rl-span-h" style="position:absolute;top:0;bottom:0;background:rgba(37,99,235,0.22);border-left:2px solid #2563eb;border-right:2px solid #2563eb;transition:left .2s,width .2s;"></div>
+      <div id="opk-rl-cur-h" style="position:absolute;top:0;bottom:0;width:1.5px;background:#007670;left:45%;"></div>
+      <div style="position:absolute;inset:0;display:flex;justify-content:space-between;padding:2px 8px;font-size:10px;color:#64748b;pointer-events:none;">
+        <span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span>
+      </div>
+    </div>
+    <div id="opk-rl-v" style="position:relative;background:#f8fafc;border-right:1px solid #9ccfc8;overflow:hidden;">
+      <div id="opk-rl-span-v" style="position:absolute;left:0;right:0;background:rgba(37,99,235,0.22);border-top:2px solid #2563eb;border-bottom:2px solid #2563eb;transition:top .2s,height .2s;"></div>
+      <div id="opk-rl-cur-v" style="position:absolute;left:0;right:0;height:1.5px;background:#007670;top:40%;"></div>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:4px 0;text-align:center;font-size:9.5px;color:#64748b;pointer-events:none;">
+        <span>0</span><span>2</span><span>4</span><span>6</span>
+      </div>
+    </div>
+    <div id="opk-rl-stage" style="position:relative;background:#fff;cursor:crosshair;">
+      <div id="opk-rl-box" style="position:absolute;left:18%;top:22%;width:44%;height:48%;background:#e6f6f3;border:2px solid #007670;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#005b57;transition:left .2s,top .2s,width .2s,height .2s;">Selected Object</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function init(){
+    var root = document.getElementById('opk-ruler-demo');
+    if(!root) return;
+    var stage = document.getElementById('opk-rl-stage');
+    var box = document.getElementById('opk-rl-box');
+    var spanH = document.getElementById('opk-rl-span-h');
+    var spanV = document.getElementById('opk-rl-span-v');
+    var curH = document.getElementById('opk-rl-cur-h');
+    var curV = document.getElementById('opk-rl-cur-v');
+    var coords = document.getElementById('opk-rl-coords');
+    var moveBtn = document.getElementById('opk-rl-move');
+
+    var presets = [
+      { l:18, t:22, w:44, h:48 },
+      { l:42, t:14, w:46, h:38 },
+      { l:10, t:40, w:68, h:42 }
+    ];
+    var pIdx = 0;
+
+    function syncSpan(){
+      var p = presets[pIdx];
+      box.style.left = p.l + '%';
+      box.style.top = p.t + '%';
+      box.style.width = p.w + '%';
+      box.style.height = p.h + '%';
+      spanH.style.left = p.l + '%';
+      spanH.style.width = p.w + '%';
+      spanV.style.top = p.t + '%';
+      spanV.style.height = p.h + '%';
+    }
+
+    stage.addEventListener('mousemove', function(e){
+      var r = stage.getBoundingClientRect();
+      var px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      var py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      curH.style.left = (px * 100).toFixed(1) + '%';
+      curV.style.top = (py * 100).toFixed(1) + '%';
+      coords.textContent = 'Cursor: X ' + (px * 12).toFixed(1) + ' cm, Y ' + (py * 6).toFixed(1) + ' cm';
+    });
+
+    moveBtn.addEventListener('click', function(){
+      pIdx = (pIdx + 1) % presets.length;
+      syncSpan();
+    });
+
+    syncSpan();
+  }
+  if(document.readyState !== 'loading'){ init(); }
+  else { document.addEventListener('DOMContentLoaded', init); }
+})();
+</script>
+
+<figure style="text-align:center;margin:20px 0;">
+  <img src="https://download.openpublisher.app/images/tab_picture_tools_clipart.png" alt="Open Publisher top and left rulers highlighting selected object span and live cursor hairlines" style="max-width:100%;height:auto;border-radius:10px;box-shadow:0 6px 18px rgba(0,118,112,0.14);border:1px solid #bce5df;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">Both horizontal and vertical rulers light up around your active object while 1px cursor ticks track your pointer.</figcaption>
 </figure>
 
-<h3 class="western"><span style="color: #007670;">What you'll notice on the rulers</span></h3>
+<h3>What You See on Both Rulers</h3>
 <ul>
-<li><strong>Both rulers highlight your selection:</strong> Clicking an object lights up its exact width on the top ruler and its exact height on the left vertical ruler. (An older bug that sometimes kept the left ruler from highlighting has been fixed.)</li>
-<li><strong>Combined highlights for multiple items:</strong> Hold <kbd class="opk-kbd">Ctrl</kbd> or <kbd class="opk-kbd">Shift</kbd> while clicking to select several objects, and both rulers show the combined outer span covering everything selected.</li>
-<li><strong>Lighter highlight while dragging a selection box:</strong> When you drag a marquee box across the page to select items, the rulers show a softer <code>12%</code> tint with thin <code>1px</code> edges so you can tell an active drag apart from items that are already selected.</li>
-<li><strong>Live pointer hairline:</strong> As you move your mouse across the page, a <code>1px</code> theme-coloured hairline with a tiny <code>3px</code> triangle pointer along the inner edge of each ruler follows your exact position with zero lag.</li>
-<li><strong>Hides when not needed:</strong> The pointer lines hide automatically when your mouse leaves the workspace, when the window loses focus, or when you switch to <strong>Multi-Page Overview</strong>.</li>
+  <li><strong>Exact object span:</strong> Click any item to highlight its width on the top ruler and its height on the left ruler.</li>
+  <li><strong>Combined multi-select span:</strong> Hold <kbd class="opk-kbd">Ctrl</kbd> (<kbd class="opk-kbd">Cmd</kbd> on Mac) and click several items to see the combined outer span of everything selected.</li>
+  <li><strong>Soft drag-box tint:</strong> While dragging a selection box, the rulers show a lighter 12% tint so you can tell active drags apart from selected items.</li>
+  <li><strong>Lag-free cursor hairline:</strong> A thin 1px line with a small 3px pointer triangle glides smoothly along both rulers, hiding automatically when you leave the page or open Multi-Page Overview.</li>
 </ul>
 
-<h3 class="western"><span style="color: #007670;">Deleting guides and switching ruler units</span></h3>
-<p>Working with guides and measurement units on the rulers is cleaner too:</p>
-<ul>
-<li><strong>Drag guides back to delete them:</strong> Dragging an existing guide back onto either the top or left ruler deletes it cleanly instead of sticking to the edge of the paper.</li>
-<li><strong>Switch units without ghost guides:</strong> Right-clicking a ruler to change measurement units (<strong>Inches</strong>, <strong>Centimeters</strong>, <strong>Millimeters</strong>, <strong>Points</strong>, or <strong>Pixels</strong>) no longer creates accidental ghost guides.</li>
-</ul>
-
-<div class="opk-tip"><span class="opk-label">Tip</span><p>You can right-click anywhere on the horizontal or vertical ruler to switch between Inches, Centimeters, Millimeters, Points, and Pixels.</p></div>
-
-<details class="opk-tech"><summary>Technical details <span>DOM ruler nesting and compositor cursor tracking</span></summary>
-<div class="opk-tech-body">
-<ul>
-<li><strong>Direct Ruler Nesting (<span class="opk-ver">v5.7.10</span>):</strong> Selection and cursor markers are injected directly into <code>#ruler-h</code> and <code>#ruler-v</code> instead of detached body overlays. Because the rulers use <code>overflow: hidden</code>, marker coordinates map as <code>targetRect - rulerRect</code> without manual clamping math.</li>
-<li><strong>Independent Vertical Marker State:</strong> Resolved a legacy bug where a shared visibility cache key between horizontal and vertical markers stopped the left vertical ruler from highlighting selected objects. Both rulers now update independently.</li>
-<li><strong>Marquee Class:</strong> Drag-selection spans apply <code>.is-marquee</code> (a <code>12%</code> tint with <code>1px</code> border edges) to distinguish marquee drags from committed selections.</li>
-<li><strong>Zero Layout Reads During Mousemove:</strong> Geometry for rulers, viewport, and canvas is sampled and cached once per animation frame (<code>requestAnimationFrame</code>), so <code>mousemove</code> handlers execute zero layout reads.</li>
-<li><strong>GPU Compositor Positioning:</strong> The <code>1px</code> hairline and <code>3px</code> triangular pointer pip are positioned via <code>transform: translate3d(...)</code> with <code>will-change: transform</code> and <code>transition: none</code> so updates render immediately on the GPU.</li>
-</ul>
+<h3>Quick Ruler Tips</h3>
+<div class="opk-steps">
+  <ol class="opk-ol">
+    <li><strong>Switch units anytime:</strong> Right-click either ruler to pick <strong>Inches</strong>, <strong>Centimeters</strong>, <strong>Millimeters</strong>, <strong>Points</strong>, or <strong>Pixels</strong> without creating stray guides.</li>
+    <li><strong>Drop a custom guide:</strong> Click inside either ruler and drag straight onto your page to drop an alignment guide.</li>
+    <li><strong>Delete a guide cleanly:</strong> Drag any unwanted guide straight back onto the top or left ruler to remove it.</li>
+  </ol>
 </div>
+
+<details class="opk-tech">
+  <summary>Technical details <span>DOM ruler nesting and GPU compositor cursor tracking</span></summary>
+  <div class="opk-tech-body">
+    <ul>
+      <li><strong>Direct Ruler Nesting (<span class="opk-ver">v5.7.10</span>):</strong> Markers live directly inside <code>#ruler-h</code> and <code>#ruler-v</code> (using <code>overflow: hidden</code>) so coordinates map cleanly as <code>targetRect - rulerRect</code>.</li>
+      <li><strong>Independent Vertical Marker State:</strong> Fixed a legacy shared visibility key so the vertical ruler always updates independently of the horizontal ruler.</li>
+      <li><strong>Zero Layout Reads on Mousemove:</strong> Ruler bounds are cached per animation frame (<code>requestAnimationFrame</code>) and markers position via <code>transform: translate3d(...)</code> with <code>will-change: transform</code>.</li>
+    </ul>
+  </div>
 </details>
 </div>
 
@@ -1560,11 +1648,11 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/document-presentation-preview/index.html' class='bpress-nav-item-title'>Document Presentation Preview</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/drag-and-drop-desktop-import/index.html' class='bpress-nav-item-title'>Drag and Drop Photos and Files</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/desktop-system-fonts-proofing/index.html' class='bpress-nav-item-title'>Desktop System Fonts &amp; Proofing</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/external-file-watcher/index.html' class='bpress-nav-item-title'>Detecting External File Changes</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/external-file-watcher/index.html' class='bpress-nav-item-title'>Auto-Reloading Files Edited Outside OpenPublisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/the-clippy-assistant/index.html' class='bpress-nav-item-title'>The Clippy Assistant</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/nwjs-guest-webview-margin-compatibility-canvas-centering/index.html' class='bpress-nav-item-title'>Keeping Your Page Centered in the Desktop App</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/windows-xp-dedicated-desktop-client-port-architecture/index.html' class='bpress-nav-item-title'>Open Publisher Desktop Client for Windows XP</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/export-progress-ipc-broadcasting-taskbar-sync/index.html' class='bpress-nav-item-title'>Taskbar Progress Bar During Exports</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/export-progress-ipc-broadcasting-taskbar-sync/index.html' class='bpress-nav-item-title'>Seeing Export Progress on Your Taskbar &amp; Dock</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/desktop-maximize-button-helper/index.html' class='bpress-nav-item-title'>Window Maximize Helper for Small or Scaled Screens</a></span></li>
 		</ul>
 		</li>

@@ -1492,190 +1492,224 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>Open Publisher includes a built-in Charts &amp; Graphs Studio that lets you turn numbers into clean, print-ready charts right on your page. You can pick from nine chart styles, paste data straight from a spreadsheet, customize colors, and resize your chart without losing sharpness.</p></div>
-
-<div style="text-align: center; margin: 24px 0 28px 0;">
-  <img src="https://github.com/user-attachments/assets/dd7ff7fe-9e1b-4438-817a-995d184a180d" alt="Charts &amp; Graphs Studio" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); border: 1px solid #d1d5db;" />
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>Turn numbers into crisp, print-ready charts right inside Open Publisher. Choose from <strong>9 chart styles</strong>, paste rows straight from Excel or Google Sheets, pick custom brand colors, and resize without ever losing sharpness.</p>
 </div>
 
-<p>Whether you are putting together a club budget, a school newsletter, or an annual report, charts help readers spot trends at a glance. Every chart you build in the <strong>Charts &amp; Graphs Studio</strong> is drawn as a crisp <span class="opk-term" tabindex="0" data-def="Scalable Vector Graphics: math-based shapes that stay sharp at any size instead of turning blurry like a photo">SVG</span> graphic directly on your page. That means it stays razor-sharp no matter how far you zoom in, and looks clean at <span class="opk-term" tabindex="0" data-def="Dots Per Inch: how many tiny dots of ink fit in one inch on paper">300 DPI</span> when you print or export a PDF.</p>
+<p>Charts make club budgets, school surveys, and annual reports easy to understand at a glance. Every chart is drawn as crisp <span class="opk-term" tabindex="0" data-def="Scalable Vector Graphics: math-based shapes that stay sharp at any size">SVG</span> artwork directly inside Open Publisher, so it works offline and prints cleanly at high resolution.</p>
 
-<div class="opk-note"><span class="opk-label">Good to know</span><p>Open Publisher draws every chart on its own without relying on external charting add-ons, so charts appear right away on your page and work reliably even when you are offline.</p></div>
+<figure style="text-align:center;margin:22px 0;">
+  <img src="../../../assets/screenshots/op-ChartsAndGraphsStudio.webp" alt="Open Publisher Charts and Graphs Studio showing Pie, Donut, and Column charts on canvas with the 9-type Insert Pie Chart or Graph dialog and live Semi-Circle Gauge preview" style="max-width:100%;height:auto;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.14);border:1px solid #d2eae4;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">Build Pie, Donut, Column, Bar, Line, Area, Gauge, Stacked, or Radar charts with live preview and one-click CSV/TSV paste.</figcaption>
+</figure>
 
+<h3>Try the Live Mini Chart Preview</h3>
+<p>Switch between <strong>Bar</strong>, <strong>Pie</strong>, and <strong>Line</strong> below and tap the <strong>+ / -</strong> buttons to watch the vector chart update in real time:</p>
+
+<div id="opk-chart-demo" style="margin:18px 0 26px;background:#f7fbfa;border:1px solid #bce5df;border-radius:10px;padding:18px;box-shadow:0 4px 14px rgba(0,118,112,0.06);">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+    <h4 style="margin:0;color:#007670;font-size:15.5px;"><i class="fas fa-chart-pie" style="margin-right:6px;"></i>Interactive Vector Chart Preview</h4>
+    <div style="display:inline-flex;background:#e4f3f0;padding:3px;border-radius:7px;gap:4px;">
+      <button type="button" data-ch-type="bar" style="border:0;border-radius:5px;padding:4px 11px;font-weight:700;font-size:12px;cursor:pointer;background:#007670;color:#fff;">Bar Chart</button>
+      <button type="button" data-ch-type="pie" style="border:0;border-radius:5px;padding:4px 11px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#005b57;">Pie Chart</button>
+      <button type="button" data-ch-type="line" style="border:0;border-radius:5px;padding:4px 11px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#005b57;">Line Graph</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:center;">
+    <div style="background:#fff;border:1px solid #cde7e2;border-radius:8px;padding:12px;text-align:center;">
+      <svg id="opk-chart-svg" viewBox="0 0 280 180" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto;"></svg>
+    </div>
+    <div id="opk-chart-controls" style="display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+</div>
+<script>
+(function(){
+  function init(){
+    var root = document.getElementById('opk-chart-demo');
+    if(!root) return;
+    var svg = document.getElementById('opk-chart-svg');
+    var ctrlBox = document.getElementById('opk-chart-controls');
+    var typeBtns = root.querySelectorAll('[data-ch-type]');
+
+    var data = [
+      { label: 'Product A', val: 40, color: '#00897b' },
+      { label: 'Product B', val: 28, color: '#2563eb' },
+      { label: 'Product C', val: 18, color: '#d97706' },
+      { label: 'Product D', val: 14, color: '#db2777' }
+    ];
+    var chartType = 'bar';
+
+    function renderControls(){
+      ctrlBox.innerHTML = '';
+      data.forEach(function(item, idx){
+        var row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #d2eae4;border-radius:7px;padding:7px 10px;font-size:13px;';
+        row.innerHTML =
+          '<span style="display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#1e293b;">' +
+            '<span style="width:12px;height:12px;border-radius:3px;background:' + item.color + ';display:inline-block;"></span>' +
+            item.label +
+          '</span>' +
+          '<span style="display:inline-flex;align-items:center;gap:6px;">' +
+            '<button type="button" data-idx="' + idx + '" data-delta="-5" style="width:24px;height:24px;border-radius:5px;border:1px solid #bce5df;background:#f0f9f7;color:#007670;font-weight:700;cursor:pointer;">-</button>' +
+            '<strong style="min-width:26px;text-align:center;color:#005b57;">' + item.val + '</strong>' +
+            '<button type="button" data-idx="' + idx + '" data-delta="5" style="width:24px;height:24px;border-radius:5px;border:1px solid #bce5df;background:#f0f9f7;color:#007670;font-weight:700;cursor:pointer;">+</button>' +
+          '</span>';
+        ctrlBox.appendChild(row);
+      });
+      ctrlBox.querySelectorAll('button[data-idx]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var i = parseInt(btn.getAttribute('data-idx'), 10);
+          var d = parseInt(btn.getAttribute('data-delta'), 10);
+          data[i].val = Math.max(5, Math.min(80, data[i].val + d));
+          renderAll();
+        });
+      });
+    }
+
+    function renderSvg(){
+      var maxV = Math.max.apply(null, data.map(function(x){ return x.val; }));
+      var total = data.reduce(function(a, b){ return a + b.val; }, 0);
+      var out = '';
+      if(chartType === 'bar'){
+        out += '<line x1="26" y1="150" x2="262" y2="150" stroke="#cbd5e1" stroke-width="1.5"/>';
+        data.forEach(function(item, i){
+          var h = Math.round((item.val / Math.max(maxV, 1)) * 112);
+          var x = 42 + i * 56;
+          var y = 150 - h;
+          out += '<rect x="' + x + '" y="' + y + '" width="36" height="' + h + '" rx="5" fill="' + item.color + '"/>';
+          out += '<text x="' + (x + 18) + '" y="' + (y - 6) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">' + item.val + '</text>';
+          out += '<text x="' + (x + 18) + '" y="166" text-anchor="middle" font-size="10" fill="#475569">' + item.label.replace('Product ','P-') + '</text>';
+        });
+      } else if(chartType === 'pie'){
+        var cx = 140, cy = 90, r = 68;
+        var angle = -Math.PI / 2;
+        data.forEach(function(item){
+          var slice = (item.val / total) * Math.PI * 2;
+          var x1 = cx + r * Math.cos(angle);
+          var y1 = cy + r * Math.sin(angle);
+          var end = angle + slice;
+          var x2 = cx + r * Math.cos(end);
+          var y2 = cy + r * Math.sin(end);
+          var large = slice > Math.PI ? 1 : 0;
+          out += '<path d="M' + cx + ',' + cy + ' L' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' A' + r + ',' + r + ' 0 ' + large + ',1 ' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' Z" fill="' + item.color + '" stroke="#fff" stroke-width="2"/>';
+          var mid = angle + slice / 2;
+          var lx = cx + (r * 0.62) * Math.cos(mid);
+          var ly = cy + (r * 0.62) * Math.sin(mid) + 4;
+          var pct = Math.round((item.val / total) * 100);
+          out += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">' + pct + '%</text>';
+          angle = end;
+        });
+      } else {
+        out += '<line x1="26" y1="150" x2="262" y2="150" stroke="#cbd5e1" stroke-width="1.5"/>';
+        var pts = [];
+        data.forEach(function(item, i){
+          var x = 50 + i * 62;
+          var y = 148 - Math.round((item.val / Math.max(maxV, 1)) * 108);
+          pts.push(x + ',' + y);
+        });
+        out += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#007670" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+        data.forEach(function(item, i){
+          var x = 50 + i * 62;
+          var y = 148 - Math.round((item.val / Math.max(maxV, 1)) * 108);
+          out += '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + item.color + '" stroke="#fff" stroke-width="2"/>';
+          out += '<text x="' + x + '" y="' + (y - 10) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">' + item.val + '</text>';
+          out += '<text x="' + x + '" y="166" text-anchor="middle" font-size="10" fill="#475569">' + item.label.replace('Product ','P-') + '</text>';
+        });
+      }
+      svg.innerHTML = out;
+    }
+
+    function renderAll(){
+      typeBtns.forEach(function(b){
+        var act = (b.getAttribute('data-ch-type') === chartType);
+        b.style.background = act ? '#007670' : 'transparent';
+        b.style.color = act ? '#fff' : '#005b57';
+      });
+      renderControls();
+      renderSvg();
+    }
+
+    typeBtns.forEach(function(b){
+      b.addEventListener('click', function(){ chartType = b.getAttribute('data-ch-type'); renderAll(); });
+    });
+    renderAll();
+  }
+  if(document.readyState !== 'loading'){ init(); }
+  else { document.addEventListener('DOMContentLoaded', init); }
+})();
+</script>
+
+<h3>How to Add a Chart to Your Page</h3>
 <div class="opk-steps">
-  <h3 class="western"><span style="color: #007670;">How to add a chart to your page</span></h3>
   <ol class="opk-ol">
-    <li>Open the <strong>Insert</strong> tab on the top ribbon and click <strong>Chart</strong> (or right-click anywhere on the canvas and choose <em>Chart or Graph...</em>).</li>
-    <li>In the <strong>Left Panel</strong> of the Chart Studio window, pick one of the nine chart styles.</li>
-    <li>In the <strong>Center Panel</strong>, type your chart title, edit your labels and numbers, and choose whether to show the legend and value labels.</li>
-    <li>Watch your chart update live in the <strong>Right Panel</strong> as you type, then add it to your page when it looks right.</li>
+    <li><strong>Open Chart Studio:</strong> Click <strong>Insert &gt; Chart</strong> on the top Ribbon, or right-click empty paper and choose <strong>Chart or Graph...</strong>.</li>
+    <li><strong>Pick a style on the left:</strong> Choose any of the 9 chart types, from Pie and Donut to Stacked Column and Radar.</li>
+    <li><strong>Enter your labels and numbers:</strong> Type a chart title, fill in your rows, and check <strong>Show Legend</strong> or <strong>Show Data Labels</strong>.</li>
+    <li><strong>Adjust colors and click OK:</strong> Click any row's color box to match your brand, check the Live Preview on the right, and click <strong>OK</strong>.</li>
   </ol>
 </div>
 
-<h3 class="western"><span style="color: #007670;">Nine chart styles you can choose from</span></h3>
-<p>Pick the layout that best fits the story your numbers tell:</p>
-
-<div style="overflow-x: auto; margin: 20px 0;">
-<table style="width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
-<thead>
-<tr style="background-color: #007670; color: #ffffff;">
-<th style="padding: 10px 14px; border: 1px solid #005a55;">Chart style</th>
-<th style="padding: 10px 14px; border: 1px solid #005a55;">What it looks like</th>
-<th style="padding: 10px 14px; border: 1px solid #005a55;">Best used for</th>
-<th style="padding: 10px 14px; border: 1px solid #005a55;">What you can customize</th>
-</tr>
-</thead>
-<tbody>
-<tr style="background-color: #f9fbfb;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Pie Chart</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Full 360-degree circle split into wedges</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Market share, demographic breakdowns, budget shares</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Percentage callouts, outer legends, custom slice colors</td>
-</tr>
-<tr style="background-color: #ffffff;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Donut Chart</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Hollow ring with an open center cutout</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">KPI dashboards, portfolio summaries, ratio displays</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Center grand total number, gaps between slices, labels</td>
-</tr>
-<tr style="background-color: #f9fbfb;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Vertical Column Graph</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Upright bars with rounded top corners</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Quarterly earnings, monthly revenue, year-over-year comparisons</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Y-axis scale markers, dashed gridlines, value labels above bars</td>
-</tr>
-<tr style="background-color: #ffffff;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Horizontal Bar Graph</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Sideways bars with category names on the left</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Survey rankings, multi-category comparisons, lead generation</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Value readouts at bar ends, custom category text sizes</td>
-</tr>
-<tr style="background-color: #f9fbfb;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Line Graph</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Connected line with circular dots at each point</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Changes over time, stock trends, steady growth</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Point value markers, line thickness, subtle gradient shading</td>
-</tr>
-<tr style="background-color: #ffffff;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Area Chart</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Shaded mountain shape below a line</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Running totals, traffic growth, resource usage</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Multi-stop gradient fill, vertex callout dots</td>
-</tr>
-<tr style="background-color: #f9fbfb;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Semi-Circle Gauge</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">180-degree half-circle arch from 9 to 3 o'clock</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Goal progress, satisfaction ratings, speedometer readouts</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Sized segment arcs, large central number, guide lines</td>
-</tr>
-<tr style="background-color: #ffffff;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Stacked Column</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Colored blocks stacked bottom-to-top inside each bar</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">How parts add up to a whole, department budgets</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">0% to 100% gridlines, percentage readouts per segment</td>
-</tr>
-<tr style="background-color: #f9fbfb;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Radar / Spider Web</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Rings shaped like a web with spoke lines from the center</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Skill assessments, feature comparisons, multi-topic reviews</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">See-through filled shape, corner dots, outer labels</td>
-</tr>
-</tbody>
-</table>
+<h3>9 Built-In Chart Styles</h3>
+<div style="overflow-x:auto;margin:14px 0 22px;">
+  <table style="width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid #d2eae4;">
+    <thead>
+      <tr style="background:#007670;color:#fff;">
+        <th style="padding:10px 14px;text-align:left;color:#fff !important;border:1px solid #005b57;">Chart Type</th>
+        <th style="padding:10px 14px;text-align:left;color:#fff !important;border:1px solid #005b57;">Best Used For</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:9px 14px;border:1px solid #e0eeec;font-weight:700;">Pie Chart</td><td style="padding:9px 14px;border:1px solid #e0eeec;">Budget slices, market shares, and quick percentage splits.</td></tr>
+      <tr style="background:#f7fbfa;"><td style="padding:9px 14px;border:1px solid #e0eeec;font-weight:700;">Donut Chart</td><td style="padding:9px 14px;border:1px solid #e0eeec;">KPI summaries with a bold grand total right in the center ring.</td></tr>
+      <tr><td style="padding:9px 14px;border:1px solid #e0eeec;font-weight:700;">Vertical Column</td><td style="padding:9px 14px;border:1px solid #e0eeec;">Monthly sales, quarterly fundraising, or yearly comparisons.</td></tr>
+      <tr style="background:#f7fbfa;"><td style="padding:9px 14px;border:1px solid #e0eeec;font-weight:700;">Horizontal Bar</td><td style="padding:9px 14px;border:1px solid #e0eeec;">Survey rankings or categories with longer names on the left.</td></tr>
+      <tr><td style="padding:9px 14px;border:1px solid #e0eeec;font-weight:700;">Line Graph</td><td style="padding:9px 14px;border:1px solid #e0eeec;">Growth and trends tracked steadily over weeks or months.</td></tr>
+      <tr style="background:#f7fbfa;"><td style="padding:9px 14px;border:1px solid #e0eeec;font-weight:700;">Area Chart</td><td style="padding:9px 14px;border:1px solid #e0eeec;">Running totals and volume growth with soft gradient shading.</td></tr>
+      <tr><td style="padding:9px 14px;border:1px solid #e0eeec;font-weight:700;">Semi-Circle Gauge</td><td style="padding:9px 14px;border:1px solid #e0eeec;">Fundraising goals, satisfaction scores, and speedometer readouts.</td></tr>
+      <tr style="background:#f7fbfa;"><td style="padding:9px 14px;border:1px solid #e0eeec;font-weight:700;">Stacked Column</td><td style="padding:9px 14px;border:1px solid #e0eeec;">Showing how several parts add up to 100% inside one bar.</td></tr>
+      <tr><td style="padding:9px 14px;border:1px solid #e0eeec;font-weight:700;">Radar / Spider</td><td style="padding:9px 14px;border:1px solid #e0eeec;">Comparing skills, product ratings, or team scores across topics.</td></tr>
+    </tbody>
+  </table>
 </div>
 
-<h3 class="western"><span style="color: #007670;">Inside the three-panel Chart Studio</span></h3>
-<p>All controls sit side by side in one wide window with no horizontal scrolling, so you can see your numbers and your finished chart at the same time:</p>
-<ul>
-  <li><strong>Left Panel (Chart Selector &amp; Importer):</strong> Browse the nine chart styles with preview icons, or open the quick-paste importer to bring in data from a spreadsheet.</li>
-  <li><strong>Center Panel (Data Grid Editor):</strong> Set your chart title, switch the legend or value labels on and off, and edit each row. Every row gives you a color swatch, a category name box, a number stepper, and a delete button.</li>
-  <li><strong>Right Panel (Live Preview):</strong> Shows an exact <span class="opk-term" tabindex="0" data-def="What You See Is What You Get: the preview matches what will appear on your page">WYSIWYG</span> preview that updates the moment you change a number, add a row, or pick a new color.</li>
-</ul>
-
-<h3 class="western"><span style="color: #007670;">Adjusting numbers quickly</span></h3>
-<p>Each number box in the data grid includes small teal up and down arrows (matching the font size picker on the ribbon) so you can nudge values without retyping:</p>
-
-<div style="overflow-x: auto; margin: 20px 0;">
-<table style="width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
-<thead>
-<tr style="background-color: #007670; color: #ffffff;">
-<th style="padding: 10px 14px; border: 1px solid #005a55;">What you do</th>
-<th style="padding: 10px 14px; border: 1px solid #005a55;">How the number changes</th>
-<th style="padding: 10px 14px; border: 1px solid #005a55;">When it helps</th>
-</tr>
-</thead>
-<tbody>
-<tr style="background-color: #f9fbfb;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Click up or down arrow once</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Changes the value by +1 or -1</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Small, exact adjustments</td>
-</tr>
-<tr style="background-color: #ffffff;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;"><kbd class="opk-kbd">Shift</kbd> + Click arrow</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Changes the value by +5 or -5</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Jumping between larger figures quickly</td>
-</tr>
-<tr style="background-color: #f9fbfb;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Press and hold an arrow</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Starts spinning faster after a 250ms hold</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Changing large numbers without clicking repeatedly</td>
-</tr>
-<tr style="background-color: #ffffff;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Keyboard <kbd class="opk-kbd">Up</kbd> / <kbd class="opk-kbd">Down</kbd> arrows</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Adjusts the selected box (+1/-1, or +5/-5 with <kbd class="opk-kbd">Shift</kbd>)</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Fast entry without leaving the keyboard</td>
-</tr>
-<tr style="background-color: #f9fbfb;">
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Type directly into the box</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Accepts any number you type</td>
-<td style="padding: 9px 14px; border: 1px solid #e2e8f0;">Replacing a value all at once</td>
-</tr>
-</tbody>
-</table>
+<h3>Pasting Spreadsheet Data &amp; Custom Brand Colors</h3>
+<div class="opk-cols">
+  <div class="opk-card">
+    <h4>Paste from Excel or Sheets</h4>
+    <p>Copy your rows from Excel, Google Sheets, or Calc. Click <strong>Paste CSV / TSV</strong> in the bottom-left of Chart Studio to fill every row automatically.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Quick Number Arrows</h4>
+    <p>Click the teal arrows to nudge by <code>1</code>, hold <kbd class="opk-kbd">Shift</kbd> + Click to jump by <code>5</code>, or press and hold to spin rapidly.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Custom Slice Colors</h4>
+    <p>Click any row's color square (<span class="opk-ver">v5.18.5</span>) to pick theme colors or enter exact Hex/RGB brand codes. Colors save right inside your file.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Double-Click to Edit Later</h4>
+    <p>Need to update next month's numbers? Double-click any chart on your page to reopen Chart Studio with all your saved rows ready to edit.</p>
+  </div>
 </div>
 
-<div class="opk-steps">
-  <h3 class="western"><span style="color: #007670;">How to paste data from a spreadsheet</span></h3>
-  <ol class="opk-ol">
-    <li>Copy your rows of labels and numbers from Microsoft Excel, Google Sheets, or LibreOffice Calc.</li>
-    <li>In the Left Panel of Chart Studio, click <strong>Import CSV / TSV</strong>.</li>
-    <li>Paste your comma-separated or tab-separated rows into the prompt. Open Publisher reads the category names and numbers straight into the editor table.</li>
-  </ol>
-</div>
-
-<h3 class="western"><span style="color: #007670;">Picking custom brand colors</span> <span class="opk-ver">v5.18.5</span></h3>
-<p>If your newsletter, club, or business uses specific brand colors, you do not have to stick with default palettes. Since OpenPublisher <span class="opk-ver">v5.18.5</span>, you can pick exact colors for every slice or bar right inside the data editor:</p>
-
-<div style="text-align: center; margin: 30px 0;">
-	<img src="https://github.com/user-attachments/assets/cdd137f0-187c-472d-98e8-e73bac8feb4f" alt="Chart Studio Custom Color Picker Integration in OpenPublisher v5.18.5" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); border: 1px solid #d2eae4;" />
-	<p style="font-size: 13.5px; color: #666; margin-top: 8px; font-style: italic;">The Custom Color Picker inside the Charts &amp; Graphs Studio data editor in OpenPublisher v5.18.5.</p>
-</div>
-
-<ul>
-  <li><strong>Pick per slice or per bar:</strong> Click the color swatch beside any row in the data table to choose from theme colors or type in exact <span class="opk-term" tabindex="0" data-def="Six-character color codes like #007670 used on the web and in design tools">Hex</span> or <span class="opk-term" tabindex="0" data-def="Red, Green, and Blue color numbers from 0 to 255">RGB</span> values.</li>
-  <li><strong>Instant preview:</strong> Pie wedges, donut rings, and bar columns update on screen as you drag the color sliders.</li>
-  <li><strong>Saved with your document:</strong> Your custom hues are saved inside your document file, so the chart looks the same whenever you reopen it.</li>
-</ul>
-
-<h3 class="western"><span style="color: #007670;">Moving, resizing, and editing charts on your page</span></h3>
-<p>Once a chart is on your page, it works just like any other shape or picture:</p>
-<ul>
-  <li><strong>Resize and rotate freely:</strong> Drag any corner or edge handle to resize or rotate your chart. Because it is vector artwork, lines stay crisp and text stays balanced at any size.</li>
-  <li><strong>Snap cleanly into place:</strong> Charts automatically line up with margin guides, column guides, ruler guides, and nearby objects on the page.</li>
-  <li><strong>Double-click to update numbers:</strong> Need to fix a typo or update next month's figures? Double-click any chart on the page to reopen Chart Studio with your current data already loaded.</li>
-  <li><strong>Undo mistakes anytime:</strong> Adding a chart, changing numbers, or moving it on the page all support full undo and redo, so pressing <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Z</kbd> steps back immediately.</li>
-</ul>
+<figure style="text-align:center;margin:20px 0;">
+  <img src="https://github.com/user-attachments/assets/cdd137f0-187c-472d-98e8-e73bac8feb4f" alt="Custom Color Picker inside Open Publisher Charts Studio data editor" style="max-width:100%;height:auto;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,0.12);border:1px solid #d2eae4;" />
+  <figcaption style="font-size:13px;color:#5b6b69;margin-top:8px;font-style:italic;">Click any row's color box to open the built-in Custom Color Picker for exact brand shades.</figcaption>
+</figure>
 
 <details class="opk-tech">
-  <summary>Technical details <span>architecture, selectors, serialization, and internals</span></summary>
+  <summary>Technical details <span>zero-dependency SVG renderer, modal API, and serialization</span></summary>
   <div class="opk-tech-body">
     <ul>
-      <li><strong>Zero-Dependency SVG Rendering:</strong> Unlike web tools that bundle Chart.js or D3, Open Publisher generates native mathematical SVG elements (radial 360-degree wedges, hollow cutout arcs, rounded column caps, polyline vertex circles, multi-stop area gradients, 180-degree gauge arches, stacked 0% to 100% segments, and polygonal radar webs) for zero bundle bloat, instant canvas rendering, offline reliability, and crisp output at 300 DPI.</li>
-      <li><strong>Modal &amp; Layout:</strong> Triggered via <code>window.showChartModal()</code> from <strong>Insert &gt; Chart</strong> or canvas context menu (<em>Chart or Graph...</em>). Uses an expanded <code>980px</code> zero-scrollbar three-panel layout with FontAwesome category badges and a live WYSIWYG SVG preview.</li>
-      <li><strong>Number Steppers:</strong> Built with <code>.chart-modern-spinner</code> controls styled with teal stacked chevrons. Supports +1/-1 single click, +5/-5 <code>Shift</code>+click, accelerated continuous spin after <code>250ms</code> long press, keyboard Up/Down arrows (+1/-1; Shift: +5/-5), and raw numeric input.</li>
-      <li><strong>Canvas Element &amp; History:</strong> Charts mount as <code>.pub-element[data-type="chart"]</code> nodes. Insertions, dataset updates, and transforms call <code>pushHistory()</code> for <code>Ctrl+Z</code> undo/redo.</li>
-      <li><strong>Serialization:</strong> Full chart configuration and custom Hex/RGB per-row colors persist in the <code>data-chart-config</code> attribute and publication XML/JSON manifest across page switches, auto-saves, and <code>.opub</code> file exports.</li>
+      <li><strong>Native SVG Rendering:</strong> Open Publisher builds every chart directly with mathematical SVG paths (zero third-party charting bundles), ensuring offline reliability and crisp 384 DPI print/PDF quality.</li>
+      <li><strong>Modal &amp; Steppers:</strong> Opened via <code>window.showChartModal()</code> in a wide <code>980px</code> three-panel dialog. <code>.chart-modern-spinner</code> inputs support +1/-1 clicks, +5/-5 <code>Shift</code>+clicks, <code>250ms</code> hold acceleration, and keyboard arrows.</li>
+      <li><strong>Canvas Persistence:</strong> Charts mount as <code>.pub-element[data-type="chart"]</code> with full undo/redo via <code>pushHistory()</code> and save complete datasets and Hex/RGB colors inside <code>data-chart-config</code>.</li>
     </ul>
+    <figure style="text-align:center;margin:12px 0 4px;">
+      <img src="https://github.com/user-attachments/assets/dd7ff7fe-9e1b-4438-817a-995d184a180d" alt="Charts and Graphs Studio release banner" style="max-width:100%;height:auto;border-radius:6px;border:1px solid #d2eae4;" />
+    </figure>
   </div>
 </details>
 </div>
@@ -1711,11 +1745,11 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/document-presentation-preview/index.html' class='bpress-nav-item-title'>Document Presentation Preview</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/drag-and-drop-desktop-import/index.html' class='bpress-nav-item-title'>Drag and Drop Photos and Files</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/desktop-system-fonts-proofing/index.html' class='bpress-nav-item-title'>Desktop System Fonts &amp; Proofing</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/external-file-watcher/index.html' class='bpress-nav-item-title'>Detecting External File Changes</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/external-file-watcher/index.html' class='bpress-nav-item-title'>Auto-Reloading Files Edited Outside OpenPublisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/the-clippy-assistant/index.html' class='bpress-nav-item-title'>The Clippy Assistant</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/nwjs-guest-webview-margin-compatibility-canvas-centering/index.html' class='bpress-nav-item-title'>Keeping Your Page Centered in the Desktop App</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/windows-xp-dedicated-desktop-client-port-architecture/index.html' class='bpress-nav-item-title'>Open Publisher Desktop Client for Windows XP</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/export-progress-ipc-broadcasting-taskbar-sync/index.html' class='bpress-nav-item-title'>Taskbar Progress Bar During Exports</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/export-progress-ipc-broadcasting-taskbar-sync/index.html' class='bpress-nav-item-title'>Seeing Export Progress on Your Taskbar &amp; Dock</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/desktop-maximize-button-helper/index.html' class='bpress-nav-item-title'>Window Maximize Helper for Small or Scaled Screens</a></span></li>
 		</ul>
 		</li>

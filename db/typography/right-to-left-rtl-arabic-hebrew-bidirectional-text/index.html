@@ -1492,139 +1492,177 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>OpenPublisher supports right-to-left languages like Arabic, Hebrew, Persian, and Urdu right out of the box. Just start typing, and your text flows from right to left with connected letters, vowel marks, and mixed English words or numbers in the right order.</p></div>
-<style>
-html.opub-in-app .opub-web-only-cta { display: none !important; }
-.opub-hero-box { background: linear-gradient(135deg, #f0fdfa 0%, #e6fffa 100%); border: 2px solid #007670; border-radius: 10px; padding: 24px 28px; margin: 22px 0 28px 0; box-shadow: 0 6px 20px rgba(0, 118, 112, 0.08); }
-.opub-cta-btn { display: inline-block; background: #007670; color: #ffffff !important; font-weight: 700; padding: 11px 22px; border-radius: 6px; text-decoration: none !important; margin: 6px 10px 6px 0; font-size: 14px; }
-.opub-rtl-demo { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-.opub-faq-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin-bottom: 14px; }
-</style>
-<div>
-<p>If you make newsletters, flyers, or bulletins in <strong>Arabic, Hebrew, Persian (Farsi), Urdu, Pashto, Kurmanji/Sorani, Syriac, or Yiddish</strong>, you should not have to buy a special regional version of your software. Many publishing tools only work well for left-to-right languages, or they break connected letters apart. OpenPublisher includes built-in <span class="opk-term" tabindex="0" data-def="Text that flows from the right side of the page toward the left, such as Arabic and Hebrew">Right-to-Left (RTL)</span> and <span class="opk-term" tabindex="0" data-def="Mixing right-to-left and left-to-right text in the same line, such as an Arabic sentence with an English website address">Bidirectional (BiDi)</span> text support in every copy, with no extra setup.</p>
-
-<div class="opk-facts">
-<div class="opk-fact"><b>No setup</b><span>works out of the box</span></div>
-<div class="opk-fact"><b>100+ presets</b><span>ready for RTL text</span></div>
-<div class="opk-fact"><b>300 DPI</b><span>crisp print and PDF export</span></div>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>Type <strong>Arabic, Hebrew, Persian, or Urdu</strong> in any copy of Open Publisher with zero extra plugins. Text direction works independently of your menu language, and <span class="opk-ver">v5.30.12</span> adds auto-RTL text boxes, Smart RTL Paste Protection, and native Left/Right <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd> direction shortcuts.</p>
 </div>
 
-<div class="opub-hero-box">
-    <h3 class="western" style="margin-top: 0; margin-bottom: 8px; color: #005a55;">What You Get Out of the Box</h3>
-    <ul style="margin-bottom: 12px;">
-        <li><strong>Automatic script detection:</strong> Start typing in Arabic or Hebrew and your text box lines up on the right, places punctuation on the left end of the line, and moves the cursor from right to left.</li>
-        <li><strong>One-click direction buttons:</strong> Use the <strong>[ LTR ]</strong>, <strong>[ RTL ]</strong>, and <strong>[ AUTO ]</strong> buttons right on the <strong>Home</strong> tab in the Paragraph group whenever you want to choose the direction yourself.</li>
-        <li><strong>Connected letters and sharp printing:</strong> Connected Arabic letter shapes (called <span class="opk-term" tabindex="0" data-def="Two or more letters joined together into one flowing shape">ligatures</span>), Arabic vowel marks (tashkeel/harakat), and Hebrew vowel marks (niqqud) stay accurate on screen, in PDF exports, and at <span class="opk-term" tabindex="0" data-def="Dots per inch, which measures how many tiny dots of ink fit in one inch on paper">300 DPI</span> commercial print quality.</li>
-    </ul>
-    <div class="opub-web-only-cta">
-        <a href="https://openpublisher.app" target="_blank" rel="noopener" class="opub-cta-btn">Try RTL Publishing in OpenPublisher Free</a>
+<p>You never need a separate "Middle Eastern Edition" to publish Arabic newsletters, bilingual menus, or Hebrew flyers. Every copy of Open Publisher supports <span class="opk-term" tabindex="0" data-def="Text that reads from right to left, such as Arabic, Hebrew, Persian, and Urdu">Right-to-Left (RTL)</span> and mixed-language text out of the box.</p>
+
+<figure style="text-align:center;margin:22px 0;">
+  <img src="../../../assets/screenshots/op-ArabicRtlTextBox.webp" alt="Arabic right-to-left text typed cleanly inside an Open Publisher text box with localized Arabic toolbar and right alignment active" style="max-width:100%;height:auto;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.14);border:1px solid #d2eae4;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">Arabic RTL text flowing cleanly from right to left with connected letters, localized controls, and physical alignment buttons.</figcaption>
+</figure>
+
+<h3>Try the Live LTR / RTL Text Box Toggle</h3>
+<p>Test how direction buttons and physical alignment controls behave with Arabic, Hebrew, or mixed text:</p>
+
+<div id="opk-rtl-demo" style="margin:18px 0 26px;background:#f7fbfa;border:1px solid #bce5df;border-radius:10px;padding:18px;box-shadow:0 4px 14px rgba(0,118,112,0.06);">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+    <h4 style="margin:0;color:#007670;font-size:15.5px;"><i class="fas fa-language" style="margin-right:6px;"></i>Interactive LTR / RTL Direction Preview</h4>
+    <div style="display:inline-flex;background:#e4f3f0;padding:3px;border-radius:7px;gap:4px;">
+      <button type="button" data-rtl-dir="rtl" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:#007670;color:#fff;">RTL</button>
+      <button type="button" data-rtl-dir="ltr" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#005b57;">LTR</button>
+      <button type="button" data-rtl-dir="auto" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#005b57;">AUTO</button>
     </div>
+  </div>
+
+  <div id="opk-rtl-box" dir="rtl" style="background:#fff;border:2px dashed #4ea69f;border-radius:8px;padding:16px 18px;font-size:17px;line-height:1.65;color:#1e293b;text-align:right;min-height:84px;">
+    مرحباً بكم في النشرة الشهرية! زوروا موقعنا OpenPublisher.app لتحميل الإصدار 2026 مجاناً.
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:#eef7f5;border:1px solid #cde7e2;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:12px;color:#005b57;">
+    <div style="display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap;">
+      <span style="font-weight:700;">Sample:</span>
+      <button type="button" data-rtl-sample="ar" style="border:1px solid #007670;background:#007670;color:#fff;border-radius:5px;padding:3px 9px;font-weight:700;cursor:pointer;">Arabic + URL</button>
+      <button type="button" data-rtl-sample="he" style="border:1px solid #007670;background:#fff;color:#007670;border-radius:5px;padding:3px 9px;font-weight:700;cursor:pointer;">Hebrew + Price</button>
+      <button type="button" data-rtl-sample="en" style="border:1px solid #007670;background:#fff;color:#007670;border-radius:5px;padding:3px 9px;font-weight:700;cursor:pointer;">English + Arabic</button>
+    </div>
+    <div style="display:inline-flex;gap:4px;align-items:center;">
+      <span style="font-weight:700;">Physical Align:</span>
+      <button type="button" data-rtl-align="left" style="border:1px solid #007670;background:#fff;color:#007670;border-radius:5px;padding:3px 8px;font-weight:700;cursor:pointer;">Left</button>
+      <button type="button" data-rtl-align="center" style="border:1px solid #007670;background:#fff;color:#007670;border-radius:5px;padding:3px 8px;font-weight:700;cursor:pointer;">Center</button>
+      <button type="button" data-rtl-align="right" style="border:1px solid #007670;background:#007670;color:#fff;border-radius:5px;padding:3px 8px;font-weight:700;cursor:pointer;">Right</button>
+      <button type="button" data-rtl-align="justify" style="border:1px solid #007670;background:#fff;color:#007670;border-radius:5px;padding:3px 8px;font-weight:700;cursor:pointer;">Justify</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function init(){
+    var root = document.getElementById('opk-rtl-demo');
+    if(!root) return;
+    var box = document.getElementById('opk-rtl-box');
+    var dirBtns = root.querySelectorAll('[data-rtl-dir]');
+    var sampleBtns = root.querySelectorAll('[data-rtl-sample]');
+    var alignBtns = root.querySelectorAll('[data-rtl-align]');
+
+    var samples = {
+      ar: 'مرحباً بكم في النشرة الشهرية! زوروا موقعنا OpenPublisher.app لتحميل الإصدار 2026 مجاناً.',
+      he: 'ברוכים הבאים למכירת הקיץ! מחיר כרטיס משפחתי הוא $25 בלבד ביום שבת.',
+      en: 'Welcome to our bilingual flyer! Read the Arabic title: النشرة الأسبوعية للمجتمع.'
+    };
+    var dir = 'rtl', samp = 'ar', align = 'right';
+
+    function render(){
+      box.setAttribute('dir', dir);
+      box.textContent = samples[samp];
+      box.style.textAlign = align;
+      dirBtns.forEach(function(b){
+        var act = (b.getAttribute('data-rtl-dir') === dir);
+        b.style.background = act ? '#007670' : 'transparent';
+        b.style.color = act ? '#fff' : '#005b57';
+      });
+      sampleBtns.forEach(function(b){
+        var act = (b.getAttribute('data-rtl-sample') === samp);
+        b.style.background = act ? '#007670' : '#fff';
+        b.style.color = act ? '#fff' : '#007670';
+      });
+      alignBtns.forEach(function(b){
+        var act = (b.getAttribute('data-rtl-align') === align);
+        b.style.background = act ? '#007670' : '#fff';
+        b.style.color = act ? '#fff' : '#007670';
+      });
+    }
+
+    dirBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        dir = b.getAttribute('data-rtl-dir');
+        if(dir === 'rtl') align = 'right';
+        else if(dir === 'ltr') align = 'left';
+        render();
+      });
+    });
+    sampleBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        samp = b.getAttribute('data-rtl-sample');
+        if(samp === 'en'){ dir = 'ltr'; align = 'left'; }
+        else { dir = 'rtl'; align = 'right'; }
+        render();
+      });
+    });
+    alignBtns.forEach(function(b){
+      b.addEventListener('click', function(){ align = b.getAttribute('data-rtl-align'); render(); });
+    });
+    render();
+  }
+  if(document.readyState !== 'loading'){ init(); }
+  else { document.addEventListener('DOMContentLoaded', init); }
+})();
+</script>
+
+<h3>Text Direction Works Independently of Your App Language</h3>
+<p>Your menu language and your page text direction are completely separate. You can keep Open Publisher's toolbars in English while designing an Arabic brochure, or switch the entire workspace to Arabic while typing English product names inside a flyer.</p>
+
+<div class="opk-note">
+  <span class="opk-label">Want the Whole App in Arabic (Mirrored RTL Interface)?</span>
+  <p>Open Publisher includes 13 built-in interface languages, including a full mirrored Arabic workspace. See <a href="../../info-settings/language-region-arabic-rtl-localization/index.html">Language &amp; Region, Arabic (RTL) Interface &amp; Multi-Language Support</a> to switch the Ribbon, Dashboard, and sidebars in one click.</p>
 </div>
 
-<h3 class="western"><span style="color: #007670;">How Automatic Detection Works as You Type</span></h3>
-<p>You do not need to change system settings or install language packs before creating an Arabic flyer or a bilingual Hebrew and English newsletter. Every text box you add via <a href="../inserting-editing-text-boxes/index.html" style="color: #007670; font-weight: 600;">Inserting &amp; Editing Text Boxes</a> or the <a href="../100-text-box-presets-gallery-search/index.html" style="color: #007670; font-weight: 600;">100 Text Box Presets Gallery</a> checks each paragraph automatically.</p>
+<h3>What's New for RTL Editing in v5.30.12</h3>
+<div class="opk-cols">
+  <div class="opk-card">
+    <h4>Auto-RTL New Text Boxes</h4>
+    <p>When your app language is set to Arabic, every new text box automatically starts in <strong>RTL right-aligned mode</strong> so you can type immediately.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Localized Placeholders (13 Languages)</h4>
+    <p>New boxes show a friendly localized <em>"Click to edit text"</em> hint in all 13 supported languages, clearing cleanly the moment you start typing.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Smart RTL Paste Protection</h4>
+    <p>Copying Arabic sentences from left-to-right websites or using <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">V</kbd> (Paste Plain Text) keeps your box's RTL direction intact.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Physical Alignment Buttons</h4>
+    <p>The <strong>[Left | Center | Right | Justify]</strong> buttons always match physical sides of the screen, so clicking Right always aligns to the right edge.</p>
+  </div>
+</div>
+
+<h3>Switching Direction with Ribbon Buttons or Keyboard</h3>
+<div class="opk-steps">
+  <ol class="opk-ol">
+    <li><strong>Use the Ribbon buttons:</strong> Select any text box, open the <strong>Home</strong> tab, and click <strong>[ LTR ]</strong>, <strong>[ RTL ]</strong>, or <strong>[ AUTO ]</strong> in the Paragraph group.</li>
+    <li><strong>Tap Left Ctrl + Shift for LTR:</strong> Tap and release the <strong>Left</strong> <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd> keys to switch the active box to Left-to-Right.</li>
+    <li><strong>Tap Right Ctrl + Shift for RTL:</strong> Tap and release the <strong>Right</strong> <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd> keys to switch the active box to Right-to-Left.</li>
+    <li><strong>Undo anytime:</strong> Changed direction by mistake? Press <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Z</kbd> to undo direction flips cleanly.</li>
+  </ol>
+</div>
+
+<div class="opk-tip">
+  <span class="opk-label">Zero Shortcut Conflicts</span>
+  <p>Because Left and Right <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd> only trigger when you release the keys without pressing a letter, everyday shortcuts like <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">V</kbd> (Paste Plain Text) and <kbd class="opk-kbd">Ctrl</kbd>+<kbd class="opk-kbd">Shift</kbd>+<kbd class="opk-kbd">Z</kbd> (Redo) never flip your text direction by accident.</p>
+</div>
+
+<h3>Recommended Fonts &amp; Print Fidelity</h3>
+<p>Open Publisher works with all <a href="../100-text-box-presets-gallery-search/index.html">100+ Text Box Presets</a>, <a href="../using-styled-text-boxes-colors-gradients-borders/index.html">Styled Text Boxes</a>, <a href="../../tables/inserting-selecting-tables/index.html">Tables</a>, <a href="../../master-themes/700-themes-expansion-fine-textures-catalog/index.html">700+ Theme Studio backgrounds</a>, and <a href="../../clipart/clipart-border-art-engine-dynamic-element-resizing/index.html">Border Art frames</a>.</p>
 <ul>
-    <li><strong>Instant right-edge alignment:</strong> As soon as you type an Arabic, Hebrew, Persian, or Urdu letter at the start of a paragraph, that paragraph anchors to the right edge. Periods, commas, and exclamation marks land on the left side of the line where they belong.</li>
-    <li><strong>Mixing English, numbers, and prices:</strong> If your Arabic or Hebrew sentence includes an English brand name, website link, phone number, year like <code>2026</code>, or price like <code>$49.99</code>, the numbers and English words still read left to right inside the right-to-left sentence without scrambling word order.</li>
+  <li><strong>Great Arabic, Persian &amp; Urdu fonts:</strong> <em>Cairo</em>, <em>Amiri</em>, <em>Tajawal</em>, <em>Almarai</em>, and <em>Noto Nastaliq Urdu</em> (pair with <a href="../continuous-font-scaling/index.html">Continuous Font Scaling</a> and <a href="../../v5-client/desktop-system-fonts-proofing/index.html">System Fonts</a>).</li>
+  <li><strong>Great Hebrew &amp; Yiddish fonts:</strong> <em>Heebo</em>, <em>Assistant</em>, <em>Rubik</em>, and <em>Frank Ruhl Libre</em>.</li>
+  <li><strong>No broken letters in print:</strong> Connected cursive Arabic letters, vowel marks (tashkeel/harakat), and Hebrew niqqud stay intact across <a href="../../export-share/export-to-pdf/index.html">Export to PDF</a>, <a href="../../export-share/booklet-printing/index.html">Booklet Printing</a>, and <a href="../../accessibility/cmyk-commercial-print-mode/index.html">CMYK Print Preview</a>.</li>
 </ul>
 
-<div class="opk-steps"><h3 class="western"><span style="color: #007670;">How to Change Text Direction Manually</span></h3>
-<p>Sometimes a right-to-left paragraph starts with an English word, a bullet, or a number, or you want a bilingual menu or quote block to follow one fixed direction. You can override the automatic choice at any time:</p>
-<ol class="opk-ol">
-    <li>Select the text box you want to change.</li>
-    <li>Go to the <strong>Home</strong> tab and look in the <strong>Paragraph</strong> group.</li>
-    <li>Click <strong>[ LTR ]</strong> (Left-to-Right) to force left-to-right reading order, which works well for English, European languages, or code blocks that include RTL quotes.</li>
-    <li>Click <strong>[ RTL ]</strong> (Right-to-Left) to force right-to-left reading order and align the frame to the right, even if the line starts with a number or Latin acronym.</li>
-    <li>Click <strong>[ AUTO ]</strong> (Bidirectional Auto) to turn automatic per-paragraph detection back on, so you can mix English and Arabic or Hebrew paragraphs inside the same text box.</li>
-</ol>
-</div>
-
-<div class="opk-tip"><span class="opk-label">Tip</span><p>Use <strong>[ AUTO ]</strong> when a single text box holds both English paragraphs and Arabic or Hebrew paragraphs. Each paragraph will align to its own starting language.</p></div>
-
-<h3 class="western"><span style="color: #007670;">Recommended Fonts for Arabic, Persian, Urdu, and Hebrew</span></h3>
-<p>Pair OpenPublisher's <a href="../continuous-font-scaling/index.html" style="color: #007670; font-weight: 600;">Continuous Font Scaling</a> and <a href="../../v5-client/desktop-system-fonts-proofing/index.html" style="color: #007670; font-weight: 600;">System Font Detection</a> with these clear, readable typefaces:</p>
-<ul>
-    <li><strong>Arabic, Persian, and Urdu typefaces:</strong> <em>Cairo</em> (modern geometric headlines), <em>Amiri</em> (classical literary Naskh with full vowel harakat support), <em>Tajawal</em> (clean corporate brochures), <em>Almarai</em>, and <em>Noto Nastaliq Urdu</em>.</li>
-    <li><strong>Hebrew and Yiddish typefaces:</strong> <em>Heebo</em> (crisp contemporary sans-serif), <em>Assistant</em> (editorial body copy), <em>Rubik</em> (friendly rounded display), and <em>Frank Ruhl Libre</em> (traditional book and bulletin serif).</li>
-</ul>
-
-<h3 class="western"><span style="color: #007670;">Printing and Exporting to PDF Without Broken Letters</span></h3>
-<p>Some basic apps split connected Arabic strokes into separate pieces when saving a PDF. OpenPublisher prints at 300 DPI and keeps cursive connections, ligatures, and vowel marks intact whether you use <a href="../../export-share/export-to-pdf/index.html" style="color: #007670; font-weight: 600;">Export to PDF</a>, <a href="../../export-share/booklet-printing/index.html" style="color: #007670; font-weight: 600;">Booklet Printing</a>, or <a href="../../accessibility/cmyk-commercial-print-mode/index.html" style="color: #007670; font-weight: 600;">Previewing Print Colours with CMYK Mode</a> (a print color mode for commercial print shops).</p>
-
-<h3 class="western"><span style="color: #007670;">How OpenPublisher Compares to Other Publishing Apps</span></h3>
-<p>Many desktop publishing programs treat right-to-left scripts as an add-on. Here is how OpenPublisher compares with other platforms:</p>
-
-<div style="overflow-x: auto; margin: 20px 0;">
-    <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
-        <thead>
-            <tr style="background-color: #007670; color: #ffffff;">
-                <th style="padding: 10px 12px; border: 1px solid #005a55;">Multilingual / RTL Capability</th>
-                <th style="padding: 10px 12px; border: 1px solid #005a55; background-color: #0f766e;">OpenPublisher (Free)</th>
-                <th style="padding: 10px 12px; border: 1px solid #005a55;">Legacy MS Publisher</th>
-                <th style="padding: 10px 12px; border: 1px solid #005a55;">Scribus</th>
-                <th style="padding: 10px 12px; border: 1px solid #005a55;">Adobe InDesign</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr style="background-color: #f9fbfb;">
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0; font-weight: 600;">Works Out of the Box (Zero Config)</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0; color: #007670; font-weight: bold;">Yes (Built into every copy)</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0;">Requires Office Language Pack setup</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0;">Manual frame property toggles</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0; color: #b91c1c;">Requires installing separate ME Edition</td>
-            </tr>
-            <tr>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0; font-weight: 600;">Smart Per-Paragraph Auto-Detection</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0; color: #007670; font-weight: bold;">Yes (HTML5 dir="auto" engine)</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0; color: #b91c1c;">No (Manual toggle required)</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0; color: #b91c1c;">No</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0; color: #b91c1c;">No (Manual World-Ready composer)</td>
-            </tr>
-            <tr style="background-color: #f9fbfb;">
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0; font-weight: 600;">One-Click Ribbon [LTR] [RTL] [AUTO]</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0; color: #007670; font-weight: bold;">Yes (Home Tab Paragraph Group)</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0;">Hidden until language pack enabled</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0;">Buried in sub-palettes</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0;">Paragraph panel menu</td>
-            </tr>
-            <tr>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0; font-weight: 600;">Works with 100+ Styled Text Box Presets</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0; color: #007670; font-weight: bold;">Yes (All 100+ presets are RTL-ready)</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0;">Limited</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0; color: #b91c1c;">No presets included</td>
-                <td style="padding: 8px 12px; border: 1px solid #e2e8f0;">Manual styling</td>
-            </tr>
-        </tbody>
-    </table>
-</div>
-
-<h3 class="western"><span style="color: #007670;">Common Questions</span></h3>
-
-<div class="opub-faq-item">
-    <h4 class="western" style="margin: 0 0 6px 0; color: #007670;">Do I need to install a separate Middle Eastern (ME) version of OpenPublisher for Arabic or Hebrew?</h4>
-    <p style="margin: 0; font-size: 13.5px;">No. Unlike Adobe InDesign or older Windows suites that require separate regional builds, every copy of OpenPublisher (both on the web and desktop) has full Arabic, Hebrew, Persian, and Urdu RTL support built in by default.</p>
-</div>
-
-<div class="opub-faq-item">
-    <h4 class="western" style="margin: 0 0 6px 0; color: #007670;">Can I use Styled Text Boxes, Tables, and Theme Studio palettes with RTL text?</h4>
-    <p style="margin: 0; font-size: 13.5px;">Yes. All <a href="../using-styled-text-boxes-colors-gradients-borders/index.html" style="color: #007670; font-weight: 600;">Styled Text Boxes</a>, <a href="../../tables/inserting-selecting-tables/index.html" style="color: #007670; font-weight: 600;">Tables</a>, <a href="../../master-themes/700-themes-expansion-fine-textures-catalog/index.html" style="color: #007670; font-weight: 600;">700+ Theme Studio palettes</a>, and <a href="../../clipart/clipart-border-art-engine-dynamic-element-resizing/index.html" style="color: #007670; font-weight: 600;">40+ Clipart Border Art frames</a> work cleanly with RTL and bidirectional text.</p>
-</div>
-
-<details class="opk-tech"><summary>Technical details <span>HTML direction attributes, BiDi algorithm, and PDF shaping</span></summary>
-<div class="opk-tech-body">
-<ul>
-    <li><strong>Automatic directionality (<code>dir="auto"</code>):</strong> Every text box uses the HTML5 <code>dir="auto"</code> engine, which inspects the first strong directional character of each paragraph to determine base direction and caret progression.</li>
-    <li><strong>Explicit direction overrides:</strong> The Home tab Paragraph group ribbon buttons map directly to explicit HTML direction attributes: <strong>[ LTR ]</strong> sets <code>dir="ltr"</code>, <strong>[ RTL ]</strong> sets <code>dir="rtl"</code> and right-aligns the frame, and <strong>[ AUTO ]</strong> restores <code>dir="auto"</code>.</li>
-    <li><strong>Bidirectional mixing:</strong> Mixed Latin text, URLs, phone numbers, and numeric strings (such as <code>2026</code> or <code>$49.99</code>) inside RTL paragraphs are ordered using the Unicode Bidirectional Algorithm.</li>
-    <li><strong>Vector PDF and 300 DPI print output:</strong> OpenPublisher's 300 DPI print engine embeds full glyph shaping tables during vector PDF export and commercial printing, preserving connected Arabic ligatures, tashkeel/harakat vowel marks, and Hebrew niqqud across canvas editing and output.</li>
-</ul>
-</div>
+<details class="opk-tech">
+  <summary>Technical details <span>HTML5 dir attributes, BiDi paste sanitizer, and keyup trigger rules</span></summary>
+  <div class="opk-tech-body">
+    <ul>
+      <li><strong>Direction Attributes:</strong> <strong>[ LTR ]</strong> writes <code>dir="ltr"</code>, <strong>[ RTL ]</strong> writes <code>dir="rtl"</code> with right alignment, and <strong>[ AUTO ]</strong> uses HTML5 <code>dir="auto"</code> per-paragraph detection via the Unicode Bidirectional Algorithm.</li>
+      <li><strong>Smart RTL Paste Protection (<span class="opk-ver">v5.30.12</span>):</strong> Sanitizes incoming clipboard HTML/plain text inside RTL containers so stray <code>dir="ltr"</code> wrappers from external browsers do not reset the text box's direction.</li>
+      <li><strong>Key-Release Shortcut Guard:</strong> Tracks <code>ControlLeft</code>/<code>ShiftLeft</code> vs. <code>ControlRight</code>/<code>ShiftRight</code> and cancels the trigger if any third key is pressed before release. Pushes a snapshot to undo history for clean <code>Ctrl+Z</code> reversal.</li>
+      <li><strong>Also See:</strong> <a href="../inserting-editing-text-boxes/index.html">Inserting &amp; Editing Text Boxes</a>.</li>
+    </ul>
+  </div>
 </details>
-<div id="opk-v5270-rtl-ui-link" class="opk-note" style="margin-top: 20px;">
-	<span class="opk-label">New in v5.27.0 &amp; v5.27.2: Full Arabic (RTL) Workspace Interface</span>
-	<p>Want OpenPublisher's entire ribbon, Startup Dashboard, sidebars, and menus in Arabic with mirrored RTL panels? See <a href="../../info-settings/language-region-arabic-rtl-localization/">Language &amp; Region, Arabic (RTL) Interface &amp; Multi-Language Support</a>.</p>
-</div>
-</div>
 </div>
 
 	
@@ -1658,11 +1696,11 @@ html.opub-in-app .opub-web-only-cta { display: none !important; }
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/document-presentation-preview/index.html' class='bpress-nav-item-title'>Document Presentation Preview</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/drag-and-drop-desktop-import/index.html' class='bpress-nav-item-title'>Drag and Drop Photos and Files</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/desktop-system-fonts-proofing/index.html' class='bpress-nav-item-title'>Desktop System Fonts &amp; Proofing</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/external-file-watcher/index.html' class='bpress-nav-item-title'>Detecting External File Changes</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/external-file-watcher/index.html' class='bpress-nav-item-title'>Auto-Reloading Files Edited Outside OpenPublisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/the-clippy-assistant/index.html' class='bpress-nav-item-title'>The Clippy Assistant</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/nwjs-guest-webview-margin-compatibility-canvas-centering/index.html' class='bpress-nav-item-title'>Keeping Your Page Centered in the Desktop App</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/windows-xp-dedicated-desktop-client-port-architecture/index.html' class='bpress-nav-item-title'>Open Publisher Desktop Client for Windows XP</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/export-progress-ipc-broadcasting-taskbar-sync/index.html' class='bpress-nav-item-title'>Taskbar Progress Bar During Exports</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/export-progress-ipc-broadcasting-taskbar-sync/index.html' class='bpress-nav-item-title'>Seeing Export Progress on Your Taskbar &amp; Dock</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../v5-client/desktop-maximize-button-helper/index.html' class='bpress-nav-item-title'>Window Maximize Helper for Small or Scaled Screens</a></span></li>
 		</ul>
 		</li>
