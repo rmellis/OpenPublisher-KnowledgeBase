@@ -16,7 +16,7 @@
 
 <meta name="msapplication-TileImage" content="../../../wp-content/uploads/2026/08/web-app-manifest-512x512-1.png">
 <meta name="google" content="nositelinkssearchbox"><link rel="canonical" href="https://kb.openpublisher.app/db/introduction/installation-guide/">
-<meta name="description" content="Follow step-by-step instructions to download and install Open Publisher on Windows, macOS, or Linux."><meta name="keywords" content="Install Open Publisher,Open Publisher installation guide,Download Open Publisher"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"../../../#","name":"","url":"../../../","logo":{"@type":"ImageObject","@id":"../../../#logo","inLanguage":"en-US"},"description":"Open Publisher"}</script><meta property="og:url" content="https://kb.openpublisher.app/db/introduction/installation-guide/"><meta property="og:site_name" content="Open Publisher"><meta property="og:locale" content="en_US"><meta property="og:type" content="article"><meta property="og:title" content="Open Publisher KB | Installation Guide?"><meta property="og:description" content="Follow step-by-step instructions to download and install Open Publisher on Windows, macOS, or Linux."><meta property="og:image" content="https://kb.openpublisher.app/assets/socialshare/installation-guide.jpeg"><meta property="og:image:height" content="1429"><meta property="og:image:width" content="2560"><meta name="twitter:card" content="summary"><meta name="twitter:locale" content="en_US"><meta name="twitter:title" content="Open Publisher KB | Installation Guide?"><meta name="twitter:description" content="Follow step-by-step instructions to download and install Open Publisher on Windows, macOS, or Linux."><meta name="twitter:url" content="https://kb.openpublisher.app/db/introduction/installation-guide/"><meta name="twitter:image" content="https://kb.openpublisher.app/assets/socialshare/installation-guide.jpeg"><link rel='dns-prefetch' href='//fonts.googleapis.com'>
+<meta name="description" content="Install Open Publisher V5 on Windows, macOS (Apple Silicon & Intel), Linux (AppImage, .deb, .rpm, Flatpak), FreeBSD, or run free as a zero-install Web/PWA app."><meta name="keywords" content="Install Open Publisher,Open Publisher installation guide,Download Open Publisher"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"../../../#","name":"","url":"../../../","logo":{"@type":"ImageObject","@id":"../../../#logo","inLanguage":"en-US"},"description":"Open Publisher"}</script><meta property="og:url" content="https://kb.openpublisher.app/db/introduction/installation-guide/"><meta property="og:site_name" content="Open Publisher"><meta property="og:locale" content="en_US"><meta property="og:type" content="article"><meta property="og:title" content="Open Publisher KB | Installation Guide?"><meta property="og:description" content="Install Open Publisher V5 on Windows, macOS (Apple Silicon & Intel), Linux (AppImage, .deb, .rpm, Flatpak), FreeBSD, or run free as a zero-install Web/PWA app."><meta property="og:image" content="https://kb.openpublisher.app/assets/socialshare/installation-guide.jpeg"><meta property="og:image:height" content="1429"><meta property="og:image:width" content="2560"><meta name="twitter:card" content="summary"><meta name="twitter:locale" content="en_US"><meta name="twitter:title" content="Open Publisher KB | Installation Guide?"><meta name="twitter:description" content="Install Open Publisher V5 on Windows, macOS (Apple Silicon & Intel), Linux (AppImage, .deb, .rpm, Flatpak), FreeBSD, or run free as a zero-install Web/PWA app."><meta name="twitter:url" content="https://kb.openpublisher.app/db/introduction/installation-guide/"><meta name="twitter:image" content="https://kb.openpublisher.app/assets/socialshare/installation-guide.jpeg"><link rel='dns-prefetch' href='//fonts.googleapis.com'>
 <style id="wp-img-auto-sizes-contain-inline-css">
 img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=wp-img-auto-sizes-contain-inline-css */
@@ -1492,129 +1492,281 @@ footer[role="contentinfo"] {
 })();
 </script>
 <!--opk-kit-end-->
-<div class="opk-nutshell"><span class="opk-label">In a nutshell</span><p>You can install Open Publisher on Windows, macOS, or Linux in just a few clicks. Once set up, double-clicking your publication files opens them straight into the app.</p></div>
+<div class="opk-nutshell">
+  <span class="opk-label">In a nutshell</span>
+  <p>Run Open Publisher right in your browser with <strong>zero download</strong>, or install the free native desktop app on <strong>Windows, macOS, Linux, or FreeBSD</strong> in under a minute. Desktop builds automatically load the newest engine (<span class="opk-ver">v5.32.9+</span>) on launch so you never have to re-download for minor updates.</p>
+</div>
 
-<p>Open Publisher offers both regular installers and portable versions so you can choose the setup that fits your computer best.</p>
+<p>Whether you are on a Windows PC, an Apple Silicon or Intel Mac, a Linux laptop, an iPad, or a school Chromebook, Open Publisher meets you where you work. Pick your device below to get the exact download and setup steps.</p>
 
-<h3 class="western"><span style="color: #007670;">Windows</span></h3>
+<figure style="text-align:center;margin:22px 0;">
+  <img src="../../../assets/screenshots/op-AppInterfaceV530.webp" alt="Open Publisher V5 full workspace running across desktop and web" style="max-width:100%;height:auto;border-radius:10px;box-shadow:0 6px 20px rgba(0,118,112,0.14);border:1px solid #bce5df;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">The modern Open Publisher V5 workspace: identical features across Web, Windows, macOS, Linux, and FreeBSD.</figcaption>
+</figure>
 
-<p>On Windows, you can pick between two editions:</p>
+<h3>Pick Your Device: Interactive Setup Chooser</h3>
+<p>Click your operating system or device below to see the exact recommended package, file size, and quick-start tip:</p>
 
+<div id="opk-os-picker" style="margin:18px 0 26px;background:#f7fbfa;border:1px solid #bce5df;border-radius:12px;padding:18px;box-shadow:0 4px 16px rgba(0,118,112,0.08);">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+    <h4 style="margin:0;color:#007670;font-size:15.5px;"><i class="fas fa-download" style="margin-right:6px;"></i>Quick Platform Selector</h4>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <button type="button" data-os="win" style="border:1px solid #007670;background:#007670;color:#fff;border-radius:18px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;"><i class="fab fa-windows" style="margin-right:5px;"></i>Windows</button>
+      <button type="button" data-os="mac" style="border:1px solid #bce5df;background:#fff;color:#005b57;border-radius:18px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;"><i class="fab fa-apple" style="margin-right:5px;"></i>macOS</button>
+      <button type="button" data-os="linux" style="border:1px solid #bce5df;background:#fff;color:#005b57;border-radius:18px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;"><i class="fab fa-linux" style="margin-right:5px;"></i>Linux</button>
+      <button type="button" data-os="freebsd" style="border:1px solid #bce5df;background:#fff;color:#005b57;border-radius:18px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;"><i class="fas fa-terminal" style="margin-right:5px;"></i>FreeBSD</button>
+      <button type="button" data-os="web" style="border:1px solid #bce5df;background:#fff;color:#005b57;border-radius:18px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;"><i class="fas fa-globe" style="margin-right:5px;"></i>Web / iPad / Phone</button>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #cde7e2;border-radius:10px;padding:16px 18px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <strong id="opk-os-title" style="font-size:16.5px;color:#007670;">Windows 10 / 11 (64-bit)</strong>
+      <span id="opk-os-badge" style="background:#e4f3f0;color:#005b57;border:1px solid #bce5df;border-radius:14px;padding:2px 10px;font-size:11.5px;font-weight:700;">SmartScreen Cleared</span>
+    </div>
+    <p id="opk-os-desc" style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#334155;"></p>
+    <div id="opk-os-files" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px;"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#eef7f5;border:1px solid #cde7e2;border-radius:8px;padding:10px 14px;">
+      <span id="opk-os-tip" style="font-size:12.5px;color:#005b57;font-weight:600;"></span>
+      <a id="opk-os-cta" href="https://download.openpublisher.app" target="_blank" rel="noopener" style="display:inline-block;background:#007670;color:#fff !important;font-weight:700;padding:7px 15px;border-radius:20px;text-decoration:none;font-size:12.5px;white-space:nowrap;">Open Download Hub &rarr;</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function init(){
+    var root = document.getElementById('opk-os-picker');
+    if(!root) return;
+    var btns = root.querySelectorAll('[data-os]');
+    var titleEl = document.getElementById('opk-os-title');
+    var badgeEl = document.getElementById('opk-os-badge');
+    var descEl = document.getElementById('opk-os-desc');
+    var filesEl = document.getElementById('opk-os-files');
+    var tipEl = document.getElementById('opk-os-tip');
+    var ctaEl = document.getElementById('opk-os-cta');
+
+    var DATA = {
+      win: {
+        title: 'Windows 10 / 11 (plus Legacy Windows XP)',
+        badge: 'SmartScreen Cleared',
+        desc: 'Choose the Standard Installer for Start Menu shortcuts and double-click .opub/.pub file associations, or grab the Portable .exe to run from a USB drive with zero admin password.',
+        files: [
+          { name: 'Windows Installer (.exe)', meta: '158 MB | Standard Setup' },
+          { name: 'Windows Portable (.exe)', meta: '175 MB | No Install Needed' },
+          { name: 'Windows XP Edition (.exe)', meta: '53.8 MB | 32-bit Legacy XP' }
+        ],
+        tip: 'Tip: Never install the Windows XP edition on Windows 10 or 11. Use the standard 64-bit package.',
+        ctaText: 'Get Windows Downloads',
+        ctaHref: 'https://download.openpublisher.app'
+      },
+      mac: {
+        title: 'macOS (Apple Silicon M1-M4 & Intel Macs)',
+        badge: 'Native arm64 & Liquid Glass',
+        desc: 'Pick the native Apple Silicon build for M1/M2/M3/M4 Macs (zero Rosetta), the modern Intel Tahoe+ build for Liquid Glass & Chromium 159, or the Catalina-Sequoia build for older Intel Macs.',
+        files: [
+          { name: 'Apple Silicon M1+ (.dmg)', meta: '205 MB | macOS 13+ Native arm64' },
+          { name: 'Intel Tahoe+ (.dmg)', meta: '229 MB | macOS 26+ (or 13-15)' },
+          { name: 'Intel Legacy (.dmg)', meta: '222 MB | macOS 10.15 - 15' }
+        ],
+        tip: 'Unsigned freeware note: See the quick macOS First-Launch steps right below (or use Safari Add to Dock).',
+        ctaText: 'Get macOS Downloads',
+        ctaHref: 'https://download.openpublisher.app'
+      },
+      linux: {
+        title: 'Linux (Ubuntu, Mint, Fedora, Debian, Arch & More)',
+        badge: '5 Native Package Formats',
+        desc: 'Run immediately from a portable AppImage on any distro, install natively with .deb or .rpm, use the sandboxed Flatpak, or launch the universal .run installer.',
+        files: [
+          { name: 'Linux AppImage', meta: '200 MB | Portable Any Distro' },
+          { name: 'Linux .deb / .rpm', meta: '149-205 MB | Ubuntu & Fedora' },
+          { name: 'Flatpak / .run', meta: '147-184 MB | Sandboxed / Universal' }
+        ],
+        tip: 'Ubuntu 22.04/24.04 AppImage tip: Run "sudo apt install libfuse2" (or libfuse2t64) once if double-clicking does not open.',
+        ctaText: 'Get Linux Downloads',
+        ctaHref: 'https://download.openpublisher.app'
+      },
+      freebsd: {
+        title: 'FreeBSD (amd64)',
+        badge: 'Native FreeBSD .pkg',
+        desc: 'Install Open Publisher natively on FreeBSD desktops using the dedicated amd64 .pkg archive with full offline publishing support.',
+        files: [
+          { name: 'FreeBSD Package (.pkg)', meta: '177 MB | Native FreeBSD amd64' }
+        ],
+        tip: 'Tip: Install cleanly with "sudo pkg add openpublisher5_amd64-freebsd.pkg".',
+        ctaText: 'Get FreeBSD Package',
+        ctaHref: 'https://download.openpublisher.app'
+      },
+      web: {
+        title: 'Web App / PWA (iPad, iPhone, Android, Chromebook & Locked PCs)',
+        badge: 'Zero Download Needed',
+        desc: 'Open openpublisher.app in Chrome, Edge, Safari, or Firefox and start designing immediately. Install it as a Progressive Web App (PWA) for a full-screen icon and offline caching.',
+        files: [
+          { name: 'Safari (Mac / iPad / iPhone)', meta: 'File > Add to Dock or Share > Add to Home Screen' },
+          { name: 'Chrome / Edge / Chromebook', meta: 'Click "Install App" icon in the address bar' }
+        ],
+        tip: 'Perfect for locked-down school or work computers where software installers are blocked!',
+        ctaText: 'Launch Web App Free',
+        ctaHref: 'https://openpublisher.app'
+      }
+    };
+
+    function render(key){
+      var d = DATA[key];
+      titleEl.textContent = d.title;
+      badgeEl.textContent = d.badge;
+      descEl.textContent = d.desc;
+      tipEl.textContent = d.tip;
+      ctaEl.textContent = d.ctaText;
+      ctaEl.href = d.ctaHref;
+      var html = '';
+      d.files.forEach(function(f){
+        html += '<div style="background:#f7fbfa;border:1px solid #d2eae4;border-radius:8px;padding:10px 12px;">' +
+          '<div style="font-weight:700;color:#005b57;font-size:13.5px;">' + f.name + '</div>' +
+          '<div style="font-size:12px;color:#5b6b69;margin-top:2px;">' + f.meta + '</div>' +
+        '</div>';
+      });
+      filesEl.innerHTML = html;
+      btns.forEach(function(b){
+        var act = (b.getAttribute('data-os') === key);
+        b.style.background = act ? '#007670' : '#fff';
+        b.style.color = act ? '#fff' : '#005b57';
+        b.style.borderColor = act ? '#007670' : '#bce5df';
+      });
+    }
+
+    btns.forEach(function(b){ b.addEventListener('click', function(){ render(b.getAttribute('data-os')); }); });
+    render('win');
+  }
+  if(document.readyState !== 'loading'){ init(); }
+  else { document.addEventListener('DOMContentLoaded', init); }
+})();
+</script>
+
+<h3>Zero-Install Web App &amp; Mobile (PWA)</h3>
+<p>Want to start right this second without downloading a single installer? Visit <a href="https://openpublisher.app" target="_blank" rel="noopener"><strong>openpublisher.app</strong></a> in any modern browser. After your first visit, Open Publisher caches itself locally so it even works offline.</p>
+
+<figure style="text-align:center;margin:20px 0;">
+  <img src="../../../assets/banners/op-TabletIpadPhoneAndTouchSupport.webp" alt="Open Publisher running cleanly on iPads, tablets, phones, and Chromebooks via Web App PWA" style="max-width:100%;height:auto;border-radius:10px;box-shadow:0 4px 16px rgba(0,118,112,0.12);border:1px solid #bce5df;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">Install Open Publisher as a lightweight web app on iPad, iPhone, Android, Chromebook, or any school/work computer.</figcaption>
+</figure>
+
+<div class="opk-steps">
+  <ol class="opk-ol">
+    <li><strong>Chrome or Edge (Windows, Mac, Linux, Chromebook):</strong> Open <a href="https://openpublisher.app" target="_blank" rel="noopener">openpublisher.app</a> and click the small <strong>Install App</strong> icon on the right side of the address bar.</li>
+    <li><strong>Safari on Mac:</strong> Open <a href="https://openpublisher.app" target="_blank" rel="noopener">openpublisher.app</a> and choose <strong>File &gt; Add to Dock</strong> for a clean native-looking Dock app with zero Gatekeeper prompts.</li>
+    <li><strong>iPad &amp; iPhone:</strong> Open in Safari, tap the <strong>Share</strong> button, and tap <strong>Add to Home Screen</strong>. See <a href="../tablet-ipad-and-phone-touch-support/index.html">Tablet &amp; Touch Support</a> for touch gestures.</li>
+  </ol>
+</div>
+
+<h3>Installing on Windows</h3>
+<p>On Windows 10 and 11, pick whichever edition fits your computer best:</p>
 <div class="opk-cols">
   <div class="opk-card">
-    <h4>Standard Installer (.exe)</h4>
-    <p>Sets everything up automatically, adds Start Menu and Desktop shortcuts, and lets you double-click any <code>.opub</code> file to open it in Open Publisher.</p>
+    <h4>Windows Installer (<code>.exe</code>, 158 MB)</h4>
+    <p>SmartScreen-cleared standard installer. Adds Start Menu and Desktop shortcuts and associates <code>.opub</code> and <code>.pub</code> files so double-clicking opens them right in Open Publisher.</p>
   </div>
   <div class="opk-card">
-    <h4>Portable Version (.exe)</h4>
-    <p>Runs completely on its own from any folder with no installation, no Windows registry changes, and no administrator password required.</p>
+    <h4>Windows Portable (<code>.exe</code>, 175 MB)</h4>
+    <p>Runs straight from any folder or USB flash drive with zero installation, no registry changes, and no administrator password required.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Legacy Windows XP Edition (53.8 MB)</h4>
+    <p>Dedicated 32-bit build strictly for retro Windows XP computers. Always use the standard 64-bit installer on Windows 10 or 11.</p>
   </div>
 </div>
 
 <div class="opk-steps">
-  <h3 class="western"><span style="color: #007670;">How to install on Windows</span></h3>
   <ol class="opk-ol">
-    <li>Download your preferred version (Standard or Portable) from the official repository.</li>
-    <li>Double-click the downloaded <code>.exe</code> file.</li>
-    <li>If you chose the Standard Installer, follow the on-screen setup wizard to finish installing.</li>
+    <li><strong>Download your Windows build:</strong> Visit <a href="https://download.openpublisher.app" target="_blank" rel="noopener">download.openpublisher.app</a> and download the Windows Installer or Portable <code>.exe</code>.</li>
+    <li><strong>Run the file:</strong> Double-click the downloaded <code>.exe</code> and follow the quick setup wizard (or launch immediately if using Portable).</li>
+    <li><strong>Open files by double-clicking:</strong> Once installed, double-clicking any <code>.opub</code> file in File Explorer opens it straight into Open Publisher V5.</li>
   </ol>
 </div>
 
-<p>After setup, Windows associates both <code>.opub</code> files and legacy <code>.pub</code> files with Open Publisher so they open in the app when double-clicked.</p>
+<h3>Installing on macOS (Apple Silicon &amp; Intel)</h3>
+<p>Open Publisher offers three native macOS <code>.dmg</code> packages featuring a clean 9-menu native Mac bar, Dock integration, and Liquid Glass artwork:</p>
 
-<p style="text-align: center;"><span class="sd-abs-pos"><img fetchpriority="high" decoding="async" class="aligncenter wp-image-303" src="../../../wp-content/uploads/2026/08/Screenshot-2026-08-13-190729.png" alt="Windows Install" width="670" height="656" srcset="../../../wp-content/uploads/2026/08/Screenshot-2026-08-13-190729.png 966w, ../../../wp-content/uploads/2026/08/Screenshot-2026-08-13-190729-300x294.png 300w, ../../../wp-content/uploads/2026/08/Screenshot-2026-08-13-190729-768x752.png 768w" sizes="(max-width: 670px) 100vw, 670px"></span></p>
-
-<h3 class="western"><span style="color: #007670;">macOS</span></h3>
-
-<p>On macOS, Open Publisher follows standard Mac behavior so it feels familiar right away:</p>
+<figure style="text-align:center;margin:20px 0;">
+  <img src="../../../assets/banners/op-ModernMacosAndLiquidGlassBuilds.webp" alt="Modern macOS Apple Silicon arm64 and Intel Tahoe Liquid Glass OpenPublisher builds" style="max-width:100%;height:auto;border-radius:10px;box-shadow:0 4px 16px rgba(0,118,112,0.12);border:1px solid #bce5df;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">Native Apple Silicon (M1-M4, zero Rosetta) and modern Intel Tahoe+ Liquid Glass macOS desktop builds.</figcaption>
+</figure>
 
 <ul>
-  <li><strong>Native macOS menu bar:</strong> Maps all tools to the top of your screen, grouped by ribbon tab (<strong>File</strong>, <strong>Home</strong>, <strong>Insert</strong>, <strong>Page Design</strong>, <strong>Review</strong>, <strong>View</strong>, and <strong>Picture</strong>).</li>
-  <li><strong>System integration:</strong> Shows up as "Open Publisher" in the menu bar, Dock, and system UI.</li>
-  <li><strong>Unsaved work protection:</strong> A native warning dialog stops you from accidentally closing the app before saving your changes.</li>
-  <li><strong>Built-in status screens:</strong> Includes a custom splash screen and an offline connection error screen.</li>
+  <li><strong>Apple Silicon Native (<code>openpublisher5_arm64-macos.dmg</code>, 205 MB):</strong> Best for M1, M2, M3, M4, and newer Macs running macOS 13 Ventura or later.</li>
+  <li><strong>Intel Tahoe+ / Liquid Glass (<code>openpublisher5_amd64-macos-tahoe.dmg</code>, 229 MB):</strong> Aimed at Intel Macs on macOS 26 Tahoe+ (also works on macOS 13-15 for the newer Chromium engine and dynamic 20-language menu bar).</li>
+  <li><strong>Intel Legacy (<code>openpublisher5_amd64-macos.dmg</code>, 222 MB):</strong> Pinned build for older Intel Macs on macOS 10.15 Catalina through macOS 15 Sequoia.</li>
 </ul>
 
 <div class="opk-steps">
-  <h3 class="western"><span style="color: #007670;">How to install on macOS</span></h3>
   <ol class="opk-ol">
-    <li>Download the Open Publisher <code>.dmg</code> (Disk Image) file.</li>
-    <li>Double-click the <code>.dmg</code> file to open the disk image.</li>
-    <li>Drag and drop the Open Publisher icon into your <strong>Applications</strong> folder.</li>
-    <li>Open the app from Launchpad or Spotlight search.</li>
+    <li><strong>Open the disk image:</strong> Download the matching <code>.dmg</code> from <a href="https://download.openpublisher.app" target="_blank" rel="noopener">download.openpublisher.app</a> and double-click it.</li>
+    <li><strong>Drag to Applications:</strong> Drag <strong>OpenPublisher.app</strong> into your <strong>Applications</strong> folder.</li>
+    <li><strong>Complete the one-time first-launch step below</strong> (because Open Publisher is 100% free unsigned software without a paid Apple notarization fee).</li>
   </ol>
 </div>
 
-<p style="text-align: center;"><img decoding="async" class="aligncenter wp-image-315" src="../../../wp-content/uploads/2026/08/Screenshot-2026-08-13-194736-e1786646923546.png" alt="MacOS Install" width="476" height="548" srcset="../../../wp-content/uploads/2026/08/Screenshot-2026-08-13-194736-e1786646923546.png 880w, ../../../wp-content/uploads/2026/08/Screenshot-2026-08-13-194736-e1786646923546-260x300.png 260w, ../../../wp-content/uploads/2026/08/Screenshot-2026-08-13-194736-e1786646923546-768x885.png 768w" sizes="(max-width: 476px) 100vw, 476px"></p>
-
-<h3 class="western"><span style="color: #007670;">Linux</span></h3>
-
-<p>Open Publisher comes in three Linux formats to match different distributions and preferences:</p>
-
-<ul>
-  <li><strong><code>.deb</code>:</strong> For Debian and Ubuntu-based distributions.</li>
-  <li><strong><code>.rpm</code>:</strong> For Fedora and RHEL-based distributions.</li>
-  <li><strong><code>.AppImage</code>:</strong> A portable, self-contained file that runs on virtually any Linux distribution without installation.</li>
-</ul>
-
-<div class="opk-steps">
-  <h3 class="western"><span style="color: #007670;">How to install on Linux</span></h3>
-  <ol class="opk-ol">
-    <li><strong>Debian/Ubuntu:</strong> Download the <code>.deb</code> file and install it through your graphical software center or your terminal package manager.</li>
-    <li><strong>Fedora/Suse/RHEL:</strong> Download the <code>.rpm</code> file and double-click it to install, or run it through your terminal package manager.</li>
-    <li><strong>Portable AppImage:</strong> Download the <code>.AppImage</code> file, right-click it, choose <strong>Properties</strong>, check <strong>Allow executing file as program</strong>, and double-click to run right away.</li>
-  </ol>
-</div>
-
-<p>When installed with a Linux package, file associations and desktop icons update automatically so your files open cleanly out of the box.</p>
-
-<p style="text-align: center;"><img decoding="async" class="aligncenter wp-image-317" src="../../../wp-content/uploads/2026/08/Screenshot-2026-08-13-195855.png" alt="Linux Install" width="807" height="453" srcset="../../../wp-content/uploads/2026/08/Screenshot-2026-08-13-195855.png 1344w, ../../../wp-content/uploads/2026/08/Screenshot-2026-08-13-195855-300x168.png 300w, ../../../wp-content/uploads/2026/08/Screenshot-2026-08-13-195855-1024x574.png 1024w, ../../../wp-content/uploads/2026/08/Screenshot-2026-08-13-195855-768x431.png 768w" sizes="(max-width: 807px) 100vw, 807px"></p>
-
-<details class="opk-tech">
-  <summary>Technical details <span>Windows registry and Linux installation paths</span></summary>
-  <div class="opk-tech-body">
-    <ul>
-      <li><strong>Windows file registration:</strong> The Standard Installer (<code>.exe</code>) registers the <code>.opub</code> extension in the Windows registry. Both the Standard and Portable editions associate <code>.opub</code> and legacy <code>.pub</code> files with Open Publisher after setup.</li>
-      <li><strong>Linux install path and MIME registration:</strong> Linux packages install into the <code>/opt/</code> directory and register <code>application/x-openpublisher</code> MIME types. An automation script runs at the end of installation to refresh your system's icon cache and MIME database.</li>
-    </ul>
-  </div>
-</details>
-<div id="opk-v5291-macos-liquid-glass" style="margin-top: 26px;">
-<h3 class="western"><span style="color: #007670;">Modern macOS &amp; Liquid Glass Builds (Apple Silicon Native &amp; Intel Tahoe+, v5.29.1)</span></h3>
-<p>Starting in <b>v5.29.1</b>, Mac users can choose from two modern <b>NodeWebKit / Chromium 159</b> desktop builds featuring fresh <b>Liquid Glass</b> installer artwork, a leaner footprint (~345 MB of unused Linux libraries removed), clean frameless windows (removing the 20px frosted border), rebuilt 1-click Maximize/Restore, a monochrome menu bar tray icon, and a refreshed 9-menu native macOS bar:</p>
-
-<div style="text-align: center; margin: 20px 0;">
-  <img src="../../../assets/banners/op-ModernMacosAndLiquidGlassBuilds.webp" alt="OpenPublisher v5.29.1 Modern macOS Apple Silicon arm64 and Intel Tahoe+ Liquid Glass builds" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); border: 1px solid #d2eae4;" />
-  <p style="font-size: 13.5px; color: #666; margin-top: 8px; font-style: italic;">Native Apple Silicon (arm64, zero Rosetta 2) and Intel Tahoe+ Liquid Glass macOS builds on Chromium 159 (v5.29.1).</p>
-</div>
-
-<ul>
-  <li><b>Apple Silicon Native (<code>openpublisher5_arm64-macos.dmg</code>, 205 MB):</b> Runs natively on M1, M2, M3, M4, and newer Macs (macOS 13 Ventura+) with zero Rosetta 2 translation.</li>
-  <li><b>Intel Tahoe+ / Liquid Glass (<code>openpublisher5_amd64-macos-modern.dmg</code>, 229 MB):</b> Built for Intel (<code>x86_64</code>) Macs on <b>macOS 26 Tahoe+</b> (and also works on macOS 13-15 for the newer Chromium 159 engine and 9-menu bar).</li>
-  <li><b>Legacy Intel Catalina-Sequoia (<code>openpublisher5_amd64-macos.dmg</code>, 222 MB):</b> Pinned <code>5.1.4</code> build remains available for older Intel Macs on macOS 10.15 through macOS 15.</li>
-</ul>
-
-<div class="opk-tip">
+<div class="opk-warn">
   <span class="opk-label">macOS First-Launch Guide (Unsigned Freeware)</span>
-  <p>OpenPublisher is 100% free software without a paid Apple notarization certificate ($99/year):</p>
+  <p>Because Open Publisher is free open-source software without a $99/year Apple notarization certificate, macOS shows a one-time Gatekeeper notice on first launch:</p>
   <ul style="margin:6px 0 0 18px;">
-    <li><b>Intel Macs:</b> If macOS says OpenPublisher cannot be verified, open <b>System Settings &rarr; Privacy &amp; Security</b> and click <b>Open Anyway</b>.</li>
-    <li><b>Apple Silicon Macs:</b> macOS shows a generic "damaged" warning for unsigned <code>arm64</code> apps (the download is fine). Drag <code>OpenPublisher.app</code> to <code>/Applications</code>, then run <code>xattr -cr /Applications/OpenPublisher.app</code> once in Terminal.</li>
-    <li><b>Locked-down school/work Macs (no Terminal):</b> Open <a href="https://openpublisher.app" target="_blank" rel="noopener">openpublisher.app</a> in Safari and choose <b>File &rarr; Add to Dock</b> (or <b>Install App</b> in Chrome/Edge) to skip Gatekeeper completely.</li>
-    <li><b>One-time Microphone prompt:</b> Click <b>Don't Allow</b> once on first launch (OpenPublisher never uses your microphone, and macOS remembers your choice).</li>
+    <li><strong>Apple Silicon Macs (M1/M2/M3/M4):</strong> macOS displays a generic <em>"is damaged"</em> popup for ad-hoc signed downloads (the app is completely healthy). After dragging <code>OpenPublisher.app</code> to <code>/Applications</code>, open <strong>Terminal</strong> and run this single command once: <code>xattr -cr /Applications/OpenPublisher.app</code></li>
+    <li><strong>Intel Macs:</strong> If macOS says the app cannot be verified, open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong>.</li>
+    <li><strong>School or work Macs (no Terminal access):</strong> Open <a href="https://openpublisher.app" target="_blank" rel="noopener">openpublisher.app</a> in Safari and click <strong>File &gt; Add to Dock</strong> to skip Gatekeeper completely!</li>
+    <li><strong>One-time Microphone prompt:</strong> Click <strong>Don't Allow</strong> once on first launch. Open Publisher never uses your microphone, and macOS remembers your choice.</li>
   </ul>
 </div>
 
+<h3>Installing on Linux &amp; FreeBSD</h3>
+<p>Linux users can choose from <strong>5 native package formats</strong>, plus FreeBSD users get a dedicated native <code>.pkg</code> build:</p>
+
+<figure style="text-align:center;margin:20px 0;">
+  <img src="../../../assets/banners/op-LinuxCompatibilityAndUltraFastLaunch.webp" alt="Open Publisher Linux compatibility across Ubuntu, Mint, Fedora, Debian, and portable AppImage" style="max-width:100%;height:auto;border-radius:10px;box-shadow:0 4px 16px rgba(0,118,112,0.12);border:1px solid #bce5df;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">Fast native launch across Ubuntu, Linux Mint, Fedora, Debian, Arch, and FreeBSD.</figcaption>
+</figure>
+
+<div class="opk-cols">
+  <div class="opk-card">
+    <h4>AppImage (200 MB, Portable)</h4>
+    <p>Works on virtually any distro without installing. Right-click &gt; <strong>Properties &gt; Permissions</strong> &gt; check <strong>Allow executing file as program</strong>, then double-click. See our <a href="../linux-appimage-type-2-specification/index.html">Linux AppImage Guide</a>.</p>
+  </div>
+  <div class="opk-card">
+    <h4>.deb &amp; .rpm (149-205 MB)</h4>
+    <p>Native installers for Debian/Ubuntu/Mint (<code>.deb</code>) and Fedora/RHEL/SUSE (<code>.rpm</code>). Automatically add app menu icons and <code>.opub</code> file associations.</p>
+  </div>
+  <div class="opk-card">
+    <h4>.flatpak &amp; .run (147-184 MB)</h4>
+    <p>Choose <code>.flatpak</code> for sandboxed installation on any distro, or <code>.run</code> for a self-extracting universal Linux installer.</p>
+  </div>
+  <div class="opk-card">
+    <h4>FreeBSD .pkg (177 MB)</h4>
+    <p>Native <code>amd64</code> package for FreeBSD desktops. Install with <code>sudo pkg add openpublisher5_amd64-freebsd.pkg</code>.</p>
+  </div>
+</div>
+
+<h3>How Automatic Updates Work</h3>
+<div class="opk-note">
+  <span class="opk-label">Zero Re-Downloads for New Features</span>
+  <p>Our desktop installers stay pinned to verified stable runtimes (<code>5.1.4</code>, <code>5.8.0</code>, <code>5.23.2</code>, and <code>5.30.13</code>) so Windows SmartScreen stays cleared instead of resetting warnings on every minor release. Every time you launch Open Publisher with an internet connection, it automatically loads the newest engine (such as <span class="opk-ver">v5.32.9</span>) and caches it for offline use!</p>
+</div>
+
+<p>Want to double-check hardware support or desktop features? See <a href="../system-requirements/index.html">System Requirements</a>, <a href="../desktop-app-download-router-windows-mac-linux/index.html">Desktop App Download Router</a>, and <a href="../../v5-client/index.html">The V5 Client Guide</a>.</p>
+
 <details class="opk-tech">
-  <summary>Technical details <span>v5.29.1 macOS SHA-256 checksums</span></summary>
+  <summary>Technical details <span>pinned runtime table, Linux install paths, and macOS SHA-256 checksums</span></summary>
   <div class="opk-tech-body">
     <ul>
-      <li><code>openpublisher5_arm64-macos.dmg</code> (205 MB): <code>0f56a25d17302836bae5d39bb3466ab7e882cca570f6942963f07999f2f71127</code></li>
-      <li><code>openpublisher5_amd64-macos-modern.dmg</code> (229 MB): <code>99e5f101ffb96a6ff7bebafb62f5e04da1146dbb446e094c5741d4411e71725c</code></li>
+      <li><strong>Windows File Registration:</strong> The Standard Installer registers <code>.opub</code> and legacy <code>.pub</code> file associations in the Windows registry for direct Explorer double-click launch.</li>
+      <li><strong>Linux Install Paths &amp; MIME Database:</strong> Native <code>.deb</code> and <code>.rpm</code> packages install to <code>/opt/</code>, register <code>application/x-openpublisher</code> MIME handlers, and refresh system desktop/icon caches automatically.</li>
+      <li><strong>Note on GitHub "Source code" Archives:</strong> Raw source archives on GitHub Releases are repository files for developers, not runnable desktop installers. Always grab binaries from <a href="https://download.openpublisher.app" target="_blank" rel="noopener">download.openpublisher.app</a>.</li>
+      <li><strong>macOS Modern Build Checksums (v5.29.1 / 5.30.13 runtime):</strong>
+        <ul>
+          <li><code>openpublisher5_arm64-macos.dmg</code> (205 MB): <code>0f56a25d17302836bae5d39bb3466ab7e882cca570f6942963f07999f2f71127</code></li>
+          <li><code>openpublisher5_amd64-macos-tahoe.dmg</code> (229 MB): <code>99e5f101ffb96a6ff7bebafb62f5e04da1146dbb446e094c5741d4411e71725c</code></li>
+        </ul>
+      </li>
     </ul>
   </div>
 </details>
-</div>
 </div>
 
 	
