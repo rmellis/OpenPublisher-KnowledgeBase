@@ -1537,6 +1537,77 @@ footer[role="contentinfo"] {
 </ul>
 </div>
 </details>
+
+<!--opk-v5316-saddle-stitch-start-->
+<div id="opk-v5316-saddle-stitch" style="margin-top:26px;">
+<h3>Saddle-Stitch Booklet Printing &amp; Auto-Landscape Sizing <span class="opk-ver">v5.31.6</span></h3>
+<p>Open Publisher <span class="opk-ver">v5.31.6</span> upgrades <strong>File &gt; Booklet</strong> into a dedicated saddle-stitch folding studio. It works cleanly whether Spreads Mode is ON or OFF, automatically picks <strong>Landscape US Letter</strong> or <strong>Landscape A4</strong>, previews exact Front and Back sheet pairs, pads incomplete 4-page sets with clean blank back pages in print memory only, and adds a Microsoft Publisher-style <strong>+ Add Page</strong> split menu for adding 1 page, 2-page facing spreads, 4-page booklet sheets, or automatic multiple-of-4 padding.</p>
+
+<figure style="text-align:center;margin:20px 0;">
+  <img src="../../../assets/banners/op-SaddleStitchBookletPrintingV5316.webp" alt="Saddle-Stitch Booklet Printing, Auto-Landscape Paper Sizing, and Booklet-Aware Page Insertion in OpenPublisher v5.31.6" style="max-width:100%;height:auto;border-radius:10px;box-shadow:0 6px 18px rgba(0,118,112,0.14);border:1px solid #bce5df;" />
+  <figcaption style="font-size:13.5px;color:#5b6b69;margin-top:8px;font-style:italic;">Automatic Landscape Letter/A4 sizing, live Front &amp; Back folding map, optional fold line, and 4-page booklet insertion.</figcaption>
+</figure>
+
+<div id="opk-bk-calc" style="margin:18px 0 24px;background:#f7fbfa;border:1px solid #bce5df;border-radius:12px;padding:18px;box-shadow:0 4px 14px rgba(0,118,112,0.06);">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+    <h4 style="margin:0;color:#007670;font-size:15.5px;"><i class="fas fa-book-open" style="margin-right:6px;"></i>Interactive Saddle-Stitch Folding Map Preview</h4>
+    <div style="display:inline-flex;flex-wrap:wrap;background:#e4f3f0;padding:3px;border-radius:7px;gap:4px;">
+      <button type="button" data-bk-n="4" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#005b57;">4 Pages</button>
+      <button type="button" data-bk-n="6" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#005b57;">6 Pages</button>
+      <button type="button" data-bk-n="7" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:#007670;color:#fff;">7 Pages (Auto Pad)</button>
+      <button type="button" data-bk-n="8" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#005b57;">8 Pages</button>
+      <button type="button" data-bk-n="12" style="border:0;border-radius:5px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#005b57;">12 Pages</button>
+    </div>
+  </div>
+  <div id="opk-bk-summary" style="font-size:13px;font-weight:700;color:#005b57;margin-bottom:10px;"></div>
+  <div id="opk-bk-sheets" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
+  <div style="margin-top:10px;font-size:12px;color:#5b6b69;"><strong>Duplex Printer Tip:</strong> Choose <em>Landscape</em> + <em>Print on both sides</em> + <em>Flip on short edge</em> so every folded page reads right-side-up!</div>
+</div>
+<script>
+(function(){
+  function init(){
+    var root = document.getElementById('opk-bk-calc');
+    if(!root) return;
+    var btns = root.querySelectorAll('[data-bk-n]');
+    var sum = document.getElementById('opk-bk-summary');
+    var box = document.getElementById('opk-bk-sheets');
+    var n = 7;
+
+    function fmt(p){ return p > n ? ('Blank (P.' + p + ')') : ('Page ' + p); }
+
+    function render(){
+      var total = Math.ceil(n / 4) * 4;
+      var sheets = total / 4;
+      var pad = total - n;
+      sum.textContent = n + ' content pages -> ' + sheets + ' physical landscape sheet' + (sheets > 1 ? 's' : '') + (pad > 0 ? (' (+ ' + pad + ' automatic blank back page' + (pad > 1 ? 's' : '') + ' in print memory)') : ' (exact multiple of 4 - zero padding needed)');
+      var html = '';
+      for(var s = 0; s < sheets; s++){
+        var fl = total - (s * 2);
+        var fr = 1 + (s * 2);
+        var bl = 2 + (s * 2);
+        var br = total - 1 - (s * 2);
+        html += '<div style="background:#fff;border:1px solid #cde7e2;border-radius:8px;padding:10px 12px;font-size:12.5px;">' +
+          '<div style="font-weight:800;color:#007670;margin-bottom:5px;">Physical Sheet ' + (s + 1) + '</div>' +
+          '<div style="padding:4px 7px;background:#f0f9f7;border-radius:5px;margin-bottom:4px;"><strong>Front:</strong> ' + fmt(fl) + ' | ' + fmt(fr) + '</div>' +
+          '<div style="padding:4px 7px;background:#f8fafc;border-radius:5px;"><strong>Back:</strong> ' + fmt(bl) + ' | ' + fmt(br) + '</div>' +
+        '</div>';
+      }
+      box.innerHTML = html;
+      btns.forEach(function(b){
+        var act = (parseInt(b.getAttribute('data-bk-n'), 10) === n);
+        b.style.background = act ? '#007670' : 'transparent';
+        b.style.color = act ? '#fff' : '#005b57';
+      });
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ n = parseInt(b.getAttribute('data-bk-n'), 10); render(); }); });
+    render();
+  }
+  if(document.readyState !== 'loading'){ init(); }
+  else { document.addEventListener('DOMContentLoaded', init); }
+})();
+</script>
+</div>
+<!--opk-v5316-saddle-stitch-end-->
 </div>
 
 	
@@ -1684,6 +1755,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../print-engine-html2canvas-background-parsing-fix/index.html' class='bpress-nav-item-title'>Printing and Exporting Pages With Photo Backgrounds</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../multiple-copies-per-sheet-card-label-imposition-printing/index.html' class='bpress-nav-item-title'>Print Multiple Cards and Labels on One Sheet</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../desktop-app-async-print-pipeline-native-api/index.html' class='bpress-nav-item-title'>How Printing Works in the Desktop App and Browser</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../vector-text-and-clickable-links-pdf-export/index.html' class='bpress-nav-item-title'>Vector Text &amp; Clickable Links PDF Export</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../save-as-picture-export-studio/index.html' class='bpress-nav-item-title'>Save as Picture Export Studio (Objects, Groups, Formats &amp; Smart Auto-Trim)</a></span></li>
 		</ul>
 		</li>
@@ -1766,6 +1838,8 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/image-crop-print-fidelity-live-editor-rounded-corners/index.html' class='bpress-nav-item-title'>Rounded Corners on Cropped Pictures</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/image-drag-through-mirroring-preview-fidelity/index.html' class='bpress-nav-item-title'>Flipping Pictures by Dragging a Handle</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/picture-frame-border-engine-framing-modal/index.html' class='bpress-nav-item-title'>Picture Frames, Borders and Drop Shadows</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/3d-perspective-and-warp-studio/index.html' class='bpress-nav-item-title'>3D Perspective &amp; Warp Studio for Pictures</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/native-tiff-and-multi-page-scanner-import/index.html' class='bpress-nav-item-title'>Importing TIFF Images &amp; Multi-Page Scanner Files (.tif / .tiff)</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/system-clipboard-picture-copy-and-round-trip-paste/index.html' class='bpress-nav-item-title'>Copying Pictures to Other Apps and Pasting Edits Back</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/animated-images-frame-scrubber/index.html' class='bpress-nav-item-title'>Freezing Animated Images &amp; Frame Picker (GIF, WebP &amp; APNG)</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/proportional-image-placeholders-and-image-fit-modes/index.html' class='bpress-nav-item-title'>Proportional Image Placeholders, 3-Mode Image Fit (Fill, Fit &amp; Stretch) &amp; Photo Repositioning</a></span></li>
@@ -1782,7 +1856,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region: 13 Built-In Languages, Arabic (RTL) &amp; Global Localization</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region: 20 Built-In Languages, 3D Flags &amp; Arabic (RTL)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-star'></span><span class="bpress-nav-item-title">Shapes &amp; Drawing</span></span><ul class='children'>
@@ -1798,6 +1872,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/authentic-smart-arrows-expansion-interactivity/index.html' class='bpress-nav-item-title'>Smart Arrows Gallery and Resize Controls</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/smart-arrow-color-picker-tip-handle-precision/index.html' class='bpress-nav-item-title'>Fixing Arrow Color Pickers and Tip Handle Dragging</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/customizing-shapes-text-format-properties-window/index.html' class='bpress-nav-item-title'>Customizing Shapes and Text with the Format Properties Window</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/thicker-borders-transparent-fills-and-window-frame-layering/index.html' class='bpress-nav-item-title'>Thicker Borders (0-72px), Transparent Fills &amp; Window Frame Borders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/parametric-autoshapes-smart-connectors-and-touch-drawing/index.html' class='bpress-nav-item-title'>Parametric AutoShapes, Yellow Diamond Handles, Smart Connectors &amp; Touch Shape Drawing</a></span></li>
 		</ul>
 		</li>
@@ -1847,6 +1922,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../themes-dark/dark-mode/index.html' class='bpress-nav-item-title'>Dark Mode</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../themes-dark/theme-ipc-broadcasting-v5-client-interoperability/index.html' class='bpress-nav-item-title'>Matching Your Desktop Window to Your App Theme</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../themes-dark/bright-themes-wcag-contrast-inversion-high-luminance-adaptation/index.html' class='bpress-nav-item-title'>Keeping Text Readable on Bright Themes</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../themes-dark/holiday-winter-frost-and-snowfall/index.html' class='bpress-nav-item-title'>Holiday Winter Frost &amp; Atmospheric Snowfall</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-smile'></span><span class="bpress-nav-item-title">Emojis</span></span><ul class='children'>

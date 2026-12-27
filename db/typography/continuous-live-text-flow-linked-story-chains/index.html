@@ -1685,6 +1685,29 @@ footer[role="contentinfo"] {
   <span class="opk-label">New in v5.30.11: Combine Linked Stories with Multi-Column Text Boxes</span>
   <p>Each text box in a linked story chain can now hold <b>1 to 12 equal-width columns</b>! Text fills Column 1 through Column N sequentially and then flows straight into the next linked box automatically. See <a href="../publisher-style-multi-column-text-boxes/">Publisher-Style Multi-Column Text Boxes (1 to 12 Columns)</a>.</p>
 </div>
+
+<!--opk-v5322-linked-flow-start-->
+<div id="opk-v5322-linked-flow" style="margin-top:26px;">
+<h3>Smoother Enter Key, .pub Wrap Flow &amp; Empty Linked Box Helper <span class="opk-ver">v5.31.2</span> <span class="opk-ver">v5.32.2</span></h3>
+<p>Linked multi-box stories received two major quality-of-life upgrades:</p>
+<ul>
+  <li><strong>Natural <code>Enter</code> Key Paragraph Breaks (<span class="opk-ver">v5.32.2</span>):</strong> Pressing <kbd class="opk-kbd">Enter</kbd> inside a linked text box keeps your cursor cleanly on the new line and spills naturally into Box 2 when you reach the bottom of Box 1.</li>
+  <li><strong>Helpful Empty Linked Box Prompt (<span class="opk-ver">v5.32.2</span>):</strong> If you try typing or pasting into an empty Box 2 before Box 1 has overflowed into it, Open Publisher shows a friendly Microsoft Publisher-style confirmation dialog explaining the link instead of silently jumping your words back to Box 1.</li>
+  <li><strong>Accurate Wrap Text on Imported <code>.pub</code> Columns (<span class="opk-ver">v5.31.2</span>):</strong> Graphics and captions sitting near the bottom of an imported Microsoft Publisher column now wrap cleanly without prematurely draining the whole column into the next box.</li>
+</ul>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0;">
+  <figure style="margin:0;text-align:center;">
+    <img src="../../../assets/banners/op-LinkedTextBoxEnterKeyEmptyDialogV5322.webp" alt="Linked Text Box Enter key fix and Empty Linked Box confirmation dialog in OpenPublisher v5.32.2" style="width:100%;height:auto;border-radius:8px;border:1px solid #d2eae4;" />
+    <figcaption style="font-size:12.5px;color:#5b6b69;margin-top:5px;">v5.32.2: Reliable Enter breaks &amp; empty linked box helper.</figcaption>
+  </figure>
+  <figure style="margin:0;text-align:center;">
+    <img src="../../../assets/banners/op-LinkedTextBoxPubWrapFixV5312.webp" alt="Linked Text Box and Microsoft Publisher .pub Wrap Text overflow fix in v5.31.2" style="width:100%;height:auto;border-radius:8px;border:1px solid #d2eae4;" />
+    <figcaption style="font-size:12.5px;color:#5b6b69;margin-top:5px;">v5.31.2: Clean .pub wrap-text column flow.</figcaption>
+  </figure>
+</div>
+</div>
+<!--opk-v5322-linked-flow-end-->
 </div>
 	<nav class="bpress-pagination"></nav>
 </article>
@@ -1827,6 +1850,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../export-share/print-engine-html2canvas-background-parsing-fix/index.html' class='bpress-nav-item-title'>Printing and Exporting Pages With Photo Backgrounds</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../export-share/multiple-copies-per-sheet-card-label-imposition-printing/index.html' class='bpress-nav-item-title'>Print Multiple Cards and Labels on One Sheet</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../export-share/desktop-app-async-print-pipeline-native-api/index.html' class='bpress-nav-item-title'>How Printing Works in the Desktop App and Browser</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../export-share/vector-text-and-clickable-links-pdf-export/index.html' class='bpress-nav-item-title'>Vector Text &amp; Clickable Links PDF Export</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../export-share/save-as-picture-export-studio/index.html' class='bpress-nav-item-title'>Save as Picture Export Studio (Objects, Groups, Formats &amp; Smart Auto-Trim)</a></span></li>
 		</ul>
 		</li>
@@ -1909,6 +1933,8 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/image-crop-print-fidelity-live-editor-rounded-corners/index.html' class='bpress-nav-item-title'>Rounded Corners on Cropped Pictures</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/image-drag-through-mirroring-preview-fidelity/index.html' class='bpress-nav-item-title'>Flipping Pictures by Dragging a Handle</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/picture-frame-border-engine-framing-modal/index.html' class='bpress-nav-item-title'>Picture Frames, Borders and Drop Shadows</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/3d-perspective-and-warp-studio/index.html' class='bpress-nav-item-title'>3D Perspective &amp; Warp Studio for Pictures</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/native-tiff-and-multi-page-scanner-import/index.html' class='bpress-nav-item-title'>Importing TIFF Images &amp; Multi-Page Scanner Files (.tif / .tiff)</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/system-clipboard-picture-copy-and-round-trip-paste/index.html' class='bpress-nav-item-title'>Copying Pictures to Other Apps and Pasting Edits Back</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/animated-images-frame-scrubber/index.html' class='bpress-nav-item-title'>Freezing Animated Images &amp; Frame Picker (GIF, WebP &amp; APNG)</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../graphics/proportional-image-placeholders-and-image-fit-modes/index.html' class='bpress-nav-item-title'>Proportional Image Placeholders, 3-Mode Image Fit (Fill, Fit &amp; Stretch) &amp; Photo Repositioning</a></span></li>
@@ -1925,7 +1951,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region: 13 Built-In Languages, Arabic (RTL) &amp; Global Localization</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region: 20 Built-In Languages, 3D Flags &amp; Arabic (RTL)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-star'></span><span class="bpress-nav-item-title">Shapes &amp; Drawing</span></span><ul class='children'>
@@ -1941,6 +1967,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/authentic-smart-arrows-expansion-interactivity/index.html' class='bpress-nav-item-title'>Smart Arrows Gallery and Resize Controls</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/smart-arrow-color-picker-tip-handle-precision/index.html' class='bpress-nav-item-title'>Fixing Arrow Color Pickers and Tip Handle Dragging</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/customizing-shapes-text-format-properties-window/index.html' class='bpress-nav-item-title'>Customizing Shapes and Text with the Format Properties Window</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/thicker-borders-transparent-fills-and-window-frame-layering/index.html' class='bpress-nav-item-title'>Thicker Borders (0-72px), Transparent Fills &amp; Window Frame Borders</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../shapes-drawing/parametric-autoshapes-smart-connectors-and-touch-drawing/index.html' class='bpress-nav-item-title'>Parametric AutoShapes, Yellow Diamond Handles, Smart Connectors &amp; Touch Shape Drawing</a></span></li>
 		</ul>
 		</li>
@@ -1990,6 +2017,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../themes-dark/dark-mode/index.html' class='bpress-nav-item-title'>Dark Mode</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../themes-dark/theme-ipc-broadcasting-v5-client-interoperability/index.html' class='bpress-nav-item-title'>Matching Your Desktop Window to Your App Theme</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../themes-dark/bright-themes-wcag-contrast-inversion-high-luminance-adaptation/index.html' class='bpress-nav-item-title'>Keeping Text Readable on Bright Themes</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../themes-dark/holiday-winter-frost-and-snowfall/index.html' class='bpress-nav-item-title'>Holiday Winter Frost &amp; Atmospheric Snowfall</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-smile'></span><span class="bpress-nav-item-title">Emojis</span></span><ul class='children'>
