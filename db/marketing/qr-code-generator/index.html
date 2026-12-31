@@ -1522,6 +1522,167 @@ footer[role="contentinfo"] {
 <img loading="lazy" decoding="async" class="alignright wp-image-1280" src="../../../wp-content/uploads/2026/08/PrintSafeQRbake.webp" alt="Print-Safe Canvas Bake Method" width="191" height="196" srcset="../../../wp-content/uploads/2026/08/PrintSafeQRbake.webp 466w, ../../../wp-content/uploads/2026/08/PrintSafeQRbake-292x300.webp 292w" sizes="auto, (max-width: 191px) 100vw, 191px">
 <p>Normally, many web print engines strip away rounded or circular framing when saving a PDF or printing, turning styled codes back into plain squares. Open Publisher avoids that automatically by cutting the rounded or circular shape right into the exported image before printing, so your printed copies and PDFs keep the exact shape you chose with no extra steps needed.</p>
 
+
+<!-- v53216-offline-qr-studio:start -->
+<h3>100% Offline Pure-Vector QR Code Studio <span class="opk-ver">v5.32.16+</span></h3>
+<p>Starting in <strong>v5.32.16</strong>, OpenPublisher replaced external QR web services with a brand-new, <strong>100% offline Pure-Vector SVG QR Code Studio</strong>. Your links, Wi-Fi passwords, and contact details never leave your computer, and every QR code prints with infinite vector sharpness at 384 DPI and inside Vector PDFs.</p>
+<figure style="margin:22px 0;text-align:center;clear:both;">
+  <img src="../../../assets/banners/op-OfflineVectorQrCodeDesignerStudioV53216.webp" alt="OpenPublisher v5.32.16 100 percent offline pure-vector SVG QR Code Studio feature banner" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;border:1px solid #cfe3df;box-shadow:0 4px 16px rgba(0,80,74,.10);">
+  <figcaption style="font-size:13.5px;color:#526664;margin-top:8px;font-style:italic;">Design branded, print-sharp vector QR codes with 7 payload builders, 5 dot styles, center logos, Scan-Me frames, and live scannability checks.</figcaption>
+</figure>
+<div class="opk-cols">
+  <div class="opk-card">
+    <h4>7 Built-In Payload Builders</h4>
+    <p>Create ready-to-scan codes for <strong>URLs</strong>, <strong>Plain Text</strong>, <strong>Wi-Fi</strong> (network name, password, WPA/WEP/Open, hidden toggle), <strong>vCard</strong> contact cards, <strong>Email</strong>, <strong>Phone</strong>, and <strong>SMS</strong>.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Designer Styles, Logos &amp; Scan-Me Frames</h4>
+    <p>Pick from <strong>6 Designer Presets</strong>, Solid or 2-stop Linear Gradients, <strong>5 dot styles</strong> (Square, Rounded, Dots, Classy, Diamond), <strong>4 corner eye styles</strong>, <strong>10 built-in center icons</strong> (or upload your own logo with automatic <strong>H 30%</strong> error correction), and <strong>6 Scan-Me frames</strong>.</p>
+  </div>
+</div>
+
+<style>
+.opw-qr{background:#f7fbfa;border:1px solid #bce5df;border-radius:12px;padding:16px;margin:18px 0 22px;clear:both}
+.opw-qr h4{margin:0 0 10px;color:#007670;font-size:16.5px}
+.opw-qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:center}
+.opw-qr-prev{background:#fff;border:1px solid #d5e8e4;border-radius:10px;padding:14px;display:flex;flex-direction:column;align-items:center}
+.opw-qr-row{margin-bottom:10px;font-size:13px;color:#274442}
+.opw-qr-row label{display:block;font-weight:700;color:#005b57;margin-bottom:4px}
+.opw-qr-pills{display:flex;flex-wrap:wrap;gap:6px}
+.opw-qr-pill{background:#fff;border:1px solid #a8d5cf;color:#124542;border-radius:7px;padding:5px 9px;font-size:12.5px;font-weight:600;cursor:pointer}
+.opw-qr-pill.active{background:#007670;color:#fff;border-color:#007670}
+.opw-qr-meter{margin-top:8px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#e4f7ee;color:#166534}
+</style>
+
+<div class="opw-qr" id="opw-qr-demo">
+  <h4>Interactive Vector QR Designer Preview</h4>
+  <div class="opw-qr-grid">
+    <div class="opw-qr-prev">
+      <svg id="opw-qr-svg" viewBox="0 0 200 228" width="186" height="212" aria-label="Interactive QR code style preview"></svg>
+      <div class="opw-qr-meter" id="opw-qr-meter">Scannability: Excellent (14.2:1 WCAG Contrast)</div>
+    </div>
+    <div>
+      <div class="opw-qr-row">
+        <label>Designer Color Preset</label>
+        <div class="opw-qr-pills">
+          <button type="button" class="opw-qr-pill active" data-qr-col="#111827,#111827,Excellent (17.8:1)">Classic Print</button>
+          <button type="button" class="opw-qr-pill" data-qr-col="#007670,#005b57,Great (5.6:1)">Publisher Teal</button>
+          <button type="button" class="opw-qr-pill" data-qr-col="#1e3a8a,#7c3aed,Great (8.1:1)">Midnight Gradient</button>
+          <button type="button" class="opw-qr-pill" data-qr-col="#92400e,#d97706,Good (5.1:1)">Warm Gold</button>
+        </div>
+      </div>
+      <div class="opw-qr-row">
+        <label>Dot Shape</label>
+        <div class="opw-qr-pills">
+          <button type="button" class="opw-qr-pill active" data-qr-dot="sq">Square</button>
+          <button type="button" class="opw-qr-pill" data-qr-dot="rd">Rounded</button>
+          <button type="button" class="opw-qr-pill" data-qr-dot="ci">Dots</button>
+        </div>
+      </div>
+      <div class="opw-qr-row">
+        <label>Scan-Me Frame &amp; Center Logo</label>
+        <div class="opw-qr-pills">
+          <button type="button" class="opw-qr-pill active" data-qr-fr="banner">Bottom Banner</button>
+          <button type="button" class="opw-qr-pill" data-qr-fr="card">Rounded Card</button>
+          <button type="button" class="opw-qr-pill" data-qr-fr="none">No Frame</button>
+          <button type="button" class="opw-qr-pill active" id="opw-qr-logo">Center Logo: On (ECC H)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function init(){
+    var root=document.getElementById('opw-qr-demo'); if(!root) return;
+    var svg=document.getElementById('opw-qr-svg');
+    var meter=document.getElementById('opw-qr-meter');
+    var logoBtn=document.getElementById('opw-qr-logo');
+    var c1='#111827', c2='#111827', score='Excellent (17.8:1)', dot='sq', fr='banner', logo=true;
+    // Decorative 11x11 pattern with 3 authentic 3x3 finder eyes
+    var M=[
+      '11101010111',
+      '10100100101',
+      '11101100111',
+      '00001010000',
+      '10110101101',
+      '01011011010',
+      '11001010110',
+      '00001101001',
+      '11101011011',
+      '10100100100',
+      '11101101011'
+    ];
+    function draw(){
+      var o='<defs><linearGradient id="opwQrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="'+c1+'"/><stop offset="100%" stop-color="'+c2+'"/></linearGradient></defs>';
+      if(fr==='banner'){
+        o+='<rect x="8" y="6" width="184" height="214" rx="14" fill="#ffffff" stroke="'+c1+'" stroke-width="3"/>';
+        o+='<path d="M8,186 H192 V206 Q192,220 178,220 H22 Q8,220 8,206 Z" fill="'+c1+'"/>';
+        o+='<text x="100" y="208" text-anchor="middle" font-size="14" font-weight="800" letter-spacing="1.6" fill="#ffffff">SCAN ME</text>';
+      } else if(fr==='card'){
+        o+='<rect x="8" y="14" width="184" height="184" rx="16" fill="#ffffff" stroke="'+c1+'" stroke-width="3"/>';
+      } else {
+        o+='<rect x="12" y="16" width="176" height="176" rx="6" fill="#ffffff"/>';
+      }
+      var ox=28, oy=24, cell=13;
+      for(var r=0;r<11;r++){
+        for(var c=0;c<11;c++){
+          if(M[r][c]!=='1') continue;
+          if(logo && r>=4 && r<=6 && c>=4 && c<=6) continue;
+          var x=ox+c*cell, y=oy+r*cell;
+          if(dot==='ci'){
+            o+='<circle cx="'+(x+cell/2)+'" cy="'+(y+cell/2)+'" r="'+(cell*0.44)+'" fill="url(#opwQrG)"/>';
+          } else {
+            var rx = dot==='rd' ? 3.5 : 0.8;
+            o+='<rect x="'+(x+0.8)+'" y="'+(y+0.8)+'" width="'+(cell-1.6)+'" height="'+(cell-1.6)+'" rx="'+rx+'" fill="url(#opwQrG)"/>';
+          }
+        }
+      }
+      if(logo){
+        o+='<rect x="78" y="74" width="44" height="44" rx="10" fill="#ffffff" stroke="'+c1+'" stroke-width="2"/>';
+        o+='<circle cx="100" cy="96" r="11" fill="'+c1+'"/><text x="100" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">P</text>';
+      }
+      svg.innerHTML=o;
+      meter.textContent='Scannability: '+score+(logo?' | ECC H (30% safe zone)':' | Pure Vector SVG');
+    }
+    [].forEach.call(root.querySelectorAll('[data-qr-col]'),function(b){
+      b.addEventListener('click',function(){
+        var p=b.getAttribute('data-qr-col').split(','); c1=p[0]; c2=p[1]; score=p[2];
+        [].forEach.call(root.querySelectorAll('[data-qr-col]'),function(x){x.classList.remove('active');});
+        b.classList.add('active'); draw();
+      });
+    });
+    [].forEach.call(root.querySelectorAll('[data-qr-dot]'),function(b){
+      b.addEventListener('click',function(){
+        dot=b.getAttribute('data-qr-dot');
+        [].forEach.call(root.querySelectorAll('[data-qr-dot]'),function(x){x.classList.remove('active');});
+        b.classList.add('active'); draw();
+      });
+    });
+    [].forEach.call(root.querySelectorAll('[data-qr-fr]'),function(b){
+      b.addEventListener('click',function(){
+        fr=b.getAttribute('data-qr-fr');
+        [].forEach.call(root.querySelectorAll('[data-qr-fr]'),function(x){x.classList.remove('active');});
+        b.classList.add('active'); draw();
+      });
+    });
+    logoBtn.addEventListener('click',function(){
+      logo=!logo; logoBtn.textContent='Center Logo: '+(logo?'On (ECC H)':'Off');
+      logoBtn.classList.toggle('active',logo); draw();
+    });
+    draw();
+  }
+  if(document.readyState!=='loading'){init();} else {document.addEventListener('DOMContentLoaded',init);}
+})();
+</script>
+
+<div class="opk-tip">
+  <span class="opk-label">Live Scannability Check &amp; 1-Click Download SVG</span>
+  <p>Watch the real-time WCAG contrast meter at the bottom of the preview: it warns you immediately if your colors are too light or inverted for phone cameras. You can also click <strong>Download SVG</strong> to save a standalone vector file, or double-click any QR code (even older legacy ones) to upgrade it in place.</p>
+</div>
+<!-- v53216-offline-qr-studio:end -->
+
 <details class="opk-tech">
   <summary>Technical details <span>Print-Safe Canvas Bake Method</span></summary>
   <div class="opk-tech-body">
@@ -1607,6 +1768,11 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/cryptogram-and-secret-cipher-frames/index.html' class='bpress-nav-item-title'>Cryptogram &amp; Secret Cipher Frames</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/connect-the-dots-path-tool/index.html' class='bpress-nav-item-title'>Connect-the-Dots Path Tool &amp; Puzzle Builder</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/bingo-and-raffle-ticket-studio/index.html' class='bpress-nav-item-title'>Bingo &amp; Raffle Ticket Generator Studio (Fun Tab)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/paper-engineering-and-3d-nets-studio/index.html' class='bpress-nav-item-title'>Paper Engineering &amp; 3D Nets Studio (Die-Cut Boxes &amp; 3D Fold Preview)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/coloring-book-and-mandala-studio/index.html' class='bpress-nav-item-title'>Coloring Book &amp; Mandala Studio (Photo Converter &amp; Vector Mandalas)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/parametric-maze-architect-studio/index.html' class='bpress-nav-item-title'>Parametric Maze Architect Studio (14 Shapes &amp; 1-Click Answer Keys)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/sudoku-and-math-puzzle-studio/index.html' class='bpress-nav-item-title'>Sudoku &amp; Math Puzzle Studio (5 Sudoku Types, Math Crosswords &amp; Calcudoku)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/tournament-bracket-builder-studio/index.html' class='bpress-nav-item-title'>Tournament Bracket Builder Studio (4 Formats &amp; Up to 32 Teams)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section open active'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-bullhorn'></span><span class="bpress-nav-item-title">Marketing &amp; Promotional Tools</span></span><ul class='children'>
@@ -1727,6 +1893,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/variable-font-support-and-studio/index.html' class='bpress-nav-item-title'>Variable Font Support &amp; Variable Font Studio</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/right-to-left-rtl-arabic-hebrew-bidirectional-text/index.html' class='bpress-nav-item-title'>Typing Right-to-Left Text: Arabic, Hebrew, and Mixed Languages</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/publisher-style-multi-column-text-boxes/index.html' class='bpress-nav-item-title'>Publisher-Style Multi-Column Text Boxes (1 to 12 Columns)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/find-and-replace-multi-page-text-search/index.html' class='bpress-nav-item-title'>Find &amp; Replace (Ctrl+F / Ctrl+H) &amp; Multi-Page Text Search</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-lock'></span><span class="bpress-nav-item-title">Document Security &amp; Privacy</span></span><ul class='children'>
@@ -1764,6 +1931,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../accessibility/browser-native-spellcheck-suppression-firefox/index.html' class='bpress-nav-item-title'>Fixing Double Spellcheck Underlines in Firefox</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../accessibility/offline-dictionary-spellchecker-overhaul/index.html' class='bpress-nav-item-title'>Offline Spellchecker and Built-In Dictionary</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../accessibility/review-tab-writing-analyzer-and-preflight-suite/index.html' class='bpress-nav-item-title'>Review Tab Redesign, Unified Writing Analyzer &amp; Preflight Suite</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../accessibility/colored-paper-stock-proofing-and-print-assist/index.html' class='bpress-nav-item-title'>Colored Paper Stock Proofing &amp; Kraft / Pastel Print Assist</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-image'></span><span class="bpress-nav-item-title">Images &amp; Graphics</span></span><ul class='children'>
@@ -1801,7 +1969,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region: 20 Built-In Languages, 3D Flags &amp; Arabic (RTL)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region: 30 Built-In Languages, 3D Flags &amp; Arabic (RTL)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-star'></span><span class="bpress-nav-item-title">Shapes &amp; Drawing</span></span><ul class='children'>

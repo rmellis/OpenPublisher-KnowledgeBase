@@ -1513,6 +1513,100 @@ footer[role="contentinfo"] {
 
 <div class="opk-tip"><span class="opk-label">Tip</span><p>You can sort table rows alphabetically or numerically at any time by selecting a column and clicking <strong>Sort Ascending</strong> or <strong>Sort Descending</strong>.</p></div>
 
+
+<!-- v5331-spreadsheet-assistant:start -->
+<h3>New in v5.33.1: Interactive Excel, CSV &amp; TSV Spreadsheet Import Assistant <span class="opk-ver">v5.33.1+</span></h3>
+<p>You no longer have to convert Excel workbooks into CSV files first! OpenPublisher now includes a <strong>100% offline Spreadsheet Import Assistant</strong> that reads multi-sheet <code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>, and <code>.tsv</code> files directly in your browser with zero server uploads.</p>
+<figure style="margin:22px 0;text-align:center;clear:both;">
+  <img src="../../../assets/banners/op-ExcelCsvTsvSpreadsheetImportAssistantV5331.webp" alt="OpenPublisher v5.33.1 Excel CSV TSV Spreadsheet Import Assistant feature banner" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;border:1px solid #cfe3df;box-shadow:0 4px 16px rgba(0,80,74,.10);">
+  <figcaption style="font-size:13.5px;color:#526664;margin-top:8px;font-style:italic;">Preview worksheets, toggle headers and banded rows, preserve Excel colors and merged cells, and drop margin-fitted tables onto your page.</figcaption>
+</figure>
+<div class="opk-cols">
+  <div class="opk-card">
+    <h4>4 Easy Ways to Open a Spreadsheet</h4>
+    <p>Import via <strong>File &rarr; Open</strong>, drag and drop a file right onto the canvas, use the file uploader, or click <strong>Insert &rarr; Table &rarr; Import Excel / CSV / TSV...</strong>.</p>
+  </div>
+  <div class="opk-card">
+    <h4>Keeps Excel Colors &amp; Merged Cells</h4>
+    <p>Switch between worksheets inside multi-tab <code>.xlsx</code> workbooks, keep original Excel cell fills, fonts, alignments, and merged headers, or apply one of <strong>6 instant table color themes</strong>.</p>
+  </div>
+</div>
+
+<style>
+.opw-xl{background:#f7fbfa;border:1px solid #bce5df;border-radius:12px;padding:16px;margin:18px 0 22px;clear:both}
+.opw-xl h4{margin:0 0 10px;color:#007670;font-size:16.5px}
+.opw-xl-bar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;align-items:center}
+.opw-xl-btn{background:#fff;border:1px solid #a8d5cf;color:#124542;border-radius:7px;padding:5px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
+.opw-xl-btn.active{background:#007670;color:#fff;border-color:#007670}
+.opw-xl-tbl{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.opw-xl-tbl th,.opw-xl-tbl td{border:1px solid #d5e2e0;padding:8px 10px;text-align:left}
+</style>
+
+<div class="opw-xl" id="opw-xl-demo">
+  <h4>Interactive Spreadsheet Table Style Preview</h4>
+  <div class="opw-xl-bar">
+    <button type="button" class="opw-xl-btn active" data-xl-th="#007670,#eef8f6">Publisher Teal</button>
+    <button type="button" class="opw-xl-btn" data-xl-th="#334155,#f1f5f9">Classic Slate</button>
+    <button type="button" class="opw-xl-btn" data-xl-th="#0369a1,#eff6ff">Ocean Blue</button>
+    <button type="button" class="opw-xl-btn" data-xl-th="#15803d,#f0fdf4">Forest Green</button>
+    <button type="button" class="opw-xl-btn" data-xl-th="#b45309,#fffbeb">Warm Amber</button>
+    <button type="button" class="opw-xl-btn active" id="opw-xl-hdr">Header Row: On</button>
+    <button type="button" class="opw-xl-btn active" id="opw-xl-band">Banded Rows: On</button>
+  </div>
+  <table class="opw-xl-tbl" id="opw-xl-tbl">
+    <thead id="opw-xl-thead">
+      <tr><th colspan="3" style="text-align:center;font-size:14px">Spring Charity Craft Fair - Inventory (Merged Header)</th></tr>
+      <tr><th>Item</th><th>Stock</th><th>Price</th></tr>
+    </thead>
+    <tbody id="opw-xl-tbody">
+      <tr><td>Kraft Greeting Cards (Pack of 10)</td><td>42</td><td>$6.50</td></tr>
+      <tr><td>Handmade Soy Candle</td><td>28</td><td>$12.00</td></tr>
+      <tr><td>Wildflower Honey Jar</td><td>19</td><td>$8.75</td></tr>
+      <tr><td>Woven Tote Bag</td><td>15</td><td>$14.00</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+(function(){
+  function init(){
+    var root=document.getElementById('opw-xl-demo'); if(!root) return;
+    var thead=document.getElementById('opw-xl-thead');
+    var tbody=document.getElementById('opw-xl-tbody');
+    var hdrBtn=document.getElementById('opw-xl-hdr');
+    var bandBtn=document.getElementById('opw-xl-band');
+    var primary='#007670', band='#eef8f6', useHdr=true, useBand=true;
+    function render(){
+      [].forEach.call(thead.querySelectorAll('th'),function(th){
+        th.style.background = useHdr ? primary : '#ffffff';
+        th.style.color = useHdr ? '#ffffff' : '#1e293b';
+      });
+      [].forEach.call(tbody.querySelectorAll('tr'),function(tr,idx){
+        tr.style.background = (useBand && idx%2===1) ? band : '#ffffff';
+      });
+    }
+    [].forEach.call(root.querySelectorAll('[data-xl-th]'),function(b){
+      b.addEventListener('click',function(){
+        var p=b.getAttribute('data-xl-th').split(',');
+        primary=p[0]; band=p[1];
+        [].forEach.call(root.querySelectorAll('[data-xl-th]'),function(x){x.classList.remove('active');});
+        b.classList.add('active'); render();
+      });
+    });
+    hdrBtn.addEventListener('click',function(){ useHdr=!useHdr; hdrBtn.textContent='Header Row: '+(useHdr?'On':'Off'); hdrBtn.classList.toggle('active',useHdr); render(); });
+    bandBtn.addEventListener('click',function(){ useBand=!useBand; bandBtn.textContent='Banded Rows: '+(useBand?'On':'Off'); bandBtn.classList.toggle('active',useBand); render(); });
+    render();
+  }
+  if(document.readyState!=='loading'){init();} else {document.addEventListener('DOMContentLoaded',init);}
+})();
+</script>
+
+<div class="opk-tip">
+  <span class="opk-label">Smart Row Limits &amp; Safe Escaping</span>
+  <p>Importing a huge spreadsheet? Pick <strong>First 25</strong>, <strong>First 50</strong>, <strong>First 100</strong>, or <strong>All Rows</strong>, turn on <strong>Trim Empty Rows &amp; Columns</strong>, and keep <strong>Fit Width to Page Margins</strong> checked so your editable table drops neatly inside your page guides in one Undo step.</p>
+</div>
+<!-- v5331-spreadsheet-assistant:end -->
+
 <details class="opk-tech"><summary>Technical details <span>for power users and developers</span></summary>
 <div class="opk-tech-body">
 <ul>
@@ -1575,6 +1669,11 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/cryptogram-and-secret-cipher-frames/index.html' class='bpress-nav-item-title'>Cryptogram &amp; Secret Cipher Frames</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/connect-the-dots-path-tool/index.html' class='bpress-nav-item-title'>Connect-the-Dots Path Tool &amp; Puzzle Builder</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/bingo-and-raffle-ticket-studio/index.html' class='bpress-nav-item-title'>Bingo &amp; Raffle Ticket Generator Studio (Fun Tab)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/paper-engineering-and-3d-nets-studio/index.html' class='bpress-nav-item-title'>Paper Engineering &amp; 3D Nets Studio (Die-Cut Boxes &amp; 3D Fold Preview)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/coloring-book-and-mandala-studio/index.html' class='bpress-nav-item-title'>Coloring Book &amp; Mandala Studio (Photo Converter &amp; Vector Mandalas)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/parametric-maze-architect-studio/index.html' class='bpress-nav-item-title'>Parametric Maze Architect Studio (14 Shapes &amp; 1-Click Answer Keys)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/sudoku-and-math-puzzle-studio/index.html' class='bpress-nav-item-title'>Sudoku &amp; Math Puzzle Studio (5 Sudoku Types, Math Crosswords &amp; Calcudoku)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../fun-puzzles/tournament-bracket-builder-studio/index.html' class='bpress-nav-item-title'>Tournament Bracket Builder Studio (4 Formats &amp; Up to 32 Teams)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-bullhorn'></span><span class="bpress-nav-item-title">Marketing &amp; Promotional Tools</span></span><ul class='children'>
@@ -1695,6 +1794,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/variable-font-support-and-studio/index.html' class='bpress-nav-item-title'>Variable Font Support &amp; Variable Font Studio</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/right-to-left-rtl-arabic-hebrew-bidirectional-text/index.html' class='bpress-nav-item-title'>Typing Right-to-Left Text: Arabic, Hebrew, and Mixed Languages</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/publisher-style-multi-column-text-boxes/index.html' class='bpress-nav-item-title'>Publisher-Style Multi-Column Text Boxes (1 to 12 Columns)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../typography/find-and-replace-multi-page-text-search/index.html' class='bpress-nav-item-title'>Find &amp; Replace (Ctrl+F / Ctrl+H) &amp; Multi-Page Text Search</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-lock'></span><span class="bpress-nav-item-title">Document Security &amp; Privacy</span></span><ul class='children'>
@@ -1732,6 +1832,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../accessibility/browser-native-spellcheck-suppression-firefox/index.html' class='bpress-nav-item-title'>Fixing Double Spellcheck Underlines in Firefox</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../accessibility/offline-dictionary-spellchecker-overhaul/index.html' class='bpress-nav-item-title'>Offline Spellchecker and Built-In Dictionary</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../accessibility/review-tab-writing-analyzer-and-preflight-suite/index.html' class='bpress-nav-item-title'>Review Tab Redesign, Unified Writing Analyzer &amp; Preflight Suite</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../accessibility/colored-paper-stock-proofing-and-print-assist/index.html' class='bpress-nav-item-title'>Colored Paper Stock Proofing &amp; Kraft / Pastel Print Assist</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-image'></span><span class="bpress-nav-item-title">Images &amp; Graphics</span></span><ul class='children'>
@@ -1769,7 +1870,7 @@ footer[role="contentinfo"] {
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/v5-branding-preview-logo-modernization/index.html' class='bpress-nav-item-title'>The New Open Publisher V5 Logo</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/boot-splash-refresh-loading-screen-modernization/index.html' class='bpress-nav-item-title'>Faster Offline Startup Screen for Open Publisher</a></span></li>
 <li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/universal-modal-attention-flash-and-help-system/index.html' class='bpress-nav-item-title'>Safer Pop-Up Windows and Built-In [?] Help</a></span></li>
-<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region: 20 Built-In Languages, 3D Flags &amp; Arabic (RTL)</a></span></li>
+<li class='bpress-nav-article'><span class='bpress-nav-item'><span class="bpress-nav-widget-icon bp-file-text"></span><a href='../../info-settings/language-region-arabic-rtl-localization/index.html' class='bpress-nav-item-title'>Language &amp; Region: 30 Built-In Languages, 3D Flags &amp; Arabic (RTL)</a></span></li>
 		</ul>
 		</li>
 		<li class='bpress-nav-section'><span class='bpress-nav-item'><span class='bpress-nav-widget-icon bp-star'></span><span class="bpress-nav-item-title">Shapes &amp; Drawing</span></span><ul class='children'>
